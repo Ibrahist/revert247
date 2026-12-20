@@ -2212,7 +2212,7 @@ const architectureSteps: Array<{
     icon: 'LuCpu',
     title: 'Deterministic Local Engine',
     description:
-      'Signals run locally through the TypeScript detector across 51 categories and 849 signatures with version regexes and transitive implies resolution.',
+      'Signals run locally through the TypeScript detector across 52 categories and 868 signatures with version regexes and transitive implies resolution.',
   },
   {
     num: '03',

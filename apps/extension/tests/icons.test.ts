@@ -22,8 +22,8 @@ function contrastRatioAgainstWhite(hex: string): number {
 }
 
 describe('React Icons & Brand Logo mapping', () => {
-  it('provides a valid react-icons definition for all 51 detection categories', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(51)
+  it('provides a valid react-icons definition for all 52 detection categories', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(52)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const iconName = getCategoryReactIcon(cat)
       const def = REACT_ICONS[iconName]
@@ -134,6 +134,15 @@ describe('React Icons & Brand Logo mapping', () => {
     )
     expect(getTechnologyReactIcon('Typeform', ['form-builders']).icon).toBe('SiTypeform')
     expect(getTechnologyReactIcon('Jotform', ['form-builders']).icon).toBe('BrandJotform')
+    expect(getTechnologyReactIcon('phpBB', ['message-boards']).icon).toBe('SiPhpbb')
+    expect(getTechnologyReactIcon('vBulletin', ['message-boards']).icon).toBe('SiVbulletin')
+    expect(getTechnologyReactIcon('NodeBB', ['message-boards']).icon).toBe('SiNodebb')
+    expect(getTechnologyReactIcon('Lemmy', ['message-boards']).icon).toBe('SiLemmy')
+    expect(getTechnologyReactIcon('Discourse', ['message-boards', 'blogs']).icon).toBe(
+      'SiDiscourse',
+    )
+    expect(getTechnologyReactIcon('XenForo', ['message-boards']).monogram).toBe('XF')
+    expect(getTechnologyReactIcon('Flarum', ['message-boards']).monogram).toBe('Fl')
     expect(getTechnologyReactIcon('SurveyMonkey', ['surveys']).icon).toBe('SiSurveymonkey')
     expect(getTechnologyReactIcon('Qualtrics', ['surveys']).icon).toBe('SiQualtrics')
     expect(getTechnologyReactIcon('Google Maps', ['maps']).icon).toBe('SiGooglemaps')
@@ -173,7 +182,7 @@ describe('React Icons & Brand Logo mapping', () => {
     expect(unknownCdn.monogram).toBeUndefined()
   })
 
-  it('gives every single technology across all 51 detection categories a dedicated logo (zero missing logos)', () => {
+  it('gives every single technology across all 52 detection categories a dedicated logo (zero missing logos)', () => {
     const missing: string[] = []
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
@@ -192,7 +201,7 @@ describe('React Icons & Brand Logo mapping', () => {
 
   it('keeps custom emblem count in sync with docs and enforces WCAG AA (>= 4.5:1) contrast on all monogram badges', () => {
     expect(Object.keys(CUSTOM_BRAND_ICONS)).toHaveLength(73)
-    expect(Object.keys(BRAND_MONOGRAMS)).toHaveLength(254)
+    expect(Object.keys(BRAND_MONOGRAMS)).toHaveLength(269)
 
     const lowContrast: string[] = []
     for (const [name, [, hex]] of Object.entries(BRAND_MONOGRAMS)) {

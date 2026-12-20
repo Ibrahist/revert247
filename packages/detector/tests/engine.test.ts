@@ -652,4 +652,71 @@ describe('Detection engine', () => {
     expect(res.technologies.map((t) => t.name)).toContain('Nuxt')
     expect(res.technologies.map((t) => t.name)).not.toContain('Nuxt Universal')
   })
+
+  it('detects Message Boards (Discourse, phpBB, XenForo, Flarum, NodeBB, bbPress), resolves implies, and avoids generic prose false positives', () => {
+    const discourse = detectTechnologies({
+      url: 'https://community.example.com/',
+      headers: { 'x-discourse-route': 'list/latest' },
+      meta: { generator: ['Discourse 3.3.2'] },
+      js: { 'Discourse.SiteSettings': true },
+    })
+    expect(discourse.grouped['message-boards'].map((t) => t.name)).toContain('Discourse')
+    expect(discourse.technologies.find((t) => t.name === 'Discourse')?.version).toBe('3.3.2')
+    expect(discourse.technologies.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['Ruby on Rails', 'Ruby']),
+    )
+
+    const phpbb = detectTechnologies({
+      url: 'https://boards.example.com/',
+      cookies: { phpbb3_9a8b_u: '' },
+      dom: [{ selector: 'body#phpbb', exists: true }],
+    })
+    expect(phpbb.grouped['message-boards'].map((t) => t.name)).toContain('phpBB')
+    expect(phpbb.technologies.map((t) => t.name)).toContain('PHP')
+
+    const xenforo = detectTechnologies({
+      url: 'https://xf.example.com/',
+      cookies: { xf_csrf: '' },
+      scripts: ['https://xf.example.com/js/xf/core-compiled.js'],
+      js: { 'XF.config': true },
+    })
+    expect(xenforo.grouped['message-boards'].map((t) => t.name)).toContain('XenForo')
+    expect(xenforo.technologies.map((t) => t.name)).toContain('PHP')
+
+    const flarum = detectTechnologies({
+      url: 'https://discuss.example.com/',
+      cookies: { flarum_session: '' },
+      dom: [{ selector: '#flarum-loading, #flarum-content', exists: true }],
+      js: { 'flarum.core': true, 'app.forum': true },
+    })
+    expect(flarum.grouped['message-boards'].map((t) => t.name)).toContain('Flarum')
+    expect(flarum.technologies.map((t) => t.name)).toContain('PHP')
+
+    const nodebb = detectTechnologies({
+      url: 'https://nodebb.example.com/',
+      headers: { 'x-powered-by': 'NodeBB' },
+      js: { 'ajaxify.data': true },
+    })
+    expect(nodebb.grouped['message-boards'].map((t) => t.name)).toContain('NodeBB')
+    expect(nodebb.technologies.map((t) => t.name)).toContain('Node.js')
+
+    const bbpress = detectTechnologies({
+      url: 'https://wp.example.com/forums/',
+      scripts: ['https://wp.example.com/wp-content/plugins/bbpress/templates/default/js/editor.js'],
+      dom: [{ selector: '#bbpress-forums', exists: true }],
+    })
+    expect(bbpress.grouped['message-boards'].map((t) => t.name)).toContain('bbPress')
+    expect(bbpress.grouped['wordpress-plugins'].map((t) => t.name)).toContain('bbPress')
+    expect(bbpress.technologies.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['WordPress', 'PHP']),
+    )
+
+    // Plain blog page mentioning "forum" or board names in prose must NOT match any message board
+    const plainBlog = detectTechnologies({
+      url: 'https://blog.example.com/comparing-community-forums',
+      title: 'How to pick a forum or message board',
+      html: '<article><h1>Community forum comparison</h1><p>Many teams debate running a forum or discussion board like Discourse, phpBB, XenForo, vBulletin, Flarum, or NodeBB for user support.</p></article>',
+    })
+    expect(plainBlog.grouped['message-boards']).toEqual([])
+  })
 })

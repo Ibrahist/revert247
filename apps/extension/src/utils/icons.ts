@@ -73,6 +73,7 @@ export const CATEGORY_REACT_ICON: Record<CategoryId, ReactIconName> = {
   iaas: 'LuServerCog',
   geolocation: 'LuLocateFixed',
   maps: 'LuMap',
+  'message-boards': 'LuMessagesSquare',
   miscellaneous: 'LuCpu',
 }
 
@@ -127,6 +128,7 @@ export const CATEGORY_REACT_ICON_COLOR: Record<CategoryId, string> = {
   iaas: '#334155',
   geolocation: '#059669',
   maps: '#2563EB',
+  'message-boards': '#6D28D9',
   miscellaneous: '#64748B',
 }
 
@@ -145,6 +147,12 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/cloudflare pages/i, { icon: 'SiCloudflarepages', color: '#F38020' }],
   [/\bcdnjs\b/i, { icon: 'BrandCdnjs', color: '#EB5424' }],
   [/cloudflare/i, { icon: 'SiCloudflare', color: '#F38020' }],
+
+  // Message Boards (Simple Icons)
+  [/\bphpbb\b/i, { icon: 'SiPhpbb', color: '#105289' }],
+  [/vbulletin/i, { icon: 'SiVbulletin', color: '#184D66' }],
+  [/nodebb/i, { icon: 'SiNodebb', color: '#1F4E78' }],
+  [/\blemmy\b/i, { icon: 'SiLemmy', color: '#0F172A' }],
 
   // Programming languages & Web Frameworks
   [/\bflask\b/i, { icon: 'SiFlask', color: '#0F172A' }],
@@ -753,6 +761,7 @@ export const CATEGORY_ICON_CLASS: Record<CategoryId, string> = {
   iaas: 'bi-clouds-fill',
   geolocation: 'bi-geo-alt-fill',
   maps: 'bi-map-fill',
+  'message-boards': 'bi-chat-square-text',
   miscellaneous: 'bi-cpu-fill',
 }
 

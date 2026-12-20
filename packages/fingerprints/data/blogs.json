@@ -142,16 +142,31 @@
     },
     {
       "name": "Discourse",
-      "categories": ["blogs"],
+      "categories": ["message-boards", "blogs"],
       "website": "https://www.discourse.org",
       "icon": "discourse.svg",
+      "headers": {
+        "x-discourse-route": "",
+        "x-discourse-username": ""
+      },
+      "cookies": {
+        "_forum_session": "\\;confidence:50"
+      },
       "meta": {
-        "generator": ["^Discourse\\s*([\\d.]+)?\\;version:\\1"]
+        "generator": ["^Discourse\\s*([\\d.]+)?\\;version:\\1"],
+        "discourse_theme_id": ""
+      },
+      "html": ["id=\"data-discourse-setup\"", "data-discourse-setup="],
+      "dom": {
+        "#data-discourse-setup, meta[name=\"discourse_theme_id\"]": {
+          "exists": ""
+        }
       },
       "js": {
-        "Discourse": ""
+        "Discourse": "",
+        "Discourse.SiteSettings": ""
       },
-      "implies": ["Ruby"]
+      "implies": ["Ruby on Rails", "Ruby"]
     },
     {
       "name": "Micro.blog",

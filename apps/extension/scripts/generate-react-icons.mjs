@@ -364,7 +364,11 @@ const ICONS_TO_EXTRACT = {
     'SiCarto',
     'SiMaptiler',
     'SiRadar',
-    // Expanded verified brand logos across all 51 categories
+    // Expanded verified brand logos across all 52 categories
+    'SiPhpbb',
+    'SiVbulletin',
+    'SiNodebb',
+    'SiLemmy',
     'SiFathom',
     'SiQuantcast',
     'SiFusionauth',
@@ -501,6 +505,7 @@ const ICONS_TO_EXTRACT = {
     'LuServerCog',
     'LuLocateFixed',
     'LuMap',
+    'LuMessagesSquare',
   ],
 }
 

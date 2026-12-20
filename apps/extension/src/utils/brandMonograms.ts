@@ -3,7 +3,7 @@
 /**
  * Contrast-checked monogram badges (`[monogram, hexColor]`) for technologies
  * whose logos are not distributed in `react-icons` or `customBrandIcons.ts`.
- * Ensures 100% of built-in signatures across all 51 categories render a
+ * Ensures 100% of built-in signatures across all 52 categories render a
  * distinct monogram mark instead of a generic category icon. Every hex color
  * is verified by unit tests to achieve >= 4.5:1 WCAG AA contrast against white.
  */
@@ -179,6 +179,23 @@ export const BRAND_MONOGRAMS: Record<string, readonly [monogram: string, color: 
 
   // maps (1)
   'deck.gl': ['Dk', '#0F172A'],
+
+  // message-boards (15)
+  xenforo: ['XF', '#1D4ED8'],
+  mybb: ['MB', '#0369A1'],
+  'simple machines forum (smf)': ['SMF', '#334155'],
+  'invision community': ['IPS', '#1E3A8A'],
+  flarum: ['Fl', '#C2410C'],
+  'vanilla forums': ['VF', '#0369A1'],
+  bbpress: ['bbP', '#15803D'],
+  'discuz!': ['Dz', '#005A9C'],
+  fluxbb: ['FB', '#1D4ED8'],
+  misago: ['Ms', '#5B21B6'],
+  tapatalk: ['Tp', '#0369A1'],
+  circle: ['Ci', '#4F46E5'],
+  'mighty networks': ['MN', '#1E3A8A'],
+  khoros: ['Kh', '#6D28D9'],
+  tribe: ['Tr', '#3730A3'],
 
   // marketing-automation (3)
   activecampaign: ['AC', '#356AE6'],

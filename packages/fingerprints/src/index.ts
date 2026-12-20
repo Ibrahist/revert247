@@ -26,6 +26,7 @@ import liveChat from '../data/live-chat.json'
 import loadBalancers from '../data/load-balancers.json'
 import maps from '../data/maps.json'
 import marketingAutomation from '../data/marketing-automation.json'
+import messageBoards from '../data/message-boards.json'
 import miscellaneous from '../data/miscellaneous.json'
 import mobileFrameworks from '../data/mobile-frameworks.json'
 import operatingSystems from '../data/operating-systems.json'
@@ -105,6 +106,7 @@ export const CATEGORY_FINGERPRINT_FILES: CategoryFingerprintFile[] = [
   iaas as unknown as CategoryFingerprintFile,
   geolocation as unknown as CategoryFingerprintFile,
   maps as unknown as CategoryFingerprintFile,
+  messageBoards as unknown as CategoryFingerprintFile,
   miscellaneous as unknown as CategoryFingerprintFile,
 ]
 

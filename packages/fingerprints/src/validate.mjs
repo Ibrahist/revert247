@@ -58,6 +58,7 @@ export const FINGERPRINT_CATEGORIES = [
   'iaas',
   'geolocation',
   'maps',
+  'message-boards',
   'miscellaneous',
 ]
 

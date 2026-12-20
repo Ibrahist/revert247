@@ -35,7 +35,7 @@ describe('sortCategoriesForDisplay', () => {
     ])
   })
 
-  it('orders all 51 categories with tech-stack first followed by A-Z labels', () => {
+  it('orders all 52 categories with tech-stack first followed by A-Z labels', () => {
     const sorted = sortCategoriesForDisplay(
       FINGERPRINT_CATEGORIES,
       (id) => id,
@@ -48,5 +48,8 @@ describe('sortCategoriesForDisplay', () => {
       a.localeCompare(b, 'en', { sensitivity: 'base' }),
     )
     expect(restLabels).toEqual(expectedLabels)
+    expect(restLabels.indexOf('Message Boards')).toBe(
+      restLabels.indexOf('Marketing Automation') + 1,
+    )
   })
 })

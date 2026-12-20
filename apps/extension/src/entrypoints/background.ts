@@ -174,6 +174,7 @@ const POST_V1_CATEGORIES: readonly CategoryId[] = [
   'iaas',
   'geolocation',
   'maps',
+  'message-boards',
 ]
 const SETTINGS_KEY = 'revert247_settings'
 const TAB_BUFFER_PREFIX = 'revert247_tab_buffer_'

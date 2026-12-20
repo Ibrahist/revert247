@@ -1,0 +1,338 @@
+{
+  "version": "1.0.0",
+  "category": "message-boards",
+  "technologies": [
+    {
+      "name": "phpBB",
+      "categories": ["message-boards"],
+      "website": "https://www.phpbb.com",
+      "icon": "phpbb.svg",
+      "meta": {
+        "copyright": ["phpBB"]
+      },
+      "cookies": {
+        "phpbb3_": ""
+      },
+      "scripts": ["/styles/prosilver/", "phpbb\\.min\\.js"],
+      "html": ["Powered by <a[^>]+phpbb\\.com", "id=\"phpbb\"", "phpBB Group"],
+      "dom": {
+        "body#phpbb": {
+          "exists": ""
+        }
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "vBulletin",
+      "categories": ["message-boards"],
+      "website": "https://www.vbulletin.com",
+      "icon": "vbulletin.svg",
+      "meta": {
+        "generator": ["^vBulletin\\s*([\\d.]+)?\\;version:\\1"]
+      },
+      "cookies": {
+        "bb_sessionhash": "",
+        "bb_lastvisit": "",
+        "bblastvisit": ""
+      },
+      "scripts": ["vbulletin_global\\.js", "vbulletin-core\\.js"],
+      "html": ["Powered by vBulletin(?:\\s+Version\\s+([\\d.]+))?\\;version:\\1", "vbulletin_css"],
+      "js": {
+        "vBulletin": "",
+        "vb_disable_ajax": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "XenForo",
+      "categories": ["message-boards"],
+      "website": "https://xenforo.com",
+      "icon": "xenforo.svg",
+      "cookies": {
+        "xf_csrf": "",
+        "xf_session": ""
+      },
+      "scripts": ["/js/xf/core(?:\\.min|-compiled)\\.js", "/js/xenforo/xenforo\\.js"],
+      "html": ["id=\"XF\"", "data-xf-init=", "class=\"[^\"]*xf-body"],
+      "dom": {
+        "html#XF, [data-xf-init]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "XF.config": "",
+        "XenForo": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "MyBB",
+      "categories": ["message-boards"],
+      "website": "https://mybb.com",
+      "icon": "mybb.svg",
+      "cookies": {
+        "mybbuser": "",
+        "mybb[lastvisit]": ""
+      },
+      "scripts": ["/jscripts/general\\.js\\?ver=(\\d+)\\;version:\\1", "/jscripts/mybb"],
+      "html": ["Powered By <a[^>]+mybb\\.com", "mybb_editor"],
+      "js": {
+        "MyBB": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Simple Machines Forum (SMF)",
+      "categories": ["message-boards"],
+      "website": "https://www.simplemachines.org",
+      "icon": "smf.svg",
+      "cookies": {
+        "SMFCookie*": ""
+      },
+      "scripts": ["/Themes/default/scripts/script\\.js\\;confidence:50"],
+      "html": [
+        "Powered by SMF(?:\\s+([\\d.]+))?\\;version:\\1",
+        "simplemachines\\.org/about/copyright\\.php"
+      ],
+      "js": {
+        "smf_theme_url": "",
+        "smf_scripturl": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Invision Community",
+      "categories": ["message-boards"],
+      "website": "https://invisioncommunity.com",
+      "icon": "invision-community.svg",
+      "cookies": {
+        "ips4_IPSSessionFront": "",
+        "ips4_guestTime": "",
+        "ips4_device_key": ""
+      },
+      "scripts": ["/applications/core/interface/"],
+      "html": ["data-ipseditor", "ipsLayout_container", "Powered by Invision Community"],
+      "dom": {
+        "[data-ipsdialog], .ipsApp": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "ips.getSetting": "",
+        "ipsSettings": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Flarum",
+      "categories": ["message-boards"],
+      "website": "https://flarum.org",
+      "icon": "flarum.svg",
+      "cookies": {
+        "flarum_session": "",
+        "flarum_remember": ""
+      },
+      "scripts": ["/assets/forum-[a-f0-9]+\\.js"],
+      "html": ["id=\"flarum-loading\"", "id=\"flarum-content\"", "flarum\\.core"],
+      "dom": {
+        "#flarum-loading, #flarum-content": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "flarum.core": "",
+        "app.forum": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "NodeBB",
+      "categories": ["message-boards"],
+      "website": "https://nodebb.org",
+      "icon": "nodebb.svg",
+      "headers": {
+        "x-powered-by": ["^NodeBB"]
+      },
+      "meta": {
+        "generator": ["^NodeBB(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "scripts": ["/assets/nodebb\\.min\\.js"],
+      "html": ["data-nodebb", "nodebb\\.min\\.js"],
+      "js": {
+        "ajaxify.data": ""
+      },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Vanilla Forums",
+      "categories": ["message-boards"],
+      "website": "https://www.higherlogic.com/vanilla/",
+      "icon": "vanilla-forums.svg",
+      "headers": {
+        "x-garden-version": ["^Vanilla(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "cookies": {
+        "Vanilla-tk": ""
+      },
+      "scripts": ["vanillaforums\\.com/js/embed\\.js"],
+      "html": ["Powered by <a[^>]+vanillaforums\\.com", "vanillaforums\\.com/js/embed\\.js"],
+      "js": {
+        "gdn.meta": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "bbPress",
+      "categories": ["message-boards", "wordpress-plugins"],
+      "website": "https://bbpress.org",
+      "icon": "bbpress.svg",
+      "scripts": ["/wp-content/plugins/bbpress/"],
+      "html": ["id=\"bbpress-forums\"", "class=\"[^\"]*bbp-forums", "/wp-content/plugins/bbpress/"],
+      "css": ["/wp-content/plugins/bbpress/", "\\.bbp-forums"],
+      "dom": {
+        "#bbpress-forums": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress", "PHP"]
+    },
+    {
+      "name": "Discuz!",
+      "categories": ["message-boards"],
+      "website": "https://www.discuz.vip",
+      "icon": "discuz.svg",
+      "meta": {
+        "generator": ["^Discuz!\\s*X?([\\d.]+)?\\;version:\\1"]
+      },
+      "scripts": ["/static/js/forum\\.js", "/static/js/discuz_"],
+      "html": ["Powered by <a[^>]+discuz", "discuz_uid"],
+      "js": {
+        "discuz_uid": "",
+        "DISCUZCODE": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "FluxBB",
+      "categories": ["message-boards"],
+      "website": "https://fluxbb.org",
+      "icon": "fluxbb.svg",
+      "cookies": {
+        "pun_cookie_": ""
+      },
+      "html": ["Powered by <a[^>]+fluxbb\\.org", "id=\"punindex\"", "id=\"brdmain\""],
+      "dom": {
+        "#punindex, #brdmain": {
+          "exists": ""
+        }
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Misago",
+      "categories": ["message-boards"],
+      "website": "https://misago-project.org",
+      "icon": "misago.svg",
+      "scripts": ["/static/misago/js/"],
+      "html": ["id=\"misago-container\"", "Powered by <a[^>]+misago-project\\.org"],
+      "dom": {
+        "#misago-container": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "misago": ""
+      },
+      "implies": ["Python", "Django"]
+    },
+    {
+      "name": "Lemmy",
+      "categories": ["message-boards"],
+      "website": "https://join-lemmy.org",
+      "icon": "lemmy.svg",
+      "headers": {
+        "x-lemmy-version": ["^([\\d.]+)\\;version:\\1"]
+      },
+      "html": ["id=\"lemmy-app\"", "join-lemmy\\.org"],
+      "dom": {
+        "#lemmy-app": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "isoData.site_res": ""
+      },
+      "implies": ["Rust"]
+    },
+    {
+      "name": "Tapatalk",
+      "categories": ["message-boards"],
+      "website": "https://www.tapatalk.com",
+      "icon": "tapatalk.svg",
+      "meta": {
+        "tapatalk_app_name": "",
+        "al:ios:app_name": ["^Tapatalk$"]
+      },
+      "scripts": ["tapatalk\\.com/tapatalkdetect\\.js", "mobiquo/tapatalkdetect\\.js"],
+      "html": ["tapatalkdetect\\.js", "mobiquo/mobiquo\\.php"],
+      "js": {
+        "detectTapatalk": ""
+      }
+    },
+    {
+      "name": "Circle",
+      "categories": ["message-boards"],
+      "website": "https://circle.so",
+      "icon": "circle.svg",
+      "url": ["\\.circle\\.so$"],
+      "scripts": ["app\\.circle\\.so/", "assets\\.circle\\.so/"],
+      "html": ["assets\\.circle\\.so/", "circle-community-widget", "circle\\.so/external/"],
+      "js": {
+        "circleWidget": ""
+      }
+    },
+    {
+      "name": "Mighty Networks",
+      "categories": ["message-boards"],
+      "website": "https://www.mightynetworks.com",
+      "icon": "mighty-networks.svg",
+      "url": ["\\.mn\\.co$"],
+      "scripts": ["assets\\.mn\\.co/", "mightynetworks\\.com/"],
+      "html": ["mighty-network", "assets\\.mn\\.co/"],
+      "js": {
+        "MightyNetworks": ""
+      }
+    },
+    {
+      "name": "Khoros",
+      "categories": ["message-boards"],
+      "website": "https://khoros.com",
+      "icon": "khoros.svg",
+      "headers": {
+        "x-lithium-": ""
+      },
+      "cookies": {
+        "LithiumVisitor": "",
+        "LiSESSIONID": ""
+      },
+      "scripts": ["\\.lithium\\.com/", "khoros\\.com/"],
+      "html": ["class=\"[^\"]*lia-body", "lia-page-header"],
+      "js": {
+        "LITHIUM.CommunityJsonObject": ""
+      }
+    },
+    {
+      "name": "Tribe",
+      "categories": ["message-boards"],
+      "website": "https://bettermode.com",
+      "icon": "tribe.svg",
+      "url": ["\\.tribe\\.so$", "\\.bettermode\\.io$"],
+      "scripts": ["cdn\\.tribe\\.so/", "static\\.bettermode\\.com/"],
+      "html": ["tribe-widget", "static\\.bettermode\\.com/", "cdn\\.tribe\\.so/"],
+      "js": {
+        "Tribe": "",
+        "Bettermode": ""
+      }
+    }
+  ]
+}
