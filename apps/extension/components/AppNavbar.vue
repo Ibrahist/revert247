@@ -1,47 +1,78 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <header
-    class="sticky top-0 z-40 w-full border-b border-wnx-border/80 bg-white/92 backdrop-blur-md transition-shadow duration-200"
-    :class="isScrolled ? 'shadow-wnx-md' : 'shadow-none'"
+    class="sticky top-0 z-50 w-full transition-colors duration-200"
+    :class="
+      isLanding ? 'bg-white border-b-2 border-[#1447C9]/15' : 'bg-wnx-bg border-b border-wnx-border'
+    "
   >
     <div
-      class="w-full px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4"
+      class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3"
     >
-      <NuxtLink to="/" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+      <!-- Brand Mark -->
+      <NuxtLink to="/" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
         <img
           src="/icons/logo.svg"
           alt="Revert247 logo"
           width="34"
           height="34"
-          class="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:scale-105"
+          class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl transition-transform duration-200 group-hover:scale-105"
         />
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2">
           <span
-            class="text-base sm:text-lg font-bold tracking-tight leading-none text-wnx-text group-hover:text-wnx-primary transition-colors"
+            class="text-sm sm:text-lg font-bold tracking-tight leading-none transition-colors"
+            :class="
+              isLanding
+                ? 'text-[#0B2E83] group-hover:text-[#1447C9]'
+                : 'text-wnx-text group-hover:text-[#1447C9]'
+            "
           >
             Revert247
           </span>
           <span
-            class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
+            class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold font-mono-version bg-[#FACC15] text-[#0B2E83]"
           >
             v{{ store.extensionVersion }}
           </span>
         </div>
       </NuxtLink>
 
+      <!-- Desktop Center Navigation: Flat Landing Links OR App Route Pills -->
       <nav
+        v-if="isLanding"
+        aria-label="Homepage sections"
+        class="hidden lg:flex items-center gap-1"
+      >
+        <button
+          v-for="sec in sectionItems"
+          :key="sec.id"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap"
+          :class="
+            activeSection === sec.id
+              ? 'bg-[#1447C9] text-white'
+              : 'text-[#0B2E83] hover:bg-[#1447C9]/10 hover:text-[#1447C9]'
+          "
+          @click="goToSection(sec.id)"
+        >
+          {{ sec.label }}
+        </button>
+      </nav>
+
+      <nav
+        v-else
         :aria-label="t('nav.primaryNav')"
-        class="flex items-center gap-1 p-1 rounded-full bg-wnx-surface border border-wnx-border text-xs font-bold"
+        class="hidden sm:flex items-center gap-1 p-1 rounded-full bg-wnx-surface border border-wnx-border text-xs font-bold"
       >
         <NuxtLink
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
-          class="px-2.5 sm:px-3.5 py-1.5 rounded-full transition-all inline-flex items-center gap-1.5 whitespace-nowrap"
+          class="px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
           :class="
             route.path === item.to
-              ? 'bg-wnx-primary text-white shadow-wnx-sm'
-              : 'text-wnx-muted hover:text-wnx-text hover:bg-white'
+              ? 'bg-[#1447C9] text-white'
+              : 'text-wnx-muted hover:text-wnx-text hover:bg-wnx-bg'
           "
           :aria-current="route.path === item.to ? 'page' : undefined"
         >
@@ -50,64 +81,175 @@
         </NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Right Action Controls + Mobile Hamburger Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <NuxtLink
+          v-if="isLanding"
+          to="/options"
+          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] hover:text-[#1447C9] hover:bg-[#1447C9]/10 transition-colors"
+        >
+          <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
+          <span>Options</span>
+        </NuxtLink>
+
         <a
           href="https://github.com/Ibrahist/Revert247"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Revert247 GitHub repository"
-          class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text shadow-wnx-sm transition-all inline-flex items-center gap-1.5"
+          class="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold transition-colors items-center gap-1.5 border-2"
+          :class="
+            isLanding
+              ? 'bg-white border-[#1447C9]/25 hover:border-[#1447C9] text-[#0B2E83]'
+              : 'bg-wnx-surface border-wnx-border hover:border-[#1447C9] text-wnx-text'
+          "
         >
           <ReactIcon name="SiGithub" class="w-4 h-4" />
-          <span class="hidden sm:inline">GitHub</span>
+          <span>GitHub</span>
         </a>
-        <NuxtLink
-          v-if="route.path !== '/popup'"
-          to="/popup"
-          class="hidden lg:inline-flex px-4 py-2 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-all items-center gap-1.5"
+
+        <button
+          v-if="isLanding"
+          type="button"
+          class="px-3 py-1.5 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5"
+          @click="goToSection('install')"
         >
-          <ReactIcon name="LuRadar" class="w-3.5 h-3.5" />
-          <span>Open Scanner</span>
-        </NuxtLink>
+          <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
+          <span>Install Free</span>
+        </button>
+
+        <!-- Hamburger Menu Toggle (Mobile & Tablet) -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-xl border-2 transition-colors"
+          :class="[
+            isLanding ? 'lg:hidden' : 'sm:hidden',
+            isLanding
+              ? mobileMenuOpen
+                ? 'bg-[#1447C9] border-[#1447C9] text-white'
+                : 'bg-white border-[#1447C9]/25 text-[#0B2E83] hover:border-[#1447C9]'
+              : mobileMenuOpen
+                ? 'bg-[#1447C9] border-[#1447C9] text-white'
+                : 'bg-wnx-surface border-wnx-border text-wnx-text',
+          ]"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+        >
+          <svg
+            v-if="!mobileMenuOpen"
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+          <svg
+            v-else
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Page Sections Navigation Bar -->
-    <nav
-      aria-label="Homepage sections"
-      class="w-full border-t border-wnx-border/70 bg-wnx-surface/85"
+    <!-- Mobile & Tablet Hamburger Dropdown Drawer -->
+    <div
+      v-if="mobileMenuOpen"
+      id="mobile-nav-drawer"
+      class="border-t-2 px-4 py-3 space-y-2"
+      :class="[
+        isLanding
+          ? 'lg:hidden bg-white border-[#1447C9]/15'
+          : 'sm:hidden bg-wnx-bg border-wnx-border',
+      ]"
     >
-      <div
-        class="w-full px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto"
-      >
-        <button
-          v-for="sec in sectionItems"
-          :key="sec.id"
-          type="button"
-          class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold border transition-all inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-          :class="
-            route.path === '/' && activeSection === sec.id
-              ? 'bg-wnx-primary text-white border-wnx-primary shadow-wnx-sm'
-              : 'bg-white border-wnx-border text-wnx-muted hover:text-wnx-primary hover:border-wnx-primary'
-          "
-          @click="goToSection(sec.id)"
-        >
-          <ReactIcon
-            :name="sec.icon"
-            class="w-3.5 h-3.5"
+      <template v-if="isLanding">
+        <nav aria-label="Mobile homepage navigation" class="flex flex-col gap-1">
+          <button
+            v-for="sec in sectionItems"
+            :key="sec.id"
+            type="button"
+            class="w-full px-3.5 py-2 rounded-xl text-xs font-bold text-left transition-colors flex items-center justify-between"
             :class="
-              route.path === '/' && activeSection === sec.id ? 'text-white' : 'text-wnx-primary'
+              activeSection === sec.id
+                ? 'bg-[#1447C9] text-white'
+                : 'text-[#0B2E83] hover:bg-[#1447C9]/10'
             "
-          />
-          <span>{{ sec.label }}</span>
-        </button>
-      </div>
-    </nav>
+            @click="goToSection(sec.id)"
+          >
+            <span>{{ sec.label }}</span>
+            <ReactIcon
+              name="LuArrowRight"
+              class="w-3.5 h-3.5"
+              :class="activeSection === sec.id ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+            />
+          </button>
+        </nav>
 
-    <!-- Scroll Progress Indicator -->
-    <div class="w-full h-0.5 bg-transparent overflow-hidden" aria-hidden="true">
+        <div class="pt-2 border-t border-[#1447C9]/15 flex flex-wrap items-center gap-2">
+          <NuxtLink
+            to="/options"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            @click="mobileMenuOpen = false"
+          >
+            <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
+            <span>Options</span>
+          </NuxtLink>
+
+          <a
+            href="https://github.com/Ibrahist/Revert247"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            @click="mobileMenuOpen = false"
+          >
+            <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </template>
+
+      <template v-else>
+        <nav :aria-label="t('nav.primaryNav')" class="flex flex-col gap-1">
+          <NuxtLink
+            v-for="item in navItems"
+            :key="item.to"
+            :to="item.to"
+            class="w-full px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors"
+            :class="
+              route.path === item.to
+                ? 'bg-[#1447C9] text-white'
+                : 'text-wnx-text hover:bg-wnx-surface'
+            "
+            @click="mobileMenuOpen = false"
+          >
+            <ReactIcon :name="item.icon" class="w-3.5 h-3.5" />
+            <span>{{ t(item.key) }}</span>
+          </NuxtLink>
+        </nav>
+      </template>
+    </div>
+
+    <!-- Solid Flat Yellow Scroll Progress Bar -->
+    <div class="w-full h-[3px] bg-transparent overflow-hidden" aria-hidden="true">
       <div
-        class="h-full bg-gradient-to-r from-wnx-primary via-blue-400 to-wnx-accent transition-[width] duration-100 ease-out"
+        class="h-full bg-[#FACC15] transition-[width] duration-100 ease-out"
         :style="{ width: `${scrollProgress}%` }"
       />
     </div>
@@ -117,7 +259,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 import type { ReactIconName } from '~/src/utils/reactIconsData'
@@ -128,33 +270,36 @@ const router = useRouter()
 const store = useExtensionStore()
 const { t } = useI18n()
 
-const isScrolled = ref(false)
 const scrollProgress = ref(0)
 const activeSection = ref('')
+const mobileMenuOpen = ref(false)
+
+const isLanding = computed(() => route.path === '/')
 
 const navItems: Array<{ to: string; key: string; icon: ReactIconName }> = [
   { to: '/', key: 'nav.home', icon: 'LuHouse' },
-  { to: '/popup', key: 'nav.popup', icon: 'LuRadar' },
   { to: '/options', key: 'nav.options', icon: 'LuSlidersHorizontal' },
 ]
 
-const sectionItems: Array<{ id: string; label: string; icon: ReactIconName }> = [
-  { id: 'languages-stacks', label: 'Languages & Stacks', icon: 'LuTerminal' },
-  { id: 'capabilities', label: 'Capabilities', icon: 'LuLayoutGrid' },
-  { id: 'categories', label: 'Fingerprints', icon: 'LuDatabase' },
-  { id: 'architecture', label: 'How It Works', icon: 'LuNetwork' },
-  { id: 'privacy', label: 'Privacy', icon: 'LuShieldCheck' },
-  { id: 'install', label: 'Install', icon: 'LuDownload' },
+const sectionItems: Array<{ id: string; label: string }> = [
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'languages-stacks', label: 'Languages & Stacks' },
+  { id: 'categories', label: 'Fingerprints' },
+  { id: 'privacy', label: 'Privacy' },
 ]
+
+watch(
+  () => route.path,
+  () => {
+    mobileMenuOpen.value = false
+  },
+)
 
 function updateScrollState(): void {
   if (typeof window === 'undefined') return
-  const scrollY = window.scrollY
-  isScrolled.value = scrollY > 10
-
   const docHeight = document.documentElement.scrollHeight - window.innerHeight
   scrollProgress.value =
-    docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollY / docHeight) * 100))) : 0
+    docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0
 
   if (route.path !== '/') {
     activeSection.value = ''
@@ -162,7 +307,7 @@ function updateScrollState(): void {
   }
 
   let current = ''
-  const offset = 150
+  const offset = 160
   for (const sec of sectionItems) {
     const el = document.getElementById(sec.id)
     if (el && el.getBoundingClientRect().top <= offset) {
@@ -184,6 +329,7 @@ onBeforeUnmount(() => {
 })
 
 async function goToSection(id: string): Promise<void> {
+  mobileMenuOpen.value = false
   if (route.path !== '/') {
     await router.push('/')
     await nextTick()
