@@ -4,9 +4,59 @@ import { FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 
 const VALID_CATEGORIES = new Set<string>(FINGERPRINT_CATEGORIES)
 
+/** Upper bounds that keep an imported file from stalling the background worker. */
+export const MAX_CUSTOM_JSON_CHARS = 512_000
+export const MAX_CUSTOM_FINGERPRINTS = 200
+export const MAX_CUSTOM_PATTERN_LENGTH = 300
+
+const UNBOUNDED_BRACE = /^\{\d+,\d*\}/
+
+/**
+ * Heuristic ReDoS guard: reports a quantified group that itself contains an unbounded quantifier,
+ * e.g. `(a+)+`, `(a*)*`, `(\w+\s?)*` or `(([a-z])+.)+`. JavaScript regexes have no timeout, so these
+ * must never reach the matcher. It is intentionally conservative and does not catch every pathological
+ * pattern (for example overlapping alternations such as `(a|a)*`).
+ */
+export function hasNestedQuantifier(pattern: string): boolean {
+  const isQuantifierAt = (i: number): boolean => {
+    const ch = pattern[i]
+    return ch === '+' || ch === '*' || (ch === '{' && UNBOUNDED_BRACE.test(pattern.slice(i)))
+  }
+  const groups: boolean[] = [] // per open group: does it contain an unbounded quantifier?
+  let inClass = false
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i]
+    if (ch === '\\') {
+      i++
+    } else if (inClass) {
+      if (ch === ']') inClass = false
+    } else if (ch === '[') {
+      inClass = true
+    } else if (ch === '(') {
+      groups.push(false)
+    } else if (ch === ')') {
+      const inner = groups.pop() ?? false
+      const quantified = isQuantifierAt(i + 1)
+      if (inner && quantified) return true
+      if (groups.length > 0 && (inner || quantified)) groups[groups.length - 1] = true
+    } else if (isQuantifierAt(i) && groups.length > 0) {
+      groups[groups.length - 1] = true
+    }
+  }
+  return false
+}
+
 function isValidRegex(raw: string): boolean {
   const pattern = raw.split('\\;')[0] ?? ''
   if (!pattern) return true
+  if (pattern.length > MAX_CUSTOM_PATTERN_LENGTH) {
+    throw new Error(`Regex pattern is longer than ${MAX_CUSTOM_PATTERN_LENGTH} characters`)
+  }
+  if (hasNestedQuantifier(pattern)) {
+    throw new Error(
+      `Regex pattern "${pattern}" nests quantifiers (e.g. "(a+)+") and could freeze scanning; simplify it`,
+    )
+  }
   try {
     new RegExp(pattern, 'i')
     return true
@@ -177,6 +227,9 @@ function validatePatternMap(value: unknown): Record<string, string | string[]> |
  * Validates user-imported JSON fingerprints cleanly in the browser without dynamic code evaluation.
  */
 export function parseCustomFingerprintsJson(rawJson: string): TechnologyFingerprint[] {
+  if (rawJson.length > MAX_CUSTOM_JSON_CHARS) {
+    throw new Error(`Custom fingerprint file is larger than ${MAX_CUSTOM_JSON_CHARS / 1000} KB`)
+  }
   let parsed: unknown
   try {
     parsed = JSON.parse(rawJson)
@@ -192,6 +245,12 @@ export function parseCustomFingerprintsJson(rawJson: string): TechnologyFingerpr
         Array.isArray((parsed as { technologies: unknown }).technologies)
       ? (parsed as { technologies: unknown[] }).technologies
       : [parsed]
+
+  if (list.length > MAX_CUSTOM_FINGERPRINTS) {
+    throw new Error(
+      `At most ${MAX_CUSTOM_FINGERPRINTS} custom fingerprints can be imported at once`,
+    )
+  }
 
   const validated: TechnologyFingerprint[] = []
 

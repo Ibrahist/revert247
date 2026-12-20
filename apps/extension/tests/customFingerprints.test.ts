@@ -224,4 +224,36 @@ describe('Custom fingerprint JSON validator', () => {
       )
     }
   })
+  describe('ReDoS and size guards', () => {
+    const base = { name: 'Evil', categories: ['tech-stack'], website: 'https://example.com' }
+
+    it.each(['(a+)+$', '(a*)*b', '(\\w+\\s?)*$', '^(([a-z])+.)+[A-Z]([a-z])+$'])(
+      'rejects nested-quantifier pattern %s',
+      (html) => {
+        expect(() =>
+          parseCustomFingerprintsJson(JSON.stringify([{ ...base, html: [html] }])),
+        ).toThrow(/nests quantifiers|ReDoS|freeze/i)
+      },
+    )
+
+    it.each([
+      'jquery[.-]([0-9.]+)\\.js',
+      '^(?:foo|bar)+$',
+      'wp-content/plugins/([^/]+)/',
+      '(a+)?b',
+    ])('accepts ordinary pattern %s', (html) => {
+      expect(parseCustomFingerprintsJson(JSON.stringify([{ ...base, html: [html] }]))).toHaveLength(
+        1,
+      )
+    })
+
+    it('rejects over-long patterns, too many entries and oversized files', () => {
+      expect(() =>
+        parseCustomFingerprintsJson(JSON.stringify([{ ...base, html: ['a'.repeat(301)] }])),
+      ).toThrow(/longer than/)
+      const many = Array.from({ length: 201 }, (_, i) => ({ ...base, name: `T${i}`, html: ['x'] }))
+      expect(() => parseCustomFingerprintsJson(JSON.stringify(many))).toThrow(/At most 200/)
+      expect(() => parseCustomFingerprintsJson(' '.repeat(512_001))).toThrow(/larger than/)
+    })
+  })
 })

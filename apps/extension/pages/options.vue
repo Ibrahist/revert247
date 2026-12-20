@@ -302,7 +302,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'
 import { sortCategoriesForDisplay } from '~/src/utils/categories'
-import { parseCustomFingerprintsJson } from '~/src/utils/customFingerprints'
+import { MAX_CUSTOM_JSON_CHARS, parseCustomFingerprintsJson } from '~/src/utils/customFingerprints'
 import { isBrowserExtensionContext } from '~/src/utils/env'
 import { getCategoryReactIconSpec } from '~/src/utils/icons'
 import { normalizeIgnoredHost } from '~/src/utils/signals'
@@ -385,6 +385,12 @@ async function onCustomFileSelected(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
+  if (file.size > MAX_CUSTOM_JSON_CHARS) {
+    customError.value = `File is larger than ${MAX_CUSTOM_JSON_CHARS / 1000} KB`
+    input.value = ''
+    return
+  }
+  customError.value = ''
   customJsonText.value = await file.text()
 }
 
