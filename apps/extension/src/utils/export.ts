@@ -22,6 +22,10 @@ function escapeCsvCell(value: string): string {
   return escaped
 }
 
+function escapeMarkdownInline(value: string): string {
+  return value.replace(/\s+/g, ' ').trim()
+}
+
 function escapeMarkdownCell(value: string): string {
   return value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
 }
@@ -54,8 +58,8 @@ export function formatAsMarkdown(result: ScanResult): string {
   const lines: string[] = [
     `# Revert247 Scan Report`,
     '',
-    `- **URL:** ${result.url}`,
-    `- **Title:** ${result.title || 'Untitled'}`,
+    `- **URL:** ${escapeMarkdownInline(result.url)}`,
+    `- **Title:** ${escapeMarkdownInline(result.title) || 'Untitled'}`,
     `- **Scanned:** ${new Date(result.scannedAt).toISOString()}`,
     `- **Technologies:** ${result.technologies.length}`,
     '',
@@ -75,7 +79,7 @@ export function formatAsMarkdown(result: ScanResult): string {
     lines.push('', '## Primary Fonts', '')
     for (const font of result.fonts) {
       lines.push(
-        `- **${font.family}** (${font.source}) — weights: ${font.weights.join(', ')} (${font.usagePercent}%)`,
+        `- **${escapeMarkdownInline(font.family)}** (${font.source}) — weights: ${font.weights.join(', ')} (${font.usagePercent}%)`,
       )
     }
   }

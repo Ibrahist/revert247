@@ -274,6 +274,17 @@ async function loadTabResult(tabId: number): Promise<ScanResult | undefined> {
   }
 }
 
+async function deleteTabResult(tabId: number): Promise<void> {
+  tabResults.delete(tabId)
+  const session = getSessionStorage()
+  if (!session) return
+  try {
+    await session.remove(resultStorageKey(tabId))
+  } catch {
+    // Ignore session storage cleanup errors
+  }
+}
+
 async function deleteTabState(tabId: number): Promise<void> {
   const timer = pendingAsyncRefreshTimers.get(tabId)
   if (timer !== undefined) {
@@ -769,7 +780,7 @@ browser.tabs?.onUpdated?.addListener((tabId, changeInfo, tab) => {
       pendingAsyncRefreshTimers.delete(tabId)
     }
     refreshedUrlsByTab.delete(tabId)
-    tabResults.delete(tabId)
+    void deleteTabResult(tabId)
     void updateBadge(tabId, null)
     return
   }

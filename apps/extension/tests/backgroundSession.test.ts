@@ -92,7 +92,7 @@ vi.mock('webextension-polyfill', () => ({
           },
         ),
       },
-      getManifest: vi.fn(() => ({ version: '0.1.1' })),
+      getManifest: vi.fn(() => ({ version: '1.0.0' })),
     },
     get storage() {
       return {

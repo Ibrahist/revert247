@@ -95,4 +95,29 @@ describe('Export utilities', () => {
     const unescapedPipes = tableRow!.replace(/\\\|/g, '').split('|').length - 1
     expect(unescapedPipes).toBe(6)
   })
+
+  it('collapses newlines in Markdown URL, title, and font family to prevent heading injection', () => {
+    const multilineResult = {
+      ...sampleResult,
+      url: 'https://demo.example.com/\n## Injected',
+      title: 'Hello\n# Fake Heading\r\nWorld',
+      fonts: [
+        {
+          family: 'Evil Font\n- injected item',
+          source: 'self-hosted' as const,
+          weights: ['400'],
+          usagePercent: 100,
+          score: 100,
+        },
+      ],
+    }
+
+    const md = formatAsMarkdown(multilineResult)
+    expect(md).toContain('- **URL:** https://demo.example.com/ ## Injected')
+    expect(md).toContain('- **Title:** Hello # Fake Heading World')
+    expect(md).toContain('- **Evil Font - injected item** (self-hosted)')
+    expect(md).not.toContain('\n# Fake Heading')
+    expect(md).not.toContain('\n## Injected')
+    expect(md).not.toContain('\n- injected item')
+  })
 })
