@@ -135,8 +135,28 @@ function getDerivedFingerprintHeaders(): { exact: Set<string>; prefixes: string[
   return derivedFingerprintHeaders
 }
 
+const customHeaderExact = new Set<string>()
+let customHeaderPrefixes: string[] = []
+
+function rememberCustomHeaders(settings: ExtensionSettings): void {
+  customHeaderExact.clear()
+  const prefixes = new Set<string>()
+  for (const fp of settings.customFingerprints ?? []) {
+    for (const rawKey of Object.keys(fp.headers ?? {})) {
+      const key = rawKey.toLowerCase()
+      if (!key || SENSITIVE_HEADERS.has(key)) continue
+      if (key.endsWith('*') && key.length > 1) prefixes.add(key.slice(0, -1))
+      else if (key.endsWith('-')) prefixes.add(key)
+      else customHeaderExact.add(key)
+    }
+  }
+  customHeaderPrefixes = [...prefixes]
+}
+
 function isSameOriginTechHeader(name: string): boolean {
   if (SENSITIVE_HEADERS.has(name)) return false
+  if (customHeaderExact.has(name)) return true
+  if (customHeaderPrefixes.some((prefix) => name.startsWith(prefix))) return true
   const { exact, prefixes } = getDerivedFingerprintHeaders()
   if (exact.has(name)) return true
   return prefixes.some((prefix) => name.startsWith(prefix))
@@ -382,6 +402,7 @@ async function loadSettings(): Promise<ExtensionSettings> {
     knownCategories: [...FINGERPRINT_CATEGORIES],
     theme,
   }
+  rememberCustomHeaders(cachedSettings)
   return cachedSettings
 }
 
@@ -394,6 +415,7 @@ async function saveSettings(patch: Partial<ExtensionSettings>): Promise<Extensio
     knownCategories: [...FINGERPRINT_CATEGORIES],
     theme: nextTheme,
   }
+  rememberCustomHeaders(cachedSettings)
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
     revert247_theme: nextTheme,
@@ -606,6 +628,8 @@ async function hasWebHostPermission(): Promise<boolean> {
 export async function syncWebRequestObservers(): Promise<boolean> {
   if (!browser.permissions?.contains) return false
   const seq = ++permissionSyncSeq
+  // Preload settings so custom-fingerprint header names are known before any header is persisted.
+  await loadSettings()
   const granted = await hasWebHostPermission()
 
   if (seq !== permissionSyncSeq) return granted

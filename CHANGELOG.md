@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Headers referenced by user-defined custom fingerprints are now included in the persisted/XHR-merged header allowlist, so custom header rules keep matching after a service worker restart.
 - Replies from the page's main world are now validated (requested paths only, primitive values, bounded strings), so a hostile page can no longer feed forged globals or a malformed payload into detection; the detector also tolerates a non-object `js` field.
 - Settings are now written only by the background worker, so categories introduced by an update are no longer dropped when the popup or Options page saves a stale copy.
 - Deep probes (`/robots.txt`, `/wp-json`) never follow redirects, keeping every probe on the visited origin.

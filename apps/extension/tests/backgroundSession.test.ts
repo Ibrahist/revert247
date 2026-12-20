@@ -209,6 +209,36 @@ describe('background session persistence across service worker restarts', () => 
     expect(Object.keys(state.storageSession)).toHaveLength(0)
   })
 
+  it('persists headers used by custom fingerprints so they survive a service worker restart', async () => {
+    state.storageLocal.revert247_settings = {
+      customFingerprints: [
+        {
+          name: 'AcmeEdge',
+          categories: ['cdn'],
+          website: 'https://acme.example.com',
+          icon: 'generic.svg',
+          headers: { 'x-acme-edge': 'yes' },
+        },
+      ],
+    }
+    const worker = await import('../src/entrypoints/background.js')
+    await worker.syncWebRequestObservers()
+    state.onHeadersListeners[0]!({
+      tabId: 7,
+      type: 'main_frame',
+      url: 'https://app.example.com/',
+      responseHeaders: [
+        { name: 'X-Acme-Edge', value: 'yes' },
+        { name: 'X-Other-Private', value: 'private-val-123' },
+      ],
+    })
+    await new Promise((r) => setTimeout(r, 10))
+
+    const persisted = JSON.stringify(state.storageSession)
+    expect(persisted).toContain('x-acme-edge')
+    expect(persisted).not.toContain('private-val-123')
+  })
+
   it('clears persisted tab buffers when host permission is revoked', async () => {
     const worker = await import('../src/entrypoints/background.js')
     await worker.syncWebRequestObservers()
