@@ -220,9 +220,15 @@ function serializeBuffer(buf: TabNetworkBuffer): SerializedTabNetworkBuffer {
   for (const name of Object.keys(buf.cookies)) {
     cookieNamesOnly[name] = ''
   }
+  const techHeadersOnly: Record<string, string[]> = {}
+  for (const [name, values] of Object.entries(buf.headers)) {
+    if (isSameOriginTechHeader(name.toLowerCase())) {
+      techHeadersOnly[name] = values
+    }
+  }
   return {
     url: buf.url,
-    headers: buf.headers,
+    headers: techHeadersOnly,
     cookies: cookieNamesOnly,
     requests: [...buf.requests],
     scripts: [...buf.scripts],

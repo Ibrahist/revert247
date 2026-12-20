@@ -147,6 +147,7 @@ describe('background session persistence across service worker restarts', () => 
       url: 'https://app.example.com/',
       responseHeaders: [
         { name: 'Server', value: 'nginx/1.26.2' },
+        { name: 'X-User-Private-Token', value: 'private-val-999' },
         { name: 'Set-Cookie', value: 'csrftoken=secret123; Path=/; HttpOnly' },
       ],
     })
@@ -154,8 +155,9 @@ describe('background session persistence across service worker restarts', () => 
     // Allow fire-and-forget session persistence to flush
     await Promise.resolve()
 
-    // Cookie values must never be persisted to storage.session (names only)
+    // Cookie values and non-tech main_frame headers must never be persisted to storage.session
     expect(JSON.stringify(state.storageSession)).not.toContain('secret123')
+    expect(JSON.stringify(state.storageSession)).not.toContain('private-val-999')
     expect(
       (state.storageSession.revert247_tab_buffer_7 as { cookies?: Record<string, string> })
         ?.cookies,
