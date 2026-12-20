@@ -19,6 +19,7 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 [Screenshots](#-screenshots) •
 [Features](#-features) •
 [Categories](#detection-categories) •
+[Roadmap](#-roadmap) •
 [Install in All Browsers](#-install-in-all-browsers) •
 [Architecture](#-architecture--build-pipeline-choice) •
 [Permissions](#-permissions-rationale) •
@@ -144,6 +145,39 @@ Displayed in the popup with **Tech Stack** first, followed alphabetically (**A�
 | 50  | **Web Frameworks**           | Laravel, Django, Flask, FastAPI, Rails, Express, NestJS, Fastify, Hono, Phoenix, Spring Boot, ASP.NET, etc.               |
 | 51  | **Web Servers**              | Nginx, Apache, LiteSpeed, Caddy, IIS, Tomcat, Jetty, Gunicorn, Uvicorn, Puma, Cowboy, Tornado, Kestrel, etc.              |
 | 52  | **WordPress Plugins**        | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.                                             |
+
+---
+
+## 🗺️ Roadmap
+
+These are planned ideas, not promises — every item must stay local-only with zero telemetry and zero remote assets, per [PRIVACY.md](PRIVACY.md). Have an idea? Open an [issue](https://github.com/Ibrahist/revert247/issues) or a [discussion](https://github.com/Ibrahist/revert247/discussions).
+
+### Detection quality (highest priority)
+
+- [ ] **Fingerprint test kit**: a `pnpm fp:test <url-or-file>` CLI printing matched signals, plus a popup button opening a signal-only GitHub issue.
+- [ ] **False-positive regression corpus**: saved HTML and header snapshots of popular sites with expected results; CI fails when a fingerprint change shifts them.
+- [ ] **"Why was this detected?" view**: show the matched signal (header, script URL, cookie name, global) per technology in the popup.
+- [ ] **New categories**: grow the 52-category database beyond Message Boards (e.g. CRMs, Help Desks, Booking, and Documentation).
+
+### User features
+
+- [ ] **Export and reports**: expand one-click JSON, CSV, or Markdown stack exports with richer shareable reports.
+- [ ] **Bulk scan**: scan a list of URLs from the options page, only on hosts the user has allowed.
+- [ ] **Change history per site**: store locally which technologies appeared or disappeared over time.
+- [ ] **Compare two sites**: side-by-side stack diff.
+- [ ] **Security hygiene hints**: flag missing HSTS, CSP, X-Content-Type-Options, and Referrer-Policy headers, plus bundled EOL versions.
+- [ ] **Performance and weight hints**: third-party script count and size per category, from Resource Timing data.
+
+### Accessibility and localization
+
+- [ ] **Translations**: Swahili, Spanish, French, Arabic (with RTL), and Chinese on top of the existing `en.json`.
+- [ ] **Accessibility pass**: keyboard navigation, focus order, and screen-reader labels in the popup and options page.
+
+### Project health
+
+- [ ] **Automated store releases**: publish to the Chrome, Firefox, and Edge stores from tags, with checksums and an SBOM attached to each release.
+- [ ] **Signed fingerprint updates (opt-in)**: update the database independently of the extension as a signed JSON bundle, off by default.
+- [ ] **Public coverage dashboard**: categories, signature counts, and icon coverage generated at build time in the docs.
 
 ---
 
