@@ -5,6 +5,17 @@ All notable changes to **Revert247** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Settings are now written only by the background worker, so categories introduced by an update are no longer dropped when the popup or Options page saves a stale copy.
+- Deep probes (`/robots.txt`, `/wp-json`) never follow redirects, keeping every probe on the visited origin.
+- Markdown exports collapse whitespace in the page URL, title and font names; session tab results are cleared on navigation.
+- `PRIVACY.md` permission table now matches the manifest; `docs/BUILDING.md` references `v1.0.0`.
+- Custom fingerprint imports reject nested-quantifier (ReDoS-prone) regexes, over-long patterns, more than 200 entries and files over 512 KB.
+- Copy buttons only show "copied" when the clipboard write succeeded; export downloads no longer revoke their blob URL immediately; the `/` search shortcut ignores textareas and modifier keys.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
@@ -18,4 +29,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Responsive & lazy asset URL extraction (`img[srcset]`, `source[srcset]`, `img[data-src]`, `img[data-srcset]`, `video[poster]`, `iframe[data-src]`, `embed[src]`, `object[data]`, `link[rel="manifest"]`, and `@font-face` `src` URLs), Navigation Timing `nextHopProtocol` (HTTP/3), prioritized inline `<script>` & `<body>` sampling on large pages, and 55+ same-origin XHR/fetch tech header prefixes.
   - Hardened multi-signal rules and false-positive elimination across all 51 categories (`Eleventy`, `Meilisearch`, `NitroPack`, `MantisBT`, `Apache Struts`, `Shopware`, `Vercel Speed Insights`, `Brightcove`, `Wt`, `Commanders Act`, `Hotjar`, `Tailwind CSS` vs `Bootstrap 5`, `Fastly`, `Go`, `Elixir`, `Jitsu`, `Snowplow`, `Ping Identity`, `Quantcast Choice`, `Fontisto`, `PlanetScale`).
 
+[Unreleased]: https://github.com/Ibrahist/Revert247/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/Ibrahist/Revert247/releases/tag/v1.0.0
