@@ -20,10 +20,10 @@ Deep probes are **disabled by default**. When you explicitly enable them in **Op
 
 ## Permissions Explained
 
-| Permission                                 | Purpose                                                                                  | Scope                                              |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `activeTab`                                | Inspect the active website only when you open Revert247                                  | Temporary, user-initiated                          |
-| `scripting`                                | Inject the content and main-world global reader on the active tab                        | Active tab only                                    |
-| `storage`                                  | Save local preferences (`storage.local`) and ephemeral per-tab state (`storage.session`) | Local device only; session state cleared on close  |
-| `webRequest`                               | Observe HTTP response headers and cookie names locally when host access is granted       | Local session storage; cleared on tab close/revoke |
-| `<all_urls>` (`optional_host_permissions`) | Opt-in host access required by MV3 to capture response headers during page loads         | Disabled by default; user-controlled               |
+| Permission                                       | Purpose                                                                                   | Scope                                                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `activeTab`                                      | Gives the popup access to the current tab's URL and title when you open Revert247         | Temporary, user-initiated                                                                       |
+| `scripting`                                      | Inject the content and main-world global reader into the HTTP/HTTPS pages you visit       | Runs locally; results never leave your device                                                   |
+| `storage`                                        | Save local preferences (`storage.local`) and ephemeral per-tab state (`storage.session`)  | Local device only; session state cleared on close                                               |
+| `webRequest`                                     | Observe HTTP response headers and cookie names locally when host access is granted        | Local session storage; cleared on tab close/revoke                                              |
+| `http://*/*`, `https://*/*` (`host_permissions`) | Lets Revert247 scan HTTP/HTTPS pages automatically and read response headers/cookie names | Granted at install on Chrome/Edge/Brave; user-granted on Firefox. Revocable in browser settings |
