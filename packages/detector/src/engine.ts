@@ -379,7 +379,7 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
       }
     }
 
-    if (tech.js && signals.js) {
+    if (tech.js && signals.js && typeof signals.js === 'object') {
       const jsBase = SIGNAL_BASE_WEIGHTS.js
       for (const [globalPath, rawPattern] of Object.entries(tech.js)) {
         if (!(globalPath in signals.js)) continue

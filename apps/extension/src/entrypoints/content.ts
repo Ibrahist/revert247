@@ -7,6 +7,7 @@ import type {
   ExtensionMessage,
   MainWorldMessage,
 } from '../types/messages.js'
+import { sanitizeMainWorldGlobals } from '../utils/mainWorldGlobals.js'
 
 function parseDocumentCookies(cookieString: string): Record<string, string> {
   const out: Record<string, string> = {}
@@ -390,7 +391,7 @@ function queryMainWorldGlobals(
       settled = true
       window.clearTimeout(timer)
       window.removeEventListener('message', onMessage)
-      resolve(data.globals ?? {})
+      resolve(sanitizeMainWorldGlobals(data.globals, paths))
     }
 
     const sendReadRequest = () => {

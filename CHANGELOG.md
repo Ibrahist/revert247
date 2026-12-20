@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Replies from the page's main world are now validated (requested paths only, primitive values, bounded strings), so a hostile page can no longer feed forged globals or a malformed payload into detection; the detector also tolerates a non-object `js` field.
 - Settings are now written only by the background worker, so categories introduced by an update are no longer dropped when the popup or Options page saves a stale copy.
 - Deep probes (`/robots.txt`, `/wp-json`) never follow redirects, keeping every probe on the visited origin.
 - Markdown exports collapse whitespace in the page URL, title and font names; session tab results are cleared on navigation.

@@ -12,7 +12,7 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 [![CI](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Revert247?label=Release&color=2563EB)](https://github.com/Ibrahist/Revert247/releases)
 [![Categories](<https://img.shields.io/badge/Categories-51%20(849%20Signatures)-2563EB.svg>)](#detection-categories)
-[![React Icons](https://img.shields.io/badge/Icons-419%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
+[![React Icons](https://img.shields.io/badge/Icons-466%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
 [![Browsers](https://img.shields.io/badge/Browsers-Chrome%20%7C%20Brave%20%7C%20Edge%20%7C%20Firefox-0A0A0A.svg)](#install-in-all-browsers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FACC15.svg)](LICENSE)
 
@@ -78,7 +78,7 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 | **51 Detection Categories (849 Built-in Signatures)** | Full-stack profiling across Web Frameworks, Web Servers, Search Engines, Caching, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Personalization, A/B Testing, Mobile Frameworks, Digital Asset Management, Surveys, Load Balancers, Form Builders, Geolocation, Maps, IaaS, Development, and more.            |
 | **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup), refreshes automatically when async/GTM scripts finish loading, and displays the live technology count on the pinned toolbar icon without clicking.                                                                            |
 | **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                                                                                                                              |
-| **419 Self-Hosted React Icons**                       | Bundled inline SVG icons from `react-icons` across all 51 category headers, detected technologies, fonts, and color palette controls — zero external icon requests.                                                                                                                                                                              |
+| **466 Self-Hosted React Icons & 100% Logo Coverage**  | Bundled inline SVG icons from `react-icons` (`466` icons), `72` custom geometric brand emblems (Adobe, Oracle, IBM, Azure, etc.), and brand-colored monogram SVGs across all `849` signatures and `51` category headers — zero external icon requests.                                                                                           |
 | **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                                                                                                      |
 | **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response & same-origin XHR headers, wildcard/dotted cookie & header prefixes, `<meta>` tags, Performance Resource Timing URLs, responsive `srcset`/`data-src`/`@font-face`/`iframe` assets, head+tail HTML, `:root` CSS variables, DOM, and wildcard main-world JS globals (`webpackChunk*`, `__sveltekit_*`, React/Vue/Next RSC). |
 | **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                                                                                                           |
@@ -259,7 +259,7 @@ Revert247 requests only the permissions required for automatic local inspection:
 | Permission                                        | Purpose                                                                                                                                                                           |
 | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `activeTab`                                       | Provides active tab context when you interact with the popup or trigger a manual re-scan.                                                                                         |
-| `scripting`                                       | Injects the lightweight content script (`19.0 KB`) and main-world probe (`2.9 KB`) to inspect DOM, CSS variables, loaded resources, fonts, colors, and JS globals locally.        |
+| `scripting`                                       | Injects the lightweight content script (`19.5 KB`) and main-world probe (`4.1 KB`) to inspect DOM, CSS variables, loaded resources, fonts, colors, and JS globals locally.        |
 | `storage`                                         | Stores UI theme, ignored hosts, enabled categories, and custom fingerprints (`browser.storage.local`) plus ephemeral per-tab scan buffers (`browser.storage.session`).            |
 | `webRequest`                                      | Passively observes HTTP response headers and cookie names only (cookie values are discarded) locally to identify servers, CDNs, PaaS platforms, security headers, and runtimes.   |
 | `host_permissions: ["http://*/*", "https://*/*"]` | Enables automatic background scanning and live pinned badge updates on standard HTTP/HTTPS web pages without requiring a click first. Internal browser schemes are never touched. |
@@ -269,7 +269,7 @@ Revert247 requests only the permissions required for automatic local inspection:
 ## 📁 Monorepo Layout
 
 ```text
-apps/extension/        # Nuxt 3 UI, 419 bundled React Icons, MV3 background/content/injected scripts & builder
+apps/extension/        # Nuxt 3 UI, 466 bundled React Icons + custom brand SVGs, MV3 background/content/injected scripts & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
 packages/fingerprints/ # Versioned JSON fingerprint database & schema (51 categories · 849 technologies)
 docs/                  # Design tokens, build docs, and extension feature screenshots
