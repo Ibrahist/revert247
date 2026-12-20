@@ -10,9 +10,14 @@
       "headers": {
         "x-amz-request-id": "",
         "x-amz-id-2": "",
+        "x-amz-cf-id": "",
+        "x-amz-cf-pop": "",
         "x-amzn-requestid": "",
-        "x-amzn-trace-id": ""
-      }
+        "x-amzn-trace-id": "",
+        "server": ["^AmazonS3$", "^awselb/"]
+      },
+      "scripts": ["\\.amazonaws\\.com/", "\\.cloudfront\\.net/"],
+      "url": ["\\.amazonaws\\.com$", "\\.cloudfront\\.net$"]
     },
     {
       "name": "Microsoft Azure",
@@ -22,8 +27,10 @@
       "headers": {
         "x-ms-request-id": "",
         "x-azure-ref": "",
+        "x-msedge-ref": "",
         "x-ms-version": ""
       },
+      "scripts": ["\\.blob\\.core\\.windows\\.net/", "\\.azureedge\\.net/"],
       "url": ["\\.azurewebsites\\.net$", "\\.cloudapp\\.azure\\.com$"]
     },
     {
@@ -34,8 +41,11 @@
       "headers": {
         "x-cloud-trace-context": "",
         "x-goog-generation": "",
+        "x-goog-storage-class": "",
+        "x-guploader-uploadid": "",
         "server": ["^Google Frontend$"]
-      }
+      },
+      "scripts": ["storage\\.googleapis\\.com/"]
     },
     {
       "name": "DigitalOcean",

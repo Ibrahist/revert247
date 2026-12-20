@@ -45,12 +45,8 @@
       "categories": ["tech-stack"],
       "website": "https://nuxt.com/docs/guide/concepts/rendering",
       "icon": "nuxt.svg",
-      "html": ["data-ssr=\"true\""],
-      "implies": ["Nuxt", "Vue.js"],
-      "scripts": ["/_nuxt/"],
-      "js": {
-        "__NUXT__": ""
-      }
+      "html": ["data-ssr=\"true\"", "data-server-rendered=\"true\"", "id=\"__NUXT_DATA__\""],
+      "implies": ["Nuxt", "Vue.js"]
     },
     {
       "name": "WordPress Stack",
@@ -95,8 +91,11 @@
       "website": "https://graphql.org",
       "icon": "graphql.svg",
       "js": {
-        "__APOLLO_CLIENT__": ""
+        "__APOLLO_CLIENT__": "",
+        "__RELAY_STORE__": "",
+        "__URQL_DATA__": ""
       },
+      "scripts": ["/graphql(?:\\?|$)\\;confidence:60"],
       "html": ["__APOLLO_STATE__"]
     },
     {
@@ -113,8 +112,7 @@
       "website": "https://pages.cloudflare.com",
       "icon": "cloudflare.svg",
       "headers": {
-        "cf-ray": "",
-        "server": ["^cloudflare$"]
+        "cf-pages-": ""
       },
       "url": ["\\.pages\\.dev$"],
       "implies": ["Cloudflare"]
@@ -124,9 +122,10 @@
       "categories": ["tech-stack", "hosting"],
       "website": "https://pages.github.com",
       "icon": "github.svg",
+      "url": ["\\.github\\.io$"],
       "headers": {
         "server": ["^GitHub\\.com$"],
-        "x-github-request-id": ""
+        "x-github-request-id": "\\;confidence:35"
       }
     },
     {
@@ -134,7 +133,12 @@
       "categories": ["tech-stack", "hosting"],
       "website": "https://aws.amazon.com/amplify/",
       "icon": "amplify.svg",
-      "url": ["\\.amplifyapp\\.com"]
+      "url": ["\\.amplifyapp\\.com"],
+      "scripts": ["aws-amplify"],
+      "js": {
+        "aws_amplify": ""
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "WebAssembly",

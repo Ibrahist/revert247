@@ -37,11 +37,64 @@ function readPropertyPath(
   return undefined
 }
 
-function hasReactMountRoot(root: unknown): boolean {
+const VUE_SCOPED_ATTR_RE = /^data-v-[0-9a-f]{6,10}$/i
+
+function collectShallowElements(max = 40): Element[] {
+  const seen = new Set<Element>()
+  const out: Element[] = []
+  const push = (el: Element | null | undefined) => {
+    if (!el || seen.has(el) || out.length >= max) return
+    seen.add(el)
+    out.push(el)
+  }
+
+  for (const id of [
+    'root',
+    '__next',
+    'app',
+    '__nuxt',
+    'react-root',
+    '___gatsby',
+    'mount',
+    'main',
+  ]) {
+    push(document.getElementById(id))
+  }
+  push(document.querySelector('[data-v-app], app-root'))
+  push(document.body)
+
+  const body = document.body
+  if (body) {
+    for (const child of Array.from(body.children)) {
+      push(child)
+      if (out.length >= max) break
+      for (const grand of Array.from(child.children)) {
+        push(grand)
+        if (out.length >= max) break
+      }
+    }
+  }
+  return out
+}
+
+function detectReactMount(root: unknown): string | boolean {
   try {
-    const hook = (root as { __REACT_DEVTOOLS_GLOBAL_HOOK__?: { renderers?: { size?: number } } })
-      ?.__REACT_DEVTOOLS_GLOBAL_HOOK__
-    if (hook?.renderers && typeof hook.renderers.size === 'number' && hook.renderers.size > 0) {
+    const hook = (
+      root as {
+        __REACT_DEVTOOLS_GLOBAL_HOOK__?: {
+          renderers?: Map<unknown, { version?: unknown }> | { size?: number }
+        }
+      }
+    )?.__REACT_DEVTOOLS_GLOBAL_HOOK__
+    const renderers = hook?.renderers
+    if (renderers && 'values' in renderers && typeof renderers.values === 'function') {
+      for (const renderer of renderers.values()) {
+        if (typeof renderer?.version === 'string' && /^\d+(?:\.\d+)+/.test(renderer.version)) {
+          return renderer.version.slice(0, 32)
+        }
+      }
+    }
+    if (renderers && typeof renderers.size === 'number' && renderers.size > 0) {
       return true
     }
   } catch {
@@ -52,15 +105,7 @@ function hasReactMountRoot(root: unknown): boolean {
     return true
   }
 
-  const candidates = [
-    document.getElementById('root'),
-    document.getElementById('__next'),
-    document.getElementById('app'),
-    document.body?.firstElementChild ?? null,
-    document.body,
-  ]
-  for (const el of candidates) {
-    if (!el) continue
+  for (const el of collectShallowElements(40)) {
     try {
       for (const key of Object.keys(el)) {
         if (
@@ -79,7 +124,26 @@ function hasReactMountRoot(root: unknown): boolean {
   return false
 }
 
-function hasVueMountRoot(root: unknown): boolean {
+function detectVueMount(root: unknown): string | boolean {
+  const elements = collectShallowElements(40)
+  for (const el of elements) {
+    try {
+      const rec = el as unknown as Record<string, unknown>
+      const vueApp = rec.__vue_app__ as { version?: unknown } | undefined
+      if (vueApp) {
+        if (typeof vueApp.version === 'string' && /^\d+(?:\.\d+)+/.test(vueApp.version)) {
+          return vueApp.version.slice(0, 32)
+        }
+        return true
+      }
+      if (rec.__vue__ || rec.__vueParentComponent) {
+        return true
+      }
+    } catch {
+      // Ignore host object property errors
+    }
+  }
+
   try {
     if ((root as { __VUE__?: unknown })?.__VUE__ === true) {
       return true
@@ -88,17 +152,66 @@ function hasVueMountRoot(root: unknown): boolean {
     // Ignore global access errors
   }
 
-  const candidates = [
-    document.getElementById('__nuxt'),
-    document.getElementById('app'),
-    document.querySelector('[data-v-app]'),
-    document.body?.firstElementChild ?? null,
-  ]
-  for (const el of candidates) {
-    if (!el) continue
-    const rec = el as unknown as Record<string, unknown>
-    if (rec.__vue_app__ || rec.__vue__ || rec.__vueParentComponent) {
+  for (const el of elements) {
+    try {
+      for (const attr of Array.from(el.attributes)) {
+        if (VUE_SCOPED_ATTR_RE.test(attr.name) || attr.name === 'data-v-app') {
+          return true
+        }
+      }
+    } catch {
+      // Ignore attribute access errors
+    }
+  }
+  return false
+}
+
+function detectAngularMount(root: unknown): string | boolean {
+  const ngEl = document.querySelector('[ng-version]')
+  const ngVer = ngEl?.getAttribute('ng-version')?.trim()
+  if (ngVer && /^\d+(?:\.\d+)+/.test(ngVer)) {
+    return ngVer.slice(0, 32)
+  }
+  if (ngEl) return true
+
+  try {
+    const win = root as {
+      getAllAngularRootElements?: unknown
+      ng?: { coreTokens?: unknown; probe?: unknown }
+    }
+    if (typeof win?.getAllAngularRootElements === 'function') return true
+    if (win?.ng && (win.ng.coreTokens || win.ng.probe)) return true
+  } catch {
+    // Ignore global access errors
+  }
+
+  for (const el of collectShallowElements(30)) {
+    try {
+      if ('__ngContext__' in el) return true
+    } catch {
+      // Ignore host property errors
+    }
+  }
+  return false
+}
+
+function detectPreactMount(root: unknown): boolean {
+  try {
+    if ((root as { __PREACT_DEVTOOLS__?: unknown })?.__PREACT_DEVTOOLS__) {
       return true
+    }
+  } catch {
+    // Ignore global access errors
+  }
+  for (const el of collectShallowElements(12)) {
+    try {
+      const rec = el as unknown as Record<string, unknown>
+      const k = rec.__k as Record<string, unknown> | undefined
+      if (k && typeof k === 'object' && ('__e' in k || '__c' in k || '__v' in k)) {
+        return true
+      }
+    } catch {
+      // Ignore host property errors
     }
   }
   return false
@@ -123,13 +236,28 @@ export function collectGlobalsFromWindow(
 
   for (const path of paths) {
     if (path === '__REACT_FIBER__') {
-      if (typeof document !== 'undefined' && hasReactMountRoot(root)) {
-        globals[path] = true
+      if (typeof document !== 'undefined') {
+        const reactHit = detectReactMount(root)
+        if (reactHit) globals[path] = reactHit
       }
       continue
     }
     if (path === '__VUE_MOUNT__') {
-      if (typeof document !== 'undefined' && hasVueMountRoot(root)) {
+      if (typeof document !== 'undefined') {
+        const vueHit = detectVueMount(root)
+        if (vueHit) globals[path] = vueHit
+      }
+      continue
+    }
+    if (path === '__ANGULAR_NG__') {
+      if (typeof document !== 'undefined') {
+        const ngHit = detectAngularMount(root)
+        if (ngHit) globals[path] = ngHit
+      }
+      continue
+    }
+    if (path === '__PREACT_MOUNT__') {
+      if (typeof document !== 'undefined' && detectPreactMount(root)) {
         globals[path] = true
       }
       continue

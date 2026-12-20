@@ -96,4 +96,27 @@ describe('Font provenance analyzer', () => {
     expect(res.fonts[0]?.family).toBe('Inter')
     expect(res.fonts[0]?.source).toBe('google-fonts')
   })
+
+  it('prefers actually loaded webfonts over unloaded local-first fallback entries in a font stack', () => {
+    const fonts = analyzeFonts(
+      [
+        {
+          fontFamily: '"Circular Regular", "DM Sans", system-ui, sans-serif',
+          fontWeight: '500',
+          textLength: 500,
+          visibleArea: 40000,
+        },
+      ],
+      [
+        {
+          family: 'DM Sans',
+          status: 'loaded',
+          srcUrls: ['/assets/dm-sans-latin-500-normal.woff2'],
+        },
+      ],
+    )
+
+    expect(fonts[0]?.family).toBe('DM Sans')
+    expect(fonts[0]?.source).toBe('self-hosted')
+  })
 })

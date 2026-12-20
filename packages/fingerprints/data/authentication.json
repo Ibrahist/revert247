@@ -29,7 +29,8 @@
       },
       "js": {
         "AmazonCognitoIdentity": ""
-      }
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Microsoft Entra ID",

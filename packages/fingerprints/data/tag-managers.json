@@ -35,7 +35,10 @@
       "categories": ["tag-managers"],
       "website": "https://matomo.org/tag-manager/",
       "icon": "matomo-tm.svg",
-      "scripts": ["/container_[a-zA-Z0-9]+\\.js"],
+      "scripts": [
+        "matomo[^\"']*container_[a-zA-Z0-9]+\\.js",
+        "/js/container_[a-zA-Z0-9]{8}\\.js\\;confidence:50"
+      ],
       "js": {
         "MatomoTagManager": ""
       }

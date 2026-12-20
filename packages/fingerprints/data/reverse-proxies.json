@@ -65,7 +65,8 @@
       "cookies": {
         "AWSALB": "",
         "AWSALBCORS": ""
-      }
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Azure Front Door",
@@ -76,7 +77,8 @@
         "x-fd-healthprobe": "",
         "x-azure-ref": ""
       },
-      "scripts": ["\\.azurefd\\.net/"]
+      "scripts": ["\\.azurefd\\.net/"],
+      "implies": ["Microsoft Azure"]
     },
     {
       "name": "Google Cloud Load Balancing",

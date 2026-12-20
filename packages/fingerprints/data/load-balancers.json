@@ -20,7 +20,8 @@
       "cookies": {
         "AWSELB": "",
         "AWSELBCORS": ""
-      }
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Azure Application Gateway",
@@ -30,7 +31,8 @@
       "cookies": {
         "ApplicationGatewayAffinity": "",
         "ApplicationGatewayAffinityCORS": ""
-      }
+      },
+      "implies": ["Microsoft Azure"]
     },
     {
       "name": "Oracle Cloud Load Balancing",

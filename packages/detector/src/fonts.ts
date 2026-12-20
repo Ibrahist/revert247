@@ -117,10 +117,13 @@ function decodeURIComponentSafe(value: string): string {
 
 function pickEffectiveFamily(fontStack: string[], loadedFamilies: Set<string>): string | null {
   if (fontStack.length === 0) return null
+  if (loadedFamilies.size > 0) {
+    for (const candidate of fontStack) {
+      if (loadedFamilies.has(candidate.toLowerCase())) return candidate
+    }
+  }
   for (const candidate of fontStack) {
-    const lower = candidate.toLowerCase()
-    if (loadedFamilies.has(lower)) return candidate
-    if (!GENERIC_FAMILIES.has(lower)) return candidate
+    if (!GENERIC_FAMILIES.has(candidate.toLowerCase())) return candidate
   }
   return fontStack[0] ?? null
 }

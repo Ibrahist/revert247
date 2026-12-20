@@ -246,4 +246,49 @@ describe('background session persistence across service worker restarts', () => 
     expect(scan.status).toBe('ok')
     expect(scan.result?.technologies.map((t) => t.name)).toContain('Nginx')
   })
+
+  it('merges distinct same-origin XHR server and fingerprint headers without overwriting main_frame CDN headers', async () => {
+    const worker = await import('../src/entrypoints/background.js')
+    await worker.syncWebRequestObservers()
+
+    state.onHeadersListeners[0]!({
+      tabId: 7,
+      type: 'main_frame',
+      url: 'https://app.example.com/',
+      responseHeaders: [
+        { name: 'Server', value: 'cloudflare' },
+        { name: 'CF-Ray', value: '9a00001-IAD' },
+      ],
+    })
+
+    // Same-origin API XHR exposes origin backend headers (including a derived fingerprint header)
+    state.onHeadersListeners[0]!({
+      tabId: 7,
+      type: 'xmlhttprequest',
+      url: 'https://app.example.com/api/status',
+      responseHeaders: [
+        { name: 'Server', value: 'uvicorn' },
+        { name: 'X-Debug-Token', value: 'abc123' },
+      ],
+    })
+
+    // Cross-origin XHR must be ignored so third-party servers do not pollute tab detections
+    state.onHeadersListeners[0]!({
+      tabId: 7,
+      type: 'xmlhttprequest',
+      url: 'https://thirdparty.example.net/widget',
+      responseHeaders: [{ name: 'Server', value: 'Apache/2.4.58' }],
+    })
+
+    const scan = (await state.onMessageListener!(
+      { type: 'REVERT247_SCAN_TAB', tabId: 7, force: true },
+      {},
+    )) as { status: string; result?: { technologies: Array<{ name: string }> } }
+
+    const names = scan.result?.technologies.map((t) => t.name) ?? []
+    expect(scan.status).toBe('ok')
+    expect(names).toEqual(expect.arrayContaining(['Cloudflare', 'Uvicorn', 'Symfony']))
+    expect(names).not.toContain('Apache HTTP Server')
+    expect(names).not.toContain('Cloudflare Pages')
+  })
 })

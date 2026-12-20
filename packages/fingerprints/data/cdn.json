@@ -44,7 +44,8 @@
         "x-amz-cf-pop": "",
         "via": ["CloudFront"]
       },
-      "scripts": ["\\.cloudfront\\.net/"]
+      "scripts": ["\\.cloudfront\\.net/"],
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "jsDelivr",
@@ -178,7 +179,8 @@
         "via": ["1\\.1 google"],
         "x-goog-generation": ""
       },
-      "scripts": ["storage\\.googleapis\\.com/", "lh3\\.googleusercontent\\.com/"]
+      "scripts": ["storage\\.googleapis\\.com/"],
+      "implies": ["Google Cloud Platform"]
     },
     {
       "name": "Azure CDN",
@@ -189,7 +191,8 @@
         "x-azure-ref": "",
         "x-msedge-ref": ""
       },
-      "scripts": ["\\.azureedge\\.net/", "\\.azurefd\\.net/"]
+      "scripts": ["\\.azureedge\\.net/", "\\.azurefd\\.net/"],
+      "implies": ["Microsoft Azure"]
     }
   ]
 }

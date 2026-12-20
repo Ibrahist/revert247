@@ -112,10 +112,26 @@ function normalizeRecord(
   return map
 }
 
+function versionSpecificityScore(version: string): [number, number, number] {
+  const numericMatch = /^v?(\d+(?:\.\d+)*)/.exec(version)
+  if (numericMatch) {
+    const segments = numericMatch[1]!.split('.').length
+    const isPureSemver = /^v?\d+(?:\.\d+)*(?:-[0-9a-z.-]+)?$/i.test(version) ? 1 : 0
+    return [2 + isPureSemver, segments, version.length]
+  }
+  return [0, 0, version.length]
+}
+
 function pickBestVersion(versions: string[]): string | undefined {
   if (versions.length === 0) return undefined
   const unique = [...new Set(versions.filter(Boolean))]
-  unique.sort((a, b) => b.length - a.length)
+  unique.sort((a, b) => {
+    const sa = versionSpecificityScore(a)
+    const sb = versionSpecificityScore(b)
+    if (sb[0] !== sa[0]) return sb[0] - sa[0]
+    if (sb[1] !== sa[1]) return sb[1] - sa[1]
+    return sb[2] - sa[2]
+  })
   return unique[0]
 }
 
@@ -457,11 +473,17 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
     }
   }
 
-  // Resolve `excludes`
-  for (const current of [...detections.values()]) {
+  // Resolve `excludes` (only let active detections with direct signals or >= confidence exclude others)
+  const snapshot = [...detections.entries()].sort((a, b) => b[1].confidence - a[1].confidence)
+  for (const [sourceKey, current] of snapshot) {
+    if (!detections.has(sourceKey)) continue
+    const sourceHasDirect = [...current.signals].some((s) => s !== 'implied')
     for (const rawExcluded of toArray(current.tech.excludes)) {
       const targetKey = rawExcluded.split('\\;')[0]?.trim().toLowerCase() ?? ''
-      if (targetKey && detections.has(targetKey)) {
+      if (!targetKey || targetKey === sourceKey) continue
+      const target = detections.get(targetKey)
+      if (!target) continue
+      if (sourceHasDirect || current.confidence >= target.confidence) {
         detections.delete(targetKey)
       }
     }

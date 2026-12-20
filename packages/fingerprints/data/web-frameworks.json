@@ -8,10 +8,8 @@
       "website": "https://flask.palletsprojects.com",
       "icon": "flask.svg",
       "headers": {
-        "server": ["Werkzeug(?:/([\\d.]+))?\\;version:\\1"]
-      },
-      "cookies": {
-        "session": "^eyJ\\;confidence:30"
+        "server": ["Werkzeug(?:/([\\d.]+))?\\;version:\\1"],
+        "x-powered-by": ["^Flask"]
       },
       "implies": ["Python"]
     },

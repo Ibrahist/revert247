@@ -8,11 +8,10 @@
       "website": "https://marketingplatform.google.com/about/analytics/",
       "icon": "google-analytics.svg",
       "scripts": [
-        "googletagmanager\\.com/gtag/js",
+        "googletagmanager\\.com/gtag/js\\?id=(?:G|UA|GT)-",
         "google-analytics\\.com/(?:analytics|ga)\\.js",
         "google-analytics\\.com/g/collect",
-        "analytics\\.google\\.com/g/collect",
-        "googletagmanager\\.com/gtag/js\\?id=G-"
+        "analytics\\.google\\.com/g/collect"
       ],
       "cookies": {
         "_ga": "",
@@ -20,7 +19,7 @@
         "_ga_": ""
       },
       "js": {
-        "gtag": "",
+        "gtag": "\\;confidence:45",
         "ga.getAll": ""
       }
     },
@@ -40,12 +39,12 @@
       "categories": ["analytics"],
       "website": "https://plausible.io",
       "icon": "plausible.svg",
-      "scripts": ["plausible\\.io/js/", "/api/event\\;confidence:30"],
+      "scripts": ["plausible\\.io/js/"],
       "js": {
         "plausible": ""
       },
       "dom": {
-        "script[data-domain][src*=\"plausible\"]": {
+        "script[data-domain][src*=\"plausible\"], script[data-domain][data-api]": {
           "exists": ""
         }
       }

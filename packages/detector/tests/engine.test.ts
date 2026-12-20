@@ -560,4 +560,96 @@ describe('Detection engine', () => {
     expect(proseNames).not.toContain('Commanders Act')
     expect(proseNames).not.toContain('Hotjar')
   })
+
+  it('eliminates false positives for Cloudflare Pages, SiteGround, EC2, Azure App Service, Plausible, Google Ads, Tailwind, and Tealium', () => {
+    // Ordinary Cloudflare-proxied Nginx site must NOT trigger Cloudflare Pages or SiteGround
+    const cfNginx = detectTechnologies({
+      url: 'https://shop.example.com/',
+      headers: {
+        server: 'cloudflare',
+        'cf-ray': '9a123456-IAD',
+        'x-proxy-cache': 'HIT',
+      },
+    })
+    const cfNames = cfNginx.technologies.map((t) => t.name)
+    expect(cfNames).toContain('Cloudflare')
+    expect(cfNames).not.toContain('Cloudflare Pages')
+    expect(cfNames).not.toContain('SiteGround')
+
+    // Real Cloudflare Pages deployment IS detected
+    const cfPages = detectTechnologies({
+      url: 'https://demo.pages.dev/',
+      headers: { 'cf-ray': '9a123456-IAD' },
+    })
+    expect(cfPages.technologies.map((t) => t.name)).toContain('Cloudflare Pages')
+
+    // Amazon S3 headers must imply AWS and NOT falsely report Amazon EC2
+    const s3 = detectTechnologies({
+      url: 'https://assets.example.com/',
+      headers: {
+        server: 'AmazonS3',
+        'x-amz-request-id': 'REQ123',
+        'x-amz-id-2': 'EXT456',
+      },
+    })
+    const s3Names = s3.technologies.map((t) => t.name)
+    expect(s3Names).toContain('Amazon S3')
+    expect(s3Names).toContain('Amazon Web Services')
+    expect(s3Names).not.toContain('Amazon EC2')
+
+    // Azure Front Door header must imply Microsoft Azure and NOT falsely report Azure App Service
+    const afd = detectTechnologies({
+      url: 'https://portal.example.com/',
+      headers: { 'x-azure-ref': '0abc123==' },
+    })
+    const afdNames = afd.technologies.map((t) => t.name)
+    expect(afdNames).toContain('Azure Front Door')
+    expect(afdNames).toContain('Microsoft Azure')
+    expect(afdNames).not.toContain('Azure App Service')
+
+    // Google Ads-only gtag script, generic /api/event, Google avatar images, generic --spacing, and plain Tealium iQ
+    const clean = detectTechnologies({
+      url: 'https://marketing.example.com/',
+      scripts: [
+        'https://www.googletagmanager.com/gtag/js?id=AW-987654321',
+        'https://marketing.example.com/api/event',
+        'https://lh3.googleusercontent.com/a/avatar123',
+        'https://tags.tiqcdn.com/utag/demo/main/prod/utag.js',
+      ],
+      css: [':root{--spacing:8px;--brand:#1447c9}'],
+      cookies: { utag_main: '' },
+      js: { 'utag.link': true },
+    })
+    const cleanNames = clean.technologies.map((t) => t.name)
+    expect(cleanNames).toContain('Tealium iQ')
+    expect(cleanNames).not.toContain('Tealium AudienceStream')
+    expect(cleanNames).not.toContain('Google Analytics')
+    expect(cleanNames).not.toContain('Plausible')
+    expect(cleanNames).not.toContain('Google Cloud CDN')
+    expect(cleanNames).not.toContain('Tailwind CSS')
+  })
+
+  it('extracts framework versions from MAIN-world synthetic probes and prefers highest semver specificity', () => {
+    const res = detectTechnologies({
+      url: 'https://spa.example.com/',
+      headers: { 'x-powered-by': 'Flask' },
+      css: [':root{--tw-gradient-position:to right;--tw-shadow-color:#000}'],
+      scripts: ['https://spa.example.com/_nuxt/entry.js'],
+      js: {
+        __REACT_FIBER__: '19.1.0',
+        'React.version': '19',
+        __VUE_MOUNT__: '3.5.13',
+        __ANGULAR_NG__: '19.2.1',
+      },
+    })
+
+    expect(res.technologies.find((t) => t.name === 'React')?.version).toBe('19.1.0')
+    expect(res.technologies.find((t) => t.name === 'Vue.js')?.version).toBe('3.5.13')
+    expect(res.technologies.find((t) => t.name === 'Angular')?.version).toBe('19.2.1')
+    expect(res.technologies.find((t) => t.name === 'Flask')).toBeDefined()
+    expect(res.technologies.find((t) => t.name === 'Tailwind CSS')).toBeDefined()
+    // Client-only /_nuxt/ without SSR markers should detect Nuxt, not Nuxt Universal
+    expect(res.technologies.map((t) => t.name)).toContain('Nuxt')
+    expect(res.technologies.map((t) => t.name)).not.toContain('Nuxt Universal')
+  })
 })

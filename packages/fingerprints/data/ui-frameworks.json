@@ -18,9 +18,14 @@
         "--tw-leading",
         "--tw-tracking",
         "--tw-inset-shadow",
+        "--tw-gradient-position",
+        "--tw-shadow-color",
+        "--tw-outline-style",
+        "--tw-rotate-x",
+        "--tw-ease",
+        "--tw-duration",
         "/tailwindcss",
-        "--tw-ring-color",
-        "--spacing:\\;confidence:35"
+        "--tw-ring-color"
       ],
       "html": [
         "class=\"[^\"]*\\b(?:sm|md|lg|xl|2xl):(?:flex|grid|px-|py-|text-|bg-|grid-cols-|col-span-)",

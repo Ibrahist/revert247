@@ -103,11 +103,19 @@ function collectCssSignals(): string[] {
     try {
       const rules = sheet.cssRules
       if (!rules) continue
-      const limit = Math.min(rules.length, 200)
-      for (let i = 0; i < limit; i += 1) {
+      const headLimit = Math.min(rules.length, 250)
+      for (let i = 0; i < headLimit; i += 1) {
         const ruleText = rules[i]?.cssText
         if (ruleText) pushChunk(ruleText)
         if (totalChars >= MAX_CSS_CHARS) break
+      }
+      if (rules.length > headLimit && totalChars < MAX_CSS_CHARS) {
+        const tailStart = Math.max(headLimit, rules.length - 80)
+        for (let i = tailStart; i < rules.length; i += 1) {
+          const ruleText = rules[i]?.cssText
+          if (ruleText) pushChunk(ruleText)
+          if (totalChars >= MAX_CSS_CHARS) break
+        }
       }
     } catch {
       // Cross-origin stylesheets throw SecurityError when reading cssRules
@@ -539,12 +547,23 @@ export async function collectPageSignals(queryLists?: {
           }
         }
         const inlineScripts = Array.from(document.querySelectorAll('script:not([src])'))
-        // Prioritize scripts with explicit id/class/JSON-LD signatures before generic inline blocks
-        inlineScripts.sort((a, b) => {
-          const scoreA = a.id || a.className || a.getAttribute('type')?.includes('json') ? 0 : 1
-          const scoreB = b.id || b.className || b.getAttribute('type')?.includes('json') ? 0 : 1
-          return scoreA - scoreB
-        })
+        // Prioritize framework hydration payloads and explicit id/class/JSON-LD scripts before generic blocks
+        const scriptPriority = (el: Element): number => {
+          const id = el.id
+          const type = el.getAttribute('type') ?? ''
+          if (
+            id === '__NEXT_DATA__' ||
+            id === '__NUXT_DATA__' ||
+            id === 'ng-state' ||
+            type === 'qwik/json' ||
+            el.hasAttribute('data-sveltekit-hydrated')
+          ) {
+            return 0
+          }
+          if (id || el.className || type.includes('json')) return 1
+          return 2
+        }
+        inlineScripts.sort((a, b) => scriptPriority(a) - scriptPriority(b))
         for (const scriptEl of inlineScripts) {
           if (inlineChars >= MAX_INLINE_SCRIPT_CHARS) break
           const content = scriptEl.textContent?.trim() ?? ''

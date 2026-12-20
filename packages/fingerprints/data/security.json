@@ -82,7 +82,8 @@
       "scripts": ["awswaf\\.com/", "token\\.awswaf\\.com/"],
       "js": {
         "AwsWafIntegration": ""
-      }
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "ModSecurity",

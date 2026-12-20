@@ -17,13 +17,16 @@
       "categories": ["customer-data-platform"],
       "website": "https://tealium.com/products/tealium-audiencestream-cdp/",
       "icon": "tealium.svg",
-      "scripts": ["tags\\.tiqcdn\\.com/utag/"],
-      "cookies": {
-        "utag_main": ""
-      },
+      "scripts": [
+        "collect\\.tealiumiq\\.com/",
+        "datacloud\\.tealiumiq\\.com/",
+        "visitor-service\\.tealiumiq\\.com/"
+      ],
       "js": {
-        "utag.data": ""
-      }
+        "utag.data.va_visitor_id": "",
+        "tealium_visitor_id": ""
+      },
+      "implies": ["Tealium iQ"]
     },
     {
       "name": "Adobe Real-Time CDP",

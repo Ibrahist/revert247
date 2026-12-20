@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { detectTechnologies, type ScanResult } from '@revert247/detector'
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@revert247/fingerprints'
+import { FINGERPRINT_CATEGORIES, getFingerprints, type CategoryId } from '@revert247/fingerprints'
 import browser from 'webextension-polyfill'
 import { runOptInDeepProbes } from '../probes.js'
 import type {
@@ -109,9 +109,37 @@ const SAME_ORIGIN_TECH_HEADER_PREFIXES = [
   'x-magento-',
 ]
 
+const SENSITIVE_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'proxy-authorization'])
+const MAX_HEADER_VALUES_PER_NAME = 8
+
+let derivedFingerprintHeaders: { exact: Set<string>; prefixes: string[] } | null = null
+
+function getDerivedFingerprintHeaders(): { exact: Set<string>; prefixes: string[] } {
+  if (derivedFingerprintHeaders) return derivedFingerprintHeaders
+  const exact = new Set<string>(SAME_ORIGIN_TECH_HEADERS)
+  const prefixSet = new Set<string>(SAME_ORIGIN_TECH_HEADER_PREFIXES)
+  for (const tech of getFingerprints()) {
+    for (const rawKey of Object.keys(tech.headers ?? {})) {
+      const key = rawKey.toLowerCase()
+      if (!key || SENSITIVE_HEADERS.has(key)) continue
+      if (key.endsWith('*') && key.length > 1) {
+        prefixSet.add(key.slice(0, -1))
+      } else if (key.endsWith('-')) {
+        prefixSet.add(key)
+      } else {
+        exact.add(key)
+      }
+    }
+  }
+  derivedFingerprintHeaders = { exact, prefixes: [...prefixSet] }
+  return derivedFingerprintHeaders
+}
+
 function isSameOriginTechHeader(name: string): boolean {
-  if (SAME_ORIGIN_TECH_HEADERS.has(name)) return true
-  return SAME_ORIGIN_TECH_HEADER_PREFIXES.some((prefix) => name.startsWith(prefix))
+  if (SENSITIVE_HEADERS.has(name)) return false
+  const { exact, prefixes } = getDerivedFingerprintHeaders()
+  if (exact.has(name)) return true
+  return prefixes.some((prefix) => name.startsWith(prefix))
 }
 
 const POST_V1_CATEGORIES: readonly CategoryId[] = [
@@ -414,12 +442,21 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
     return
   }
 
-  if (details.type === 'xmlhttprequest') {
+  if (
+    details.type === 'xmlhttprequest' ||
+    details.type === 'script' ||
+    details.type === 'stylesheet'
+  ) {
     const existing = tabBuffers.get(details.tabId)
     if (!existing || !existing.url) return
     try {
       if (new URL(details.url).origin !== new URL(existing.url).origin) return
     } catch {
+      return
+    }
+    // For same-origin static assets (script/stylesheet), only harvest tech headers if main_frame headers
+    // were absent (e.g. Service Worker cached HTML or BFCache restore). For XHR/fetch, always merge distinct values.
+    if (details.type !== 'xmlhttprequest' && Object.keys(existing.headers).length > 0) {
       return
     }
     let mutated = false
@@ -429,9 +466,15 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
       if (name === 'set-cookie') {
         parseSetCookieHeader(value, existing.cookies)
         mutated = true
-      } else if (isSameOriginTechHeader(name) && !(name in existing.headers)) {
-        existing.headers[name] = [value]
-        mutated = true
+      } else if (isSameOriginTechHeader(name)) {
+        const current = existing.headers[name]
+        if (!current) {
+          existing.headers[name] = [value]
+          mutated = true
+        } else if (!current.includes(value) && current.length < MAX_HEADER_VALUES_PER_NAME) {
+          current.push(value)
+          mutated = true
+        }
       }
     }
     if (mutated) {
@@ -463,7 +506,6 @@ function scheduleAsyncBadgeRefresh(tabId: number, requestType: string): void {
   const existingResult = tabResults.get(tabId)
   if (!existingResult || !existingResult.url) return
   if (refreshedUrlsByTab.get(tabId) === existingResult.url) return
-  if (Date.now() - existingResult.scannedAt < 800) return
 
   const prev = pendingAsyncRefreshTimers.get(tabId)
   if (prev !== undefined) clearTimeout(prev)

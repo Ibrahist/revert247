@@ -22,8 +22,8 @@
       "headers": {
         "x-sg-": "",
         "sg-optimizer-worker": "",
-        "x-proxy-cache": "",
-        "sg-optimizer-worker-status": ""
+        "sg-optimizer-worker-status": "",
+        "sg-captcha": ""
       }
     },
     {
@@ -103,20 +103,20 @@
       "icon": "aws-s3.svg",
       "headers": {
         "server": ["^AmazonS3$"],
-        "x-amz-request-id": ""
+        "x-amz-request-id": "",
+        "x-amz-id-2": ""
       },
       "url": ["\\.s3[.-].*\\.amazonaws\\.com"],
-      "scripts": ["\\.s3\\.amazonaws\\.com/", "\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com/"]
+      "scripts": ["\\.s3\\.amazonaws\\.com/", "\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com/"],
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Amazon EC2",
       "categories": ["hosting", "iaas"],
       "website": "https://aws.amazon.com/ec2/",
       "icon": "aws-ec2.svg",
-      "url": ["\\.compute\\.amazonaws\\.com$"],
-      "headers": {
-        "x-amz-id-2": ""
-      }
+      "url": ["\\.compute(?:-\\d+)?\\.amazonaws\\.com$"],
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Google Cloud Storage",
@@ -127,7 +127,8 @@
         "server": ["^UploadServer$"],
         "x-goog-": ""
       },
-      "url": ["storage\\.googleapis\\.com"]
+      "url": ["storage\\.googleapis\\.com"],
+      "implies": ["Google Cloud Platform"]
     },
     {
       "name": "Azure App Service",
@@ -135,9 +136,14 @@
       "website": "https://azure.microsoft.com/products/app-service",
       "icon": "azure.svg",
       "headers": {
-        "x-azure-ref": ""
+        "x-azure-app-service": ""
       },
-      "url": ["\\.azurewebsites\\.net$"]
+      "cookies": {
+        "ARRAffinity": "",
+        "ARRAffinitySameSite": ""
+      },
+      "url": ["\\.azurewebsites\\.net$"],
+      "implies": ["Microsoft Azure"]
     },
     {
       "name": "Firebase Hosting",

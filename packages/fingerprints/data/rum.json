@@ -28,7 +28,8 @@
       },
       "js": {
         "cwr": ""
-      }
+      },
+      "implies": ["Amazon Web Services"]
     },
     {
       "name": "Pingdom RUM",
@@ -47,8 +48,9 @@
       "icon": "mpulse.svg",
       "scripts": ["s\\.go-mpulse\\.net/boomerang/"],
       "js": {
-        "BOOMR": ""
-      }
+        "BOOMR.plugins.Akamai": ""
+      },
+      "implies": ["Akamai"]
     },
     {
       "name": "Cloudflare Web Analytics",
