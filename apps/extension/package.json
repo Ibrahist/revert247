@@ -3,6 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
+  "homepage": "https://github.com/Ibrahist/revert247#readme",
+  "bugs": {
+    "url": "https://github.com/Ibrahist/revert247/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ibrahist/revert247.git",
+    "directory": "apps/extension"
+  },
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
