@@ -8,14 +8,16 @@
     <NuxtPage v-if="route.path === '/popup' || route.path === '/options'" />
   </div>
   <div
-    v-else
-    class="min-h-screen w-full overflow-x-clip bg-slate-100/90 text-wnx-text font-sans sm:px-4 md:px-6"
+    v-else-if="isLandingRoute"
+    class="min-h-screen w-full overflow-x-clip bg-white text-[#0B2E83] font-sans flex flex-col"
   >
-    <div
-      class="min-h-screen w-full max-w-6xl mx-auto bg-wnx-bg sm:shadow-wnx-md sm:border-x border-wnx-border/80 flex flex-col"
-    >
-      <NuxtPage />
-    </div>
+    <NuxtPage />
+  </div>
+  <div
+    v-else
+    class="min-h-screen w-full overflow-x-clip bg-wnx-bg text-wnx-text font-sans flex flex-col"
+  >
+    <NuxtPage />
   </div>
 </template>
 
@@ -31,6 +33,7 @@ const store = useExtensionStore()
 
 const inExtension = isBrowserExtensionContext()
 const isExtensionPopup = computed(() => inExtension && route.path !== '/options')
+const isLandingRoute = computed(() => !inExtension && route.path === '/')
 
 if (inExtension && route.path !== '/options' && route.path !== '/popup') {
   void router.replace('/popup')

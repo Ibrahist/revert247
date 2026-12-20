@@ -226,4 +226,47 @@ html.dark .wnx-hero-backdrop {
     transform: none !important;
     transition: none !important;
   }
+
+  .r247-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Flat 3-color landing page utilities (White #FFFFFF, Blue #1447C9 / #0B2E83, Yellow #FACC15) */
+@keyframes r247-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.r247-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: r247-marquee 38s linear infinite;
+}
+
+.r247-marquee-wrap:hover .r247-marquee-track {
+  animation-play-state: paused;
+}
+
+.r247-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 71, 201, 0.35) transparent;
+}
+
+.r247-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.r247-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.r247-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 71, 201, 0.35);
+  border-radius: 9999px;
 }
