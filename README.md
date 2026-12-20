@@ -4,7 +4,7 @@
 
 # Revert247
 
-**Free & open-source web technology profiler that reveals what software and tools power a website.**  
+**Revert247 is a free, open-source (MIT) web technology profiler built for developers, designers, security researchers, and curious builders. Pin Revert247 to your toolbar and browse normally: it automatically scans standard HTTP/HTTPS websites, updates its live badge count as pages load, and breaks down the full technology stack.**  
 Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — runs locally in your browser across **Chrome**, **Brave**, **Edge**, and **Firefox**.
 
 🌐 **[https://revert247.netlify.app](https://revert247.netlify.app)**
