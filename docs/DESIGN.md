@@ -8,8 +8,8 @@ Revert247 pairs soft, friendly rounded geometry with high-contrast black, blue, 
 
 ### Typography
 
-- **Primary Font:** `Quicksand` (weights `400`, `500`, `600`, `700`), bundled locally as self-hosted `.woff2` files under `apps/extension/assets/fonts/` (SIL OFL 1.1). Zero external font requests are ever made.
-- **Fallback Stack:** `'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif`
+- **Primary Font:** `DM Sans` (weights `400`, `500`, `600`, `700`), bundled locally as self-hosted `.woff2` files under `apps/extension/assets/fonts/` (SIL OFL 1.1). Zero external font requests are ever made.
+- **Fallback Stack:** `'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif`
 - **Monospace Stack (version numbers & code snippets only):** `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace`
 
 ## Color Tokens

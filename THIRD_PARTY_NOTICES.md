@@ -2,9 +2,9 @@
 
 Revert247 is licensed under the MIT License (see `LICENSE`). It bundles or depends on the following third-party components:
 
-## Quicksand Font (`@fontsource/quicksand`)
+## DM Sans Font (`@fontsource/dm-sans`)
 
-- **Copyright:** Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily)
+- **Copyright:** Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 - **License:** SIL Open Font License, Version 1.1 (OFL-1.1)
 - **Usage:** Self-hosted local `.woff2` files (weights 400, 500, 600, 700) bundled directly inside the extension package so zero external network requests are made.
 
@@ -51,3 +51,32 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 - **Copyright:** Copyright (c) 2019-2025 The Bootstrap Authors
 - **License:** MIT License
 - **Usage:** Self-hosted `bootstrap-icons.woff2` icon font bundled locally for category and technology icons with zero external requests.
+
+---
+
+## `react-icons` and the icon sets bundled from it
+
+- **`react-icons` copyright:** Copyright 2018 kamijin_fanta
+- **License:** MIT License
+- **Usage:** The inline SVG icons in `apps/extension/src/utils/reactIconsData.ts` are generated from `react-icons` (sets `si`, `fa6`, `di`, `lu`). Each set keeps its own upstream license, listed below.
+
+| Icon set (react-icons prefix) | Upstream                             | License                                             |
+| ----------------------------- | ------------------------------------ | --------------------------------------------------- |
+| Simple Icons (`Si`)           | https://simpleicons.org/             | CC0 1.0 Universal                                   |
+| Font Awesome Free 6 (`Fa6`)   | https://fontawesome.com/             | Icons: Creative Commons Attribution 4.0 (CC BY 4.0) |
+| Devicons (`Di`)               | https://vorillaz.github.io/devicons/ | MIT License                                         |
+| Lucide (`Lu`)                 | https://lucide.dev/                  | ISC License                                         |
+
+**Attribution (CC BY 4.0):** Icons by Font Awesome (https://fontawesome.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The icon paths were converted to inline SVG data; no other changes were made.
+
+Brand logos shown for detected technologies (Simple Icons and similar) remain the trademarks of their respective owners and are used only to identify those technologies.
+
+---
+
+## Vue, Vue Router and Pinia (and `@vue/*` packages)
+
+- **Copyright:** Copyright (c) 2018-present Yuxi (Evan) You (Vue, `@vue/*`); Copyright (c) 2019-present Eduardo San Martin Morote (Vue Router, Pinia)
+- **License:** MIT License
+- **Usage:** UI runtime bundled into the extension popup and Options page. Other small MIT/BSD-2-Clause helpers in the bundle (`@babel/parser`, `@babel/types`, `estree-walker`, `entities`, `csstype`, `@jridgewell/sourcemap-codec`) are covered by their upstream licenses.
+
+> Regenerate the dependency list with `pnpm --filter @revert247/extension licenses list --prod` when runtime dependencies change.
