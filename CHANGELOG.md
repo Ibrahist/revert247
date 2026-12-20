@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
 ### Added
 
 - README: added a Roadmap section listing planned features.
@@ -38,5 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Responsive & lazy asset URL extraction (`img[srcset]`, `source[srcset]`, `img[data-src]`, `img[data-srcset]`, `video[poster]`, `iframe[data-src]`, `embed[src]`, `object[data]`, `link[rel="manifest"]`, and `@font-face` `src` URLs), Navigation Timing `nextHopProtocol` (HTTP/3), prioritized inline `<script>` & `<body>` sampling on large pages, and 55+ same-origin XHR/fetch tech header prefixes.
   - Hardened multi-signal rules and false-positive elimination across all 51 categories (`Eleventy`, `Meilisearch`, `NitroPack`, `MantisBT`, `Apache Struts`, `Shopware`, `Vercel Speed Insights`, `Brightcove`, `Wt`, `Commanders Act`, `Hotjar`, `Tailwind CSS` vs `Bootstrap 5`, `Fastly`, `Go`, `Elixir`, `Jitsu`, `Snowplow`, `Ping Identity`, `Quantcast Choice`, `Fontisto`, `PlanetScale`).
 
-[Unreleased]: https://github.com/Ibrahist/Revert247/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ibrahist/Revert247/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ibrahist/Revert247/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ibrahist/Revert247/releases/tag/v1.0.0
