@@ -23,20 +23,20 @@
   },
   "devDependencies": {
     "@fontsource/dm-sans": "^5.3.1",
-    "@fontsource/quicksand": "^5.1.1",
+    "@fontsource/quicksand": "^5.3.1",
     "@nuxtjs/tailwindcss": "^6.13.2",
-    "@pinia/nuxt": "^0.9.0",
+    "@pinia/nuxt": "^1.0.4",
     "@resvg/resvg-js": "^2.6.2",
-    "@types/webextension-polyfill": "^0.10.7",
-    "@vueuse/core": "^12.7.0",
-    "@vueuse/nuxt": "^12.7.0",
+    "@types/webextension-polyfill": "^0.12.6",
+    "@vueuse/core": "^15.1.0",
+    "@vueuse/nuxt": "^15.1.0",
     "jszip": "^3.10.1",
-    "nuxt": "^3.16.2",
+    "nuxt": "^4.7.1",
     "react-icons": "^5.7.0",
-    "typescript": "^5.8.3",
-    "vite": "^6.2.6",
-    "vue": "^3.5.13",
-    "vue-tsc": "^2.2.8",
-    "web-ext": "^8.5.0"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.3",
+    "web-ext": "^10.10.0"
   }
 }
