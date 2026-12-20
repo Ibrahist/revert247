@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **100% brand logo coverage across all 51 detection categories (849 signatures):** expanded bundled `react-icons` from 419 to 466 icons, added 73 original simplified geometric brand emblems (`customBrandIcons.ts`, including Adobe, Oracle, IBM, and Azure), and added 254 WCAG contrast-checked monogram badges (`brandMonograms.ts`).
+- **Detection accuracy improvements:** added semver-specificity version ranking, guarded `excludes` resolution, fixed two-pass loaded webfont selection, expanded MAIN-world mount and version extraction (React, Vue, Angular, Preact), added CSS tail-rule and hydration-script sampling, derived all fingerprint headers for same-origin XHR merging, and eliminated signature false positives (`Cloudflare Pages`, `SiteGround`, `Amazon EC2`/`S3`, `Azure App Service`/`Front Door`, `Google Cloud CDN`, `Google Analytics`, `Plausible`, `Tealium AudienceStream`, `Nuxt Universal`, `Tailwind CSS`, `Flask`, `Matomo Tag Manager`).
+
 ### Fixed
 
 - Replies from the page's main world are now validated (requested paths only, primitive values, bounded strings), so a hostile page can no longer feed forged globals or a malformed payload into detection; the detector also tolerates a non-object `js` field.

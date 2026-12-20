@@ -20,6 +20,8 @@ describe('THIRD_PARTY_NOTICES.md', () => {
     'Lucide',
     'Vue',
     'Pinia',
+    'customBrandIcons',
+    'brandMonograms',
   ])('credits %s', (name) => {
     expect(notices).toContain(name)
   })

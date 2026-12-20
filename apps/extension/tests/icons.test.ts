@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { describe, expect, it } from 'vitest'
+import { BRAND_MONOGRAMS } from '../src/utils/brandMonograms.js'
+import { CUSTOM_BRAND_ICONS } from '../src/utils/customBrandIcons.js'
 import {
   getBrandIconDef,
   getCategoryIconClass,
@@ -9,6 +11,15 @@ import {
   hasDedicatedBrandLogo,
 } from '../src/utils/icons.js'
 import { REACT_ICONS } from '../src/utils/reactIconsData.js'
+
+function contrastRatioAgainstWhite(hex: string): number {
+  const channels = [1, 3, 5].map((i) => {
+    const srgb = parseInt(hex.slice(i, i + 2), 16) / 255
+    return srgb <= 0.03928 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!
+  return 1.05 / (luminance + 0.05)
+}
 
 describe('React Icons & Brand Logo mapping', () => {
   it('provides a valid react-icons definition for all 51 detection categories', () => {
@@ -177,5 +188,19 @@ describe('React Icons & Brand Logo mapping', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+
+  it('keeps custom emblem count in sync with docs and enforces WCAG AA (>= 4.5:1) contrast on all monogram badges', () => {
+    expect(Object.keys(CUSTOM_BRAND_ICONS)).toHaveLength(73)
+    expect(Object.keys(BRAND_MONOGRAMS)).toHaveLength(254)
+
+    const lowContrast: string[] = []
+    for (const [name, [, hex]] of Object.entries(BRAND_MONOGRAMS)) {
+      const ratio = contrastRatioAgainstWhite(hex)
+      if (ratio < 4.5) {
+        lowContrast.push(`${name} (${hex}: ${ratio.toFixed(2)}:1)`)
+      }
+    }
+    expect(lowContrast).toEqual([])
   })
 })

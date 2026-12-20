@@ -71,6 +71,8 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 
 Brand logos shown for detected technologies (Simple Icons and similar) remain the trademarks of their respective owners and are used only to identify those technologies.
 
+Custom brand emblems (`customBrandIcons.ts`) and monogram badges (`brandMonograms.ts`) are original simplified drawings made for this project, MIT-licensed with the repo. All company, product and brand names and the colors associated with them are trademarks of their respective owners; use is nominative, only to identify detected technologies, with no affiliation or endorsement implied.
+
 ---
 
 ## Vue, Vue Router and Pinia (and `@vue/*` packages)
