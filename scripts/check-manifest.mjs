@@ -70,6 +70,12 @@ function checkChromiumManifest(target) {
     }
   }
 
+  for (const noticeFile of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+    if (!existsSync(resolve(repoRoot, 'dist', target, noticeFile))) {
+      throw new Error(`${target}: ${noticeFile} must ship inside the extension package`)
+    }
+  }
+
   console.log(`[${target}] Manifest V3 permission & CSP check passed.`)
 }
 

@@ -209,6 +209,10 @@ async function main() {
       rmSync(resolve(targetDir, unusedHtml), { force: true })
     }
     cpSync(sharedScriptsDir, resolve(targetDir, 'scripts'), { recursive: true })
+    // Redistributed fonts, icons and libraries require their license notices to travel with the package
+    for (const noticeFile of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+      cpSync(resolve(repoRoot, noticeFile), resolve(targetDir, noticeFile))
+    }
 
     sanitizeHtmlForMv3(targetDir)
 
