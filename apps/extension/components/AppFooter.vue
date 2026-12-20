@@ -1,22 +1,51 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <footer class="w-full border-t border-wnx-border bg-wnx-surface mt-auto">
-    <div data-reveal class="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Brand & Developer Column -->
+  <footer
+    class="w-full mt-auto border-t-4"
+    :class="
+      isLanding
+        ? 'bg-[#0B2E83] border-[#FACC15] text-white'
+        : 'bg-wnx-surface border-wnx-border text-wnx-text'
+    "
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+        <!-- Brand Column -->
         <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
-          <NuxtLink to="/" class="inline-flex items-center gap-2.5 group w-fit">
-            <img src="/icons/logo.svg" alt="Revert247 logo" width="32" height="32" />
-            <span
-              class="text-base font-bold tracking-tight text-wnx-text group-hover:text-wnx-primary transition-colors"
-            >
-              Revert247
-            </span>
+          <NuxtLink to="/" class="inline-flex items-center gap-3 group w-fit">
+            <img
+              src="/icons/logo.svg"
+              alt="Revert247 logo"
+              width="36"
+              height="36"
+              class="w-9 h-9 rounded-xl"
+            />
+            <div>
+              <span
+                class="block text-lg font-bold tracking-tight transition-colors"
+                :class="
+                  isLanding
+                    ? 'text-white group-hover:text-[#FACC15]'
+                    : 'text-[#0B2E83] group-hover:text-[#1447C9]'
+                "
+              >
+                Revert247
+              </span>
+              <span
+                class="block text-[11px] font-mono-version"
+                :class="isLanding ? 'text-white/75' : 'text-wnx-muted'"
+              >
+                Local-First Web Technology Profiler
+              </span>
+            </div>
           </NuxtLink>
 
-          <p class="text-xs text-wnx-muted leading-relaxed max-w-sm">
-            Free &amp; open-source cross-browser website technology detector. Inspect tech stacks,
-            fonts, and CIELAB color palettes locally with zero telemetry.
+          <p
+            class="text-sm leading-relaxed max-w-sm"
+            :class="isLanding ? 'text-white/80' : 'text-wnx-muted'"
+          >
+            Free &amp; open-source Manifest V3 extension for Chrome, Brave, Edge, and Firefox.
+            Reveal tech stacks, active fonts, and CIELAB color palettes with zero telemetry.
           </p>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -24,31 +53,66 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text shadow-wnx-sm transition-colors inline-flex items-center gap-2"
+              class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              :class="
+                isLanding
+                  ? 'bg-[#1447C9] border-white/25 hover:bg-white hover:text-[#0B2E83] text-white'
+                  : 'bg-wnx-bg border-wnx-border hover:border-[#1447C9] text-wnx-text'
+              "
             >
-              <ReactIcon name="SiGithub" class="w-4 h-4" />
-              <span>Developer · @Ibrahist</span>
+              <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Built by @Ibrahist</span>
+            </a>
+
+            <a
+              href="https://github.com/Ibrahist"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 bg-[#FACC15] hover:bg-white text-[#0B2E83]"
+            >
+              <ReactIcon name="LuHeart" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <span>Support / Donate</span>
             </a>
           </div>
         </div>
 
-        <!-- Quick Links Column -->
+        <!-- Product & Resources -->
         <div class="lg:col-span-3 min-w-0">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-wnx-text mb-3.5">
-            Quick Links
+          <h2
+            class="text-xs font-bold uppercase tracking-widest mb-4"
+            :class="isLanding ? 'text-[#FACC15]' : 'text-[#0B2E83]'"
+          >
+            Explore
           </h2>
-          <ul class="space-y-2 text-xs font-semibold text-wnx-muted">
+          <ul
+            class="space-y-2.5 text-sm font-semibold"
+            :class="isLanding ? 'text-white/85' : 'text-wnx-muted'"
+          >
             <li>
-              <NuxtLink to="/" class="hover:text-wnx-primary transition-colors">Home</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/popup" class="hover:text-wnx-primary transition-colors">
-                Popup Scanner
+              <NuxtLink
+                to="/"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                Overview
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/options" class="hover:text-wnx-primary transition-colors">
-                Extension Options
+              <NuxtLink
+                to="/popup"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                Live Popup Scanner
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/options"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                Extension Settings
               </NuxtLink>
             </li>
             <li>
@@ -56,9 +120,10 @@
                 href="https://github.com/Ibrahist/Revert247"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-wnx-primary transition-colors"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
-                GitHub Repository
+                GitHub Source
               </a>
             </li>
             <li>
@@ -66,7 +131,8 @@
                 href="https://github.com/Ibrahist/Revert247/releases"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-wnx-primary transition-colors"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Download Releases
               </a>
@@ -76,7 +142,8 @@
                 href="https://github.com/Ibrahist/Revert247/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-wnx-primary transition-colors"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Report an Issue
               </a>
@@ -84,28 +151,34 @@
           </ul>
         </div>
 
-        <!-- Contact Column -->
+        <!-- Contact Card -->
         <div class="md:col-span-2 lg:col-span-4 min-w-0">
-          <div class="rounded-3xl bg-white border border-wnx-border p-5 shadow-wnx-sm">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-wnx-text mb-3.5">Contact</h2>
+          <div
+            class="rounded-3xl p-5 sm:p-6 border-2"
+            :class="isLanding ? 'bg-[#1447C9] border-white/20' : 'bg-wnx-bg border-wnx-border'"
+          >
+            <h2
+              class="text-xs font-bold uppercase tracking-widest mb-4"
+              :class="isLanding ? 'text-[#FACC15]' : 'text-[#0B2E83]'"
+            >
+              Direct Contact
+            </h2>
 
-            <div class="flex flex-col gap-2.5">
+            <div class="flex flex-col gap-3">
               <a
                 href="mailto:ibrahistcg@gmail.com"
-                class="group rounded-2xl bg-wnx-surface border border-wnx-border hover:border-wnx-primary px-3.5 py-2.5 transition-colors flex items-center gap-3 min-w-0"
+                class="group rounded-2xl px-3.5 py-3 transition-colors flex items-center gap-3 min-w-0 bg-white text-[#0B2E83] hover:bg-[#FACC15]"
               >
                 <span
-                  class="w-8 h-8 rounded-xl bg-blue-50 text-wnx-primary flex items-center justify-center shrink-0"
+                  class="w-9 h-9 rounded-xl bg-[#1447C9] text-white flex items-center justify-center shrink-0"
                 >
                   <ReactIcon name="LuMail" class="w-4 h-4" />
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-wnx-muted">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#1447C9]">
                     Email
                   </span>
-                  <span
-                    class="block text-xs font-bold text-wnx-text group-hover:text-wnx-primary font-mono-version truncate"
-                  >
+                  <span class="block text-xs font-bold font-mono-version truncate text-[#0B2E83]">
                     ibrahistcg@gmail.com
                   </span>
                 </span>
@@ -113,20 +186,18 @@
 
               <a
                 href="tel:+255759628298"
-                class="group rounded-2xl bg-wnx-surface border border-wnx-border hover:border-wnx-primary px-3.5 py-2.5 transition-colors flex items-center gap-3 min-w-0"
+                class="group rounded-2xl px-3.5 py-3 transition-colors flex items-center gap-3 min-w-0 bg-white text-[#0B2E83] hover:bg-[#FACC15]"
               >
                 <span
-                  class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"
+                  class="w-9 h-9 rounded-xl bg-[#FACC15] text-[#0B2E83] flex items-center justify-center shrink-0"
                 >
                   <ReactIcon name="LuPhone" class="w-4 h-4" />
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-wnx-muted">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#1447C9]">
                     Phone
                   </span>
-                  <span
-                    class="block text-xs font-bold text-wnx-text group-hover:text-wnx-primary font-mono-version truncate"
-                  >
+                  <span class="block text-xs font-bold font-mono-version truncate text-[#0B2E83]">
                     +255 759 628 298
                   </span>
                 </span>
@@ -136,21 +207,24 @@
         </div>
       </div>
 
-      <!-- Bottom Copyright Bar -->
+      <!-- Bottom Legal Strip -->
       <div
-        class="mt-8 pt-6 border-t border-wnx-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-wnx-muted text-center sm:text-left"
+        class="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t flex items-center justify-center sm:justify-start text-[11px] sm:text-xs text-center sm:text-left"
+        :class="isLanding ? 'border-white/15 text-white/75' : 'border-wnx-border text-wnx-muted'"
       >
-        <p>Revert247 · MIT License · Self-Hosted Fonts (SIL OFL 1.1) · 100% Local Analysis</p>
-        <a
-          href="https://github.com/Ibrahist"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold text-wnx-primary hover:underline inline-flex items-center gap-1.5"
-        >
-          <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
-          <span>github.com/Ibrahist</span>
-        </a>
+        <p>
+          Revert247 &middot; MIT License &middot; Self-Hosted Fonts (SIL OFL 1.1) &middot; 100%
+          Local Analysis
+        </p>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const isLanding = computed(() => route.path === '/')
+</script>
