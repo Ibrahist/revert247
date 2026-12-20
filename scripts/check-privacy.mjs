@@ -108,9 +108,13 @@ for (const dir of extSrcDirs) {
         violations.push(`${rel}: unallowlisted network call (fetch)`)
       } else if (
         !content.includes('if (!enabled) return') ||
-        !content.includes('target.origin !== origin')
+        !content.includes('target.origin !== origin') ||
+        !content.includes("redirect: 'error'") ||
+        !content.includes("credentials: 'omit'")
       ) {
-        violations.push(`${rel}: allowlisted probe file missing opt-in or same-origin guard`)
+        violations.push(
+          `${rel}: allowlisted probe file missing opt-in, same-origin, no-redirect, or credentials-omit guard`,
+        )
       }
     }
   }

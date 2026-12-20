@@ -31,9 +31,13 @@ async function fetchSameOriginPath(origin: string, path: string): Promise<string
       method: 'GET',
       credentials: 'omit',
       cache: 'no-store',
+      // Never follow redirects: a visited site could bounce the probe to a third-party origin,
+      // which would break the "same-origin only" privacy guarantee and let that host inject signals.
+      redirect: 'error',
       signal: controller.signal,
     })
     if (!res.ok) return null
+    if (new URL(res.url || target.toString()).origin !== origin) return null
     const text = await res.text()
     return text.slice(0, 32_768)
   } catch {

@@ -87,6 +87,34 @@ describe('Opt-in deep probes', () => {
     expect(detected.technologies.map((t) => t.name)).toContain('Shopify')
   })
 
+  it('never follows redirects so probes cannot leave the visited origin', async () => {
+    const fetchMock = vi.fn(
+      async (_url: string | URL | Request, _init?: RequestInit) =>
+        new Response('', { status: 404 }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    await runOptInDeepProbes('https://redirect.example.com/', true, 1_000_000)
+
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    for (const call of fetchMock.mock.calls) {
+      expect(call[1]?.redirect).toBe('error')
+      expect(call[1]?.credentials).toBe('omit')
+    }
+  })
+
+  it('discards a probe response whose final URL is on a different origin', async () => {
+    const crossOrigin = new Response('# we use shopify as our ecommerce platform', { status: 200 })
+    Object.defineProperty(crossOrigin, 'url', { value: 'https://other.example.net/robots.txt' })
+    const fetchMock = vi.fn(async (url: string | URL | Request) =>
+      String(url).endsWith('/robots.txt') ? crossOrigin : new Response('', { status: 404 }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const res = await runOptInDeepProbes('https://visited.example.com/', true, 1_000_000)
+    expect(res).toEqual({})
+  })
+
   it('shares the in-flight probe promise across concurrent calls for the same origin without extra requests', async () => {
     let releaseRobots!: (res: Response) => void
     let releaseWpJson!: (res: Response) => void
