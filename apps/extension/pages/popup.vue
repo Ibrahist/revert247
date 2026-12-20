@@ -701,7 +701,12 @@ const copiedColorValue = ref('')
 const summaryCopied = ref(false)
 
 function onKeyDown(e: KeyboardEvent) {
-  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+  const el = document.activeElement
+  const isTyping =
+    !!el &&
+    (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) ||
+      (el as { isContentEditable?: boolean }).isContentEditable === true)
+  if (e.key === '/' && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
     e.preventDefault()
     searchInput.value?.focus()
   }
@@ -803,12 +808,31 @@ const visibleCategories = computed(() => {
   )
 })
 
-async function copyColor(value: string) {
+async function writeClipboard(text: string): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(value)
+    await navigator.clipboard.writeText(text)
+    return true
   } catch {
-    // Fallback silent in non-HTTPS contexts
+    // Popups without clipboard permission/focus (notably Firefox): try the legacy path
   }
+  try {
+    const area = document.createElement('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    const ok = document.execCommand('copy')
+    area.remove()
+    return ok
+  } catch {
+    return false
+  }
+}
+
+async function copyColor(value: string) {
+  if (!(await writeClipboard(value))) return
   copiedColorValue.value = value
   window.setTimeout(() => {
     if (copiedColorValue.value === value) copiedColorValue.value = ''
@@ -817,11 +841,7 @@ async function copyColor(value: string) {
 
 async function copySummary() {
   if (!store.scanResult) return
-  try {
-    await navigator.clipboard.writeText(formatShareableSummary(store.scanResult))
-  } catch {
-    // Ignore clipboard failure
-  }
+  if (!(await writeClipboard(formatShareableSummary(store.scanResult)))) return
   summaryCopied.value = true
   window.setTimeout(() => {
     summaryCopied.value = false
@@ -860,6 +880,7 @@ function downloadExport(format: 'json' | 'csv' | 'md') {
   document.body.appendChild(link)
   link.click()
   link.remove()
-  URL.revokeObjectURL(url)
+  // Revoking synchronously can cancel the download in Firefox/Safari
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 </script>
