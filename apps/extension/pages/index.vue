@@ -1,763 +1,1342 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div class="min-h-screen w-full flex flex-col bg-wnx-bg text-wnx-text">
+  <div class="min-h-screen w-full overflow-x-clip flex flex-col bg-white text-[#0B2E83]">
     <AppNavbar />
 
-    <!-- Boxed Hero -->
-    <section class="wnx-hero-backdrop w-full border-b border-wnx-border">
-      <div
-        class="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
-      >
-        <!-- Left Copy Column -->
-        <div data-reveal class="lg:col-span-7 min-w-0 flex flex-col items-start">
-          <div class="flex flex-wrap items-center gap-2 mb-5">
-            <span
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-wnx-accent/90 text-wnx-black"
-            >
-              <ReactIcon name="LuSparkles" class="w-3.5 h-3.5" />
-              Free &amp; Open Source (MIT)
-            </span>
+    <!-- =================================================================== -->
+    <!-- 1. CRISP FLAT WHITE HERO + SOLID BLUE INTERACTIVE WORKBENCH         -->
+    <!-- =================================================================== -->
+    <section class="w-full bg-white border-b-2 border-[#1447C9]/15">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-16 pb-12 sm:pb-20">
+        <!-- Centered Editorial Hero Copy -->
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center">
+          <div
+            class="inline-flex flex-wrap items-center justify-center gap-x-1.5 sm:gap-x-2 gap-y-0.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#FACC15] text-[#0B2E83] text-[11px] sm:text-xs font-bold mb-5 sm:mb-6 max-w-full"
+          >
+            <span>Manifest V3</span>
+            <span>&middot;</span>
+            <span>{{ categoryList.length }} Categories</span>
+            <span>&middot;</span>
+            <span>{{ totalTechnologies }} Signatures</span>
+            <span>&middot;</span>
+            <span>100% Local</span>
           </div>
 
           <h1
-            class="text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-bold tracking-tight leading-[1.15] text-wnx-text text-balance"
+            class="text-3xl sm:text-5xl lg:text-[66px] font-bold tracking-[-0.035em] leading-[1.08] sm:leading-[1.06] text-[#0B2E83] text-balance"
           >
-            Decode any website’s
+            See what powers
             <span
-              class="text-wnx-primary underline decoration-wnx-accent decoration-4 underline-offset-4"
+              class="block text-[#1447C9] underline decoration-[#FACC15] decoration-4 sm:decoration-[6px] underline-offset-[6px] sm:underline-offset-[10px] pb-1.5 sm:pb-2"
             >
-              tech stack, fonts &amp; colors
+              every website.
             </span>
-            in one click.
           </h1>
 
-          <p class="text-sm sm:text-base lg:text-lg text-wnx-muted mt-5 leading-relaxed max-w-2xl">
-            Revert247 is a privacy-first Manifest V3 extension for
-            <strong class="text-wnx-text font-bold">Chrome, Brave, Edge, and Firefox</strong>.
-            Inspect frameworks, CMS platforms, HTTP headers, typography provenance, and perceptual
-            CIELAB color palettes entirely on your device — never sending visited URLs anywhere.
+          <p class="mt-4 sm:mt-6 text-sm sm:text-lg text-[#0B2E83]/80 leading-relaxed max-w-2xl">
+            Revert247 is a free, open-source web technology profiler for
+            <strong class="text-[#0B2E83] font-bold">Chrome, Brave, Edge, and Firefox</strong>.
+            Automatically detect frameworks, servers, fonts, and CIELAB color palettes — entirely on
+            your device with zero telemetry.
           </p>
 
-          <div
-            class="mt-7 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3"
-          >
+          <!-- Sharp Flat CTA Row (compact on mobile) -->
+          <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              @click="scrollToSection('install')"
+            >
+              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FACC15]" />
+              <span>Install for Free</span>
+              <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </button>
+
+            <NuxtLink
+              to="/popup"
+              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+            >
+              <ReactIcon name="LuRadar" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Try Live Scanner</span>
+            </NuxtLink>
+
             <a
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-6 py-3 rounded-full text-sm font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-md transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
+              class="px-3.5 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
             >
-              <ReactIcon name="LuHeart" class="w-4 h-4 text-wnx-accent" />
+              <ReactIcon name="LuHeart" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Donate</span>
-              <ReactIcon name="SiGithub" class="w-4 h-4" />
             </a>
-
-            <NuxtLink
-              to="/options"
-              class="px-4 py-3 rounded-full text-sm font-bold text-wnx-muted hover:text-wnx-primary transition-colors inline-flex items-center justify-center gap-1.5"
-            >
-              <ReactIcon name="LuSlidersHorizontal" class="w-4 h-4" />
-              <span>Configure Options</span>
-            </NuxtLink>
           </div>
 
-          <!-- Key Metrics Strip -->
+          <!-- Supported Browsers Strip -->
           <div
-            class="mt-8 pt-6 border-t border-wnx-border/80 w-full grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"
+            class="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#0B2E83]"
           >
-            <div>
-              <p class="text-2xl sm:text-3xl font-bold text-wnx-text font-mono-version">
-                {{ totalTechnologies }}
-              </p>
-              <p class="text-xs font-semibold text-wnx-muted mt-0.5">Built-in Signatures</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-bold text-wnx-text font-mono-version">
-                {{ categoryList.length }}
-              </p>
-              <p class="text-xs font-semibold text-wnx-muted mt-0.5">Detection Categories</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-bold text-wnx-primary font-mono-version">4</p>
-              <p class="text-xs font-semibold text-wnx-muted mt-0.5">Browsers Supported</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-bold text-emerald-600 font-mono-version">0</p>
-              <p class="text-xs font-semibold text-wnx-muted mt-0.5">External Telemetry Calls</p>
-            </div>
+            <span class="text-[#0B2E83]/65 mr-0.5 sm:mr-1">Works natively on:</span>
+            <span
+              class="px-2.5 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-3.5 h-3.5" />
+              Chrome
+            </span>
+            <span
+              class="px-2.5 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="SiBrave" color="#FB542B" class="w-3.5 h-3.5" />
+              Brave
+            </span>
+            <span
+              class="px-2.5 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="FaEdge" color="#0078D7" class="w-3.5 h-3.5" />
+              Edge
+            </span>
+            <span
+              class="px-2.5 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="SiFirefoxbrowser" color="#FF7139" class="w-3.5 h-3.5" />
+              Firefox MV3
+            </span>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Live X-Ray Preview -->
-        <div data-reveal data-reveal-delay="1" class="lg:col-span-5 min-w-0">
+        <!-- =============================================================== -->
+        <!-- INTERACTIVE LIVE X-RAY WORKBENCH (FLAT SOLID BLUE FRAME)        -->
+        <!-- =============================================================== -->
+        <div class="mt-8 sm:mt-14 max-w-5xl mx-auto">
           <div
-            class="rounded-3xl bg-white border border-wnx-border shadow-wnx-md overflow-hidden ring-1 ring-blue-600/5"
+            class="rounded-2xl sm:rounded-3xl border-2 border-[#1447C9] bg-white overflow-hidden"
           >
-            <!-- Mock Browser Chrome -->
+            <!-- Solid Royal Blue Browser Chrome -->
             <div
-              class="px-3 sm:px-4 py-3 bg-wnx-surface border-b border-wnx-border flex flex-wrap items-center justify-between gap-2"
+              class="px-3 sm:px-5 py-2.5 sm:py-3 bg-[#1447C9] flex flex-wrap items-center justify-between gap-2 sm:gap-3"
             >
-              <div class="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              <div class="flex items-center gap-2 sm:gap-3 min-w-0 max-w-full">
+                <div class="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white" />
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15]" />
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#0B2E83]" />
+                </div>
+
+                <!-- Selectable Website Tabs -->
+                <div
+                  class="flex items-center gap-1 p-0.5 sm:p-1 rounded-full bg-[#0B2E83] max-w-full overflow-x-auto r247-scroll"
+                >
+                  <button
+                    v-for="(preset, idx) in heroPresets"
+                    :key="preset.domain"
+                    type="button"
+                    class="px-2.5 py-1 sm:px-3 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors whitespace-nowrap shrink-0"
+                    :class="
+                      activePresetIndex === idx
+                        ? 'bg-[#FACC15] text-[#0B2E83]'
+                        : 'text-white/85 hover:text-white'
+                    "
+                    @click="selectHeroPreset(idx)"
+                  >
+                    {{ preset.domain }}
+                  </button>
+                </div>
               </div>
 
-              <div
-                class="flex flex-wrap items-center justify-center gap-1 bg-white border border-wnx-border rounded-full p-0.5 max-w-full"
-              >
-                <button
-                  v-for="(preset, idx) in heroPresets"
-                  :key="preset.domain"
-                  type="button"
-                  class="px-2.5 py-1 rounded-full text-[11px] font-bold font-mono-version transition-all"
-                  :class="
-                    activePresetIndex === idx
-                      ? 'bg-wnx-primary text-white shadow-wnx-sm'
-                      : 'text-wnx-muted hover:text-wnx-text'
-                  "
-                  @click="activePresetIndex = idx"
+              <!-- Right Toolbar Controls: White / Blue Flip + Pinned Badge -->
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center p-0.5 rounded-full bg-[#0B2E83]">
+                  <button
+                    type="button"
+                    class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                    :class="
+                      previewTheme === 'light'
+                        ? 'bg-white text-[#0B2E83]'
+                        : 'text-white/85 hover:text-white'
+                    "
+                    @click="previewTheme = 'light'"
+                  >
+                    <ReactIcon name="LuSun" class="w-3 h-3" />
+                    <span>Light</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                    :class="
+                      previewTheme === 'dark'
+                        ? 'bg-[#FACC15] text-[#0B2E83]'
+                        : 'text-white/85 hover:text-white'
+                    "
+                    @click="previewTheme = 'dark'"
+                  >
+                    <ReactIcon name="LuMoon" class="w-3 h-3" />
+                    <span>Dark</span>
+                  </button>
+                </div>
+
+                <!-- Pinned Extension Icon + Live Yellow Count Badge -->
+                <div
+                  class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white flex items-center justify-center"
+                  title="Auto-scan pinned toolbar badge"
                 >
-                  {{ preset.domain }}
+                  <img
+                    src="/icons/logo.svg"
+                    alt="Revert247 toolbar icon"
+                    width="24"
+                    height="24"
+                    class="w-5 h-5 sm:w-6 sm:h-6 rounded-md"
+                  />
+                  <span
+                    class="absolute -right-1.5 -bottom-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold font-mono-version leading-none border border-[#0B2E83]"
+                    :class="
+                      previewSitePaused ? 'bg-[#0B2E83] text-white' : 'bg-[#FACC15] text-[#0B2E83]'
+                    "
+                  >
+                    {{ previewSitePaused ? 'OFF' : activePreset.detectedCount }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extension Popup Simulation Canvas -->
+            <div
+              class="p-4 sm:p-6 transition-colors duration-200"
+              :class="
+                previewTheme === 'dark' ? 'bg-[#0B2E83] text-white' : 'bg-white text-[#0B2E83]'
+              "
+            >
+              <!-- Popup Top Bar -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2"
+                :class="previewTheme === 'dark' ? 'border-white/15' : 'border-[#1447C9]/15'"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <img
+                    src="/icons/logo.svg"
+                    alt="Revert247"
+                    width="32"
+                    height="32"
+                    class="w-8 h-8 rounded-lg shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold leading-tight">Revert247</p>
+                    <p
+                      class="text-xs font-mono-version truncate"
+                      :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+                    >
+                      https://{{ activePreset.domain }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span
+                    class="px-2.5 py-1 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold font-mono-version bg-[#FACC15] text-[#0B2E83]"
+                  >
+                    {{
+                      previewSitePaused ? 'Worker Online' : `${activePreset.detectedCount} Detected`
+                    }}
+                  </span>
+                  <button
+                    type="button"
+                    class="px-2.5 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1 sm:gap-1.5"
+                    :class="
+                      previewSitePaused
+                        ? previewTheme === 'dark'
+                          ? 'bg-transparent border-white text-white'
+                          : 'bg-white border-[#0B2E83] text-[#0B2E83]'
+                        : previewTheme === 'dark'
+                          ? 'bg-[#1447C9] border-white/30 text-white hover:bg-[#FACC15] hover:text-[#0B2E83] hover:border-[#FACC15]'
+                          : 'bg-[#1447C9] border-[#1447C9] text-white hover:bg-[#0B2E83]'
+                    "
+                    @click="previewSitePaused = !previewSitePaused"
+                  >
+                    <ReactIcon name="LuPower" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <span>{{ previewSitePaused ? 'Off for this site' : 'On for this site' }}</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Paused Per-Site State Preview -->
+              <div
+                v-if="previewSitePaused"
+                class="rounded-2xl border-2 py-12 px-6 text-center flex flex-col items-center gap-4"
+                :class="
+                  previewTheme === 'dark'
+                    ? 'bg-[#1447C9] border-white/20 text-white'
+                    : 'bg-white border-[#1447C9]/20 text-[#0B2E83]'
+                "
+              >
+                <span
+                  class="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#FACC15] text-[#0B2E83]"
+                >
+                  <ReactIcon name="LuPower" class="w-6 h-6" />
+                </span>
+                <p class="text-sm font-semibold max-w-md">
+                  Revert247 is turned off for
+                  <strong class="font-mono-version">{{ activePreset.domain }}</strong>. Toggle back
+                  on anytime to resume automatic scanning.
+                </p>
+                <button
+                  type="button"
+                  class="px-5 py-2 rounded-full text-xs font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] border-2 border-[#0B2E83] inline-flex items-center gap-1.5 transition-colors"
+                  @click="previewSitePaused = false"
+                >
+                  <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
+                  <span>On for this site</span>
                 </button>
               </div>
 
-              <span
-                class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black font-mono-version shrink-0"
-              >
-                {{ activePreset.stack.length }} Detected
-              </span>
-            </div>
-
-            <!-- Interactive Inspector Body -->
-            <div class="p-4 sm:p-5 flex flex-col gap-4">
-              <!-- Stack List -->
-              <div class="space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-wnx-muted">
-                    Detected Stack
-                  </span>
-                  <span
-                    class="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1"
-                  >
-                    <ReactIcon name="LuZap" class="w-3 h-3" />
-                    Scanned locally in {{ activePreset.scanMs }}ms
-                  </span>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-2">
+              <!-- Active 2-Column Extension Masonry Preview -->
+              <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Left Column: Tech Stack + Infra Cards -->
+                <div class="lg:col-span-7 flex flex-col gap-4 min-w-0">
+                  <!-- Tech Stack Card -->
                   <div
-                    v-for="item in activePreset.stack"
-                    :key="item.name"
-                    class="rounded-2xl bg-wnx-surface border border-wnx-border/90 p-3 flex flex-col gap-2"
+                    class="rounded-2xl border-2 p-4"
+                    :class="
+                      previewTheme === 'dark'
+                        ? 'bg-[#1447C9] border-white/20'
+                        : 'bg-white border-[#1447C9]/20'
+                    "
                   >
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-2 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
                         <span
-                          class="w-8 h-8 rounded-xl bg-white border border-wnx-border shadow-wnx-sm flex items-center justify-center shrink-0"
+                          class="w-7 h-7 rounded-lg flex items-center justify-center"
+                          :class="
+                            previewTheme === 'dark'
+                              ? 'bg-[#FACC15] text-[#0B2E83]'
+                              : 'bg-[#1447C9] text-white'
+                          "
                         >
-                          <ReactIcon :name="item.icon" :color="item.color" class="w-4 h-4" />
+                          <ReactIcon name="LuLayers" class="w-4 h-4" />
                         </span>
-                        <div class="min-w-0">
-                          <p class="text-xs font-bold text-wnx-text truncate">{{ item.name }}</p>
-                          <p class="text-[10px] text-wnx-muted truncate">{{ item.category }}</p>
-                        </div>
+                        <span class="text-sm font-bold">Tech Stack</span>
                       </div>
                       <span
-                        class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-wnx-accent/90 text-wnx-black font-mono-version shrink-0"
+                        class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-version"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#FACC15] text-[#0B2E83]'
+                            : 'bg-[#1447C9] text-white'
+                        "
                       >
-                        {{ item.confidence }}%
+                        {{ activePreset.stack.length }}
                       </span>
                     </div>
-                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+
+                    <div class="grid sm:grid-cols-2 gap-2">
                       <div
-                        class="h-full rounded-full transition-all duration-300"
-                        :class="item.confidence >= 95 ? 'bg-wnx-primary' : 'bg-blue-400'"
-                        :style="{ width: `${item.confidence}%` }"
-                      />
+                        v-for="item in activePreset.stack"
+                        :key="item.name"
+                        class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 min-w-0"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#0B2E83] border-white/15'
+                            : 'bg-white border-[#1447C9]/20'
+                        "
+                      >
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <span
+                            class="w-8 h-8 rounded-lg bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
+                          >
+                            <ReactIcon :name="item.icon" :color="item.color" class="w-4 h-4" />
+                          </span>
+                          <div class="min-w-0">
+                            <p
+                              class="text-xs font-bold truncate"
+                              :class="previewTheme === 'dark' ? 'text-white' : 'text-[#1447C9]'"
+                            >
+                              {{ item.name }}
+                            </p>
+                            <p
+                              class="text-[10px] truncate"
+                              :class="
+                                previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'
+                              "
+                            >
+                              {{ item.category }}
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          v-if="item.version"
+                          class="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono-version shrink-0"
+                          :class="
+                            previewTheme === 'dark'
+                              ? 'bg-[#FACC15] text-[#0B2E83]'
+                              : 'bg-[#FACC15] text-[#0B2E83]'
+                          "
+                        >
+                          {{ item.version }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Secondary Categories Row -->
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div
+                      v-for="extra in activePreset.extras"
+                      :key="extra.category"
+                      class="rounded-2xl border-2 p-4"
+                      :class="
+                        previewTheme === 'dark'
+                          ? 'bg-[#1447C9] border-white/20'
+                          : 'bg-white border-[#1447C9]/20'
+                      "
+                    >
+                      <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <ReactIcon
+                            :name="extra.catIcon"
+                            class="w-4 h-4 shrink-0"
+                            :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+                          />
+                          <span class="text-xs font-bold truncate">{{ extra.category }}</span>
+                        </div>
+                        <span
+                          class="px-1.5 py-0.5 rounded-full text-[10px] font-bold font-mono-version"
+                          :class="
+                            previewTheme === 'dark'
+                              ? 'bg-[#FACC15] text-[#0B2E83]'
+                              : 'bg-[#1447C9] text-white'
+                          "
+                        >
+                          1
+                        </span>
+                      </div>
+                      <div
+                        class="rounded-xl border px-3 py-2 flex items-center gap-2.5"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#0B2E83] border-white/15'
+                            : 'bg-white border-[#1447C9]/20'
+                        "
+                      >
+                        <span
+                          class="w-7 h-7 rounded-lg bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
+                        >
+                          <ReactIcon :name="extra.icon" :color="extra.color" class="w-4 h-4" />
+                        </span>
+                        <span
+                          class="text-xs font-bold truncate"
+                          :class="previewTheme === 'dark' ? 'text-white' : 'text-[#1447C9]'"
+                        >
+                          {{ extra.name }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Interactive CIELAB Colors + Primary Fonts -->
+                <div class="lg:col-span-5 flex flex-col gap-4 min-w-0">
+                  <!-- Primary Colors -->
+                  <div
+                    class="rounded-2xl border-2 p-4"
+                    :class="
+                      previewTheme === 'dark'
+                        ? 'bg-[#1447C9] border-white/20'
+                        : 'bg-white border-[#1447C9]/20'
+                    "
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="w-7 h-7 rounded-lg bg-[#FACC15] text-[#0B2E83] flex items-center justify-center"
+                        >
+                          <ReactIcon name="LuPalette" class="w-4 h-4" />
+                        </span>
+                        <span class="text-sm font-bold">Primary Colors</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="px-2.5 py-1 rounded-full text-[10px] font-bold font-mono-version transition-colors"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#0B2E83] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#0B2E83]'
+                            : 'bg-[#1447C9] text-white hover:bg-[#0B2E83]'
+                        "
+                        @click="cycleColorFormat"
+                      >
+                        Format: {{ heroColorFormat }}
+                      </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <button
+                        v-for="swatch in activePreset.colors"
+                        :key="swatch.hex"
+                        type="button"
+                        class="rounded-xl border p-2.5 flex items-center gap-2.5 text-left transition-colors"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#0B2E83] border-white/15 hover:border-[#FACC15]'
+                            : 'bg-white border-[#1447C9]/20 hover:border-[#1447C9]'
+                        "
+                        @click="copyHeroColor(formatColorValue(swatch.hex))"
+                      >
+                        <span
+                          class="w-7 h-7 rounded-lg border border-[#0B2E83]/25 shrink-0"
+                          :style="{ backgroundColor: swatch.hex }"
+                        />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-[11px] font-bold font-mono-version truncate">
+                            {{
+                              copiedHeroColor === formatColorValue(swatch.hex)
+                                ? 'Copied!'
+                                : formatColorValue(swatch.hex)
+                            }}
+                          </p>
+                          <p
+                            class="text-[10px] truncate"
+                            :class="previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'"
+                          >
+                            {{ swatch.role }}
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Primary Fonts Provenance Card -->
+                  <div
+                    class="rounded-2xl border-2 p-4"
+                    :class="
+                      previewTheme === 'dark'
+                        ? 'bg-[#1447C9] border-white/20'
+                        : 'bg-white border-[#1447C9]/20'
+                    "
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="w-7 h-7 rounded-lg flex items-center justify-center"
+                          :class="
+                            previewTheme === 'dark'
+                              ? 'bg-[#FACC15] text-[#0B2E83]'
+                              : 'bg-[#1447C9] text-white'
+                          "
+                        >
+                          <ReactIcon name="LuType" class="w-4 h-4" />
+                        </span>
+                        <span class="text-sm font-bold">Primary Fonts</span>
+                      </div>
+                      <span
+                        class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-version"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#FACC15] text-[#0B2E83]'
+                            : 'bg-[#1447C9] text-white'
+                        "
+                      >
+                        {{ activePreset.fonts.length }}
+                      </span>
+                    </div>
+
+                    <div class="space-y-2">
+                      <div
+                        v-for="font in activePreset.fonts"
+                        :key="font.family"
+                        class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2"
+                        :class="
+                          previewTheme === 'dark'
+                            ? 'bg-[#0B2E83] border-white/15'
+                            : 'bg-white border-[#1447C9]/20'
+                        "
+                      >
+                        <div class="min-w-0">
+                          <p class="text-xs font-bold truncate">{{ font.family }}</p>
+                          <p
+                            class="text-[10px] font-mono-version truncate"
+                            :class="previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'"
+                          >
+                            {{ font.weights }}
+                          </p>
+                        </div>
+                        <span
+                          class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
+                        >
+                          {{ font.source }}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Typography + Color Swatch Row -->
-              <div class="grid sm:grid-cols-2 gap-3 pt-1">
-                <!-- Font Provenance -->
-                <div class="rounded-2xl bg-wnx-surface border border-wnx-border p-3.5">
-                  <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-wnx-muted">
-                      Primary Font
-                    </span>
-                    <span
-                      class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-wnx-primary border border-blue-200/70"
-                    >
-                      {{ activePreset.fontSource }}
-                    </span>
-                  </div>
-                  <p class="text-lg font-bold text-wnx-text leading-tight">
-                    {{ activePreset.fontFamily }}
-                  </p>
-                  <p class="text-[11px] text-wnx-muted font-mono-version mt-1">
-                    Weights {{ activePreset.fontWeights }}
-                  </p>
-                </div>
-
-                <!-- CIELAB Color Swatches -->
-                <div class="rounded-2xl bg-wnx-surface border border-wnx-border p-3.5">
-                  <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-wnx-muted">
-                      CIELAB Palette
-                    </span>
-                    <span
-                      v-if="copiedHeroHex"
-                      class="text-[10px] font-bold text-emerald-700 font-mono-version"
-                    >
-                      Copied {{ copiedHeroHex }}
-                    </span>
-                    <span v-else class="text-[10px] text-wnx-muted">Click to copy</span>
-                  </div>
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                    <button
-                      v-for="hex in activePreset.colors"
-                      :key="hex"
-                      type="button"
-                      class="group flex flex-col items-center gap-1 rounded-xl p-1 bg-white border border-wnx-border hover:border-wnx-primary transition-colors"
-                      :title="`Copy ${hex}`"
-                      @click="copyHeroColor(hex)"
-                    >
-                      <span
-                        class="w-full h-6 rounded-lg border border-black/10"
-                        :style="{ backgroundColor: hex }"
-                      />
-                      <span class="text-[9px] font-bold font-mono-version text-wnx-muted">
-                        {{ hex }}
-                      </span>
-                    </button>
-                  </div>
-                </div>
+              <!-- Workbench Bottom Telemetry Strip -->
+              <div
+                class="mt-4 pt-3.5 border-t-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold"
+                :class="
+                  previewTheme === 'dark'
+                    ? 'border-white/15 text-white/85'
+                    : 'border-[#1447C9]/15 text-[#0B2E83]/80'
+                "
+              >
+                <span class="inline-flex items-center gap-1.5">
+                  <ReactIcon
+                    name="LuZap"
+                    class="w-3.5 h-3.5"
+                    :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+                  />
+                  Scanned locally in
+                  <strong class="font-mono-version">{{ activePreset.scanMs }}ms</strong> &middot;
+                  Zero external requests
+                </span>
+                <span class="font-mono-version">Export: JSON &middot; CSV &middot; Markdown</span>
               </div>
+            </div>
+          </div>
+
+          <!-- Solid Flat Royal Blue 4-Metric Strip -->
+          <div
+            class="mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-[#1447C9] text-white p-5 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+          >
+            <div>
+              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">
+                {{ totalTechnologies }}
+              </p>
+              <p
+                class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FACC15] mt-1"
+              >
+                Built-in Signatures
+              </p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">
+                {{ categoryList.length }}
+              </p>
+              <p
+                class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FACC15] mt-1"
+              >
+                Detection Categories
+              </p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">419</p>
+              <p
+                class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FACC15] mt-1"
+              >
+                Self-Hosted React Icons
+              </p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-[#FACC15]">0</p>
+              <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white mt-1">
+                External Telemetry Calls
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Browser Support Ribbon -->
-    <div class="w-full bg-wnx-surface border-b border-wnx-border">
-      <div
-        class="w-full px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-wnx-muted"
-      >
-        <span class="font-bold text-wnx-text">Cross-Browser Manifest V3 Support</span>
-        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-          <span class="inline-flex items-center gap-1.5">
-            <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-3.5 h-3.5" />
-            Chrome
+    <!-- =================================================================== -->
+    <!-- 2. FLAT INFINITE TECHNOLOGY TICKER RIBBON (ZERO GRADIENTS)          -->
+    <!-- =================================================================== -->
+    <div class="r247-marquee-wrap w-full bg-[#0B2E83] py-3 sm:py-4 overflow-hidden">
+      <div class="r247-marquee-track gap-2 sm:gap-3">
+        <button
+          v-for="(chip, idx) in duplicatedTicker"
+          :key="`${chip.name}-${idx}`"
+          type="button"
+          class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-[#FACC15] text-[#0B2E83] text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 transition-colors shrink-0"
+          @click="inspectTechnology(chip.name, chip.category)"
+        >
+          <span
+            class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white flex items-center justify-center shrink-0"
+          >
+            <ReactIcon :name="chip.icon" :color="chip.color" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </span>
-          <span class="inline-flex items-center gap-1.5">
-            <ReactIcon name="SiBrave" color="#FB542B" class="w-3.5 h-3.5" />
-            Brave
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <ReactIcon name="FaEdge" color="#0078D7" class="w-3.5 h-3.5" />
-            Edge
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <ReactIcon name="SiFirefoxbrowser" color="#FF7139" class="w-3.5 h-3.5" />
-            Firefox MV3
-          </span>
-        </div>
+          <span>{{ chip.name }}</span>
+        </button>
       </div>
     </div>
 
-    <!-- Main Boxed Content Sections -->
-    <main class="w-full flex-1 flex flex-col">
-      <!-- Programming Languages & Tech Stacks Showcase (React Icons) -->
-      <section
-        id="languages-stacks"
-        class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-b border-wnx-border bg-white"
-      >
-        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
+    <!-- =================================================================== -->
+    <!-- 3. FLAT 3-COLOR SWISS BENTO CAPABILITIES (WHITE / BLUE / YELLOW)    -->
+    <!-- =================================================================== -->
+    <section
+      id="capabilities"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83] border-b-2 border-[#1447C9]/15"
+    >
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
+        <div
+          data-reveal
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12"
+        >
+          <div class="max-w-2xl">
             <span
-              class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
+              class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] text-white"
             >
-              <ReactIcon name="LuTerminal" class="w-3.5 h-3.5" />
-              Languages &amp; Tech Stacks
+              <ReactIcon name="LuLayoutGrid" class="w-3.5 h-3.5 text-[#FACC15]" />
+              Precision Capabilities
             </span>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-2">
-              Instant detection for every major language &amp; stack
+            <h2
+              class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] sm:leading-[1.08] text-[#0B2E83]"
+            >
+              Built like a developer tool.
+              <span class="text-[#1447C9]">Polished for everyday speed.</span>
             </h2>
           </div>
-          <p class="text-sm text-wnx-muted max-w-md">
-            Click any programming language or tech stack below to inspect its detection signals in
-            the fingerprint explorer.
+          <p class="text-xs sm:text-base text-[#0B2E83]/80 max-w-md leading-relaxed">
+            Every layer of Revert247 runs locally inside your browser — combining deep multi-signal
+            inspection with instant visual reporting.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- All Programming Languages -->
-          <div
-            data-reveal
-            class="min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-4 sm:p-6 shadow-wnx-sm"
-          >
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span
-                  class="w-9 h-9 rounded-xl bg-blue-50 text-wnx-primary flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon name="LuTerminal" class="w-4 h-4" />
-                </span>
-                <div class="min-w-0">
-                  <h3 class="text-base font-bold leading-tight truncate">Programming Languages</h3>
-                  <p class="text-[11px] text-wnx-muted">
-                    {{ programmingLanguages.length }} built-in language fingerprints
-                  </p>
-                </div>
-              </div>
-              <span
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white font-mono-version shrink-0"
-              >
-                {{ programmingLanguages.length }}
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-              <button
-                v-for="lang in programmingLanguages"
-                :key="lang.name"
-                type="button"
-                class="group rounded-2xl bg-white border border-wnx-border px-2.5 sm:px-3 py-2.5 shadow-wnx-sm hover:border-wnx-primary hover:-translate-y-0.5 transition-all flex items-center gap-2 text-left min-w-0"
-                @click="inspectTechnology(lang.name, 'programming-languages')"
-              >
-                <span
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-wnx-surface border border-wnx-border/80 group-hover:bg-blue-50/70 transition-colors flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon
-                    :name="getTechnologyReactIcon(lang.name, lang.categories).icon"
-                    :color="getTechnologyReactIcon(lang.name, lang.categories).color"
-                    class="w-4 h-4 sm:w-5 sm:h-5"
-                  />
-                </span>
-                <span class="text-xs font-bold text-wnx-text truncate">{{ lang.name }}</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- All Tech Stacks -->
-          <div
-            data-reveal
-            data-reveal-delay="1"
-            class="min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-4 sm:p-6 shadow-wnx-sm"
-          >
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span
-                  class="w-9 h-9 rounded-xl bg-wnx-accent text-wnx-black flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon name="LuLayers" class="w-4 h-4" />
-                </span>
-                <div class="min-w-0">
-                  <h3 class="text-base font-bold leading-tight truncate">Tech Stacks</h3>
-                  <p class="text-[11px] text-wnx-muted">
-                    {{ techStacks.length }} full-stack architecture signatures
-                  </p>
-                </div>
-              </div>
-              <span
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version shrink-0"
-              >
-                {{ techStacks.length }}
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-              <button
-                v-for="stack in techStacks"
-                :key="stack.name"
-                type="button"
-                class="group rounded-2xl bg-white border border-wnx-border px-3 py-2.5 shadow-wnx-sm hover:border-wnx-primary hover:-translate-y-0.5 transition-all flex items-center gap-2.5 text-left min-w-0"
-                @click="inspectTechnology(stack.name, 'tech-stack')"
-              >
-                <span
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-wnx-surface border border-wnx-border/80 group-hover:bg-amber-50/70 transition-colors flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon
-                    :name="getTechnologyReactIcon(stack.name, stack.categories).icon"
-                    :color="getTechnologyReactIcon(stack.name, stack.categories).color"
-                    class="w-4 h-4 sm:w-5 sm:h-5"
-                  />
-                </span>
-                <span class="text-xs font-bold text-wnx-text truncate">{{ stack.name }}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bento Capabilities Showcase -->
-      <section id="capabilities" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span
-              class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
-            >
-              <ReactIcon name="LuLayoutGrid" class="w-3.5 h-3.5" />
-              Core Capabilities
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-              Everything you need to audit a live website
-            </h2>
-          </div>
-          <p class="text-sm text-wnx-muted max-w-md">
-            Built from the ground up as a deterministic TypeScript engine with zero third-party
-            tracking and instant visual reporting.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Bento Card 1: Multi-Signal Engine -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+          <!-- Card 1 (WHITE): Interactive 8-Layer Signal Engine -->
           <article
             data-reveal
-            class="lg:col-span-7 min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
+            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9] p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span
-                  class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-wnx-primary border border-blue-200/80"
+                  class="px-2.5 py-1 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] text-white"
                 >
-                  Multi-Signal Engine
+                  8-Layer Signal Engine
                 </span>
-                <ReactIcon name="LuCpu" class="w-5 h-5 text-wnx-primary" />
+                <ReactIcon name="LuCpu" class="w-5 h-5 text-[#1447C9]" />
               </div>
-              <h3 class="text-2xl font-bold mt-4">Deep 8-Layer Stack Detection</h3>
-              <p class="text-sm text-wnx-muted mt-2 leading-relaxed max-w-xl">
-                Combines passive HTTP response headers, cookie names, meta tags, loaded script URLs,
-                DOM selectors, CSS custom properties, and main-world JavaScript globals with
-                confidence weights, regex version extraction, and transitive
-                <code class="font-mono-version text-wnx-text">implies</code> rules.
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B2E83] mt-3 sm:mt-4">
+                Deterministic Multi-Signal Fingerprinting
+              </h3>
+              <p class="text-xs sm:text-sm text-[#0B2E83]/80 mt-2 leading-relaxed">
+                Select any signal layer below to inspect how Revert247 verifies frameworks, servers,
+                and SaaS platforms with minimal false positives.
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-              <span
-                v-for="signal in signalLayers"
-                :key="signal.label"
-                class="px-3 py-1.5 rounded-xl bg-white border border-wnx-border text-xs font-bold text-wnx-text inline-flex items-center gap-1.5 shadow-wnx-sm"
+            <div class="flex flex-wrap gap-1.5 sm:gap-2">
+              <button
+                v-for="(layer, idx) in signalLayers"
+                :key="layer.label"
+                type="button"
+                class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5"
+                :class="
+                  activeSignalIdx === idx
+                    ? 'bg-[#1447C9] text-white border-[#1447C9]'
+                    : 'bg-white text-[#0B2E83] border-[#1447C9]/25 hover:border-[#1447C9]'
+                "
+                @click="activeSignalIdx = idx"
               >
-                <ReactIcon :name="signal.icon" class="w-3.5 h-3.5 text-wnx-primary" />
-                {{ signal.label }}
-              </span>
-            </div>
-          </article>
-
-          <!-- Bento Card 2: Typography Provenance -->
-          <article
-            data-reveal
-            data-reveal-delay="1"
-            class="lg:col-span-5 min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-wnx-accent text-wnx-black">
-                  Typography
-                </span>
-                <ReactIcon name="LuType" class="w-5 h-5 text-wnx-text" />
-              </div>
-              <h3 class="text-2xl font-bold mt-4">Weighted Font Provenance</h3>
-              <p class="text-sm text-wnx-muted mt-2 leading-relaxed">
-                Samples computed styles across visible text nodes, weights families by rendered area
-                and character count, and identifies Google Fonts, Adobe Fonts, self-hosted WOFF2, or
-                system stacks.
-              </p>
+                <ReactIcon
+                  :name="layer.icon"
+                  class="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                  :class="activeSignalIdx === idx ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+                />
+                <span>{{ layer.label }}</span>
+              </button>
             </div>
 
             <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border p-4 flex items-center justify-between gap-4"
+              class="rounded-2xl bg-white border-2 border-[#1447C9]/25 border-l-4 border-l-[#FACC15] p-4 flex items-start gap-3"
             >
-              <div>
-                <p class="text-3xl font-bold tracking-tight text-wnx-text">Aa Bb</p>
-                <p class="text-xs font-mono-version text-wnx-muted mt-1">
-                  Circular Regular · 400–700
-                </p>
-              </div>
-              <div class="flex flex-col items-end gap-1.5">
-                <span
-                  class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white"
-                >
-                  Self-hosted WOFF2
-                </span>
-                <span class="text-[11px] font-mono-version text-wnx-muted">86% visible area</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bento Card 3: CIELAB Colors -->
-          <article
-            data-reveal
-            class="lg:col-span-5 min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-wnx-accent text-wnx-black">
-                  CIELAB Palette
-                </span>
-                <ReactIcon name="LuPalette" class="w-5 h-5 text-wnx-primary" />
-              </div>
-              <h3 class="text-2xl font-bold mt-4">Perceptual Color Extraction</h3>
-              <p class="text-sm text-wnx-muted mt-2 leading-relaxed">
-                Clusters visible backgrounds, text, borders, and CSS variables using CIELAB
-                <code class="font-mono-version text-wnx-text">ΔE</code> distance, assigns suggested
-                roles, and lets you copy values in HEX, RGB, or HSL.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-              <div
-                v-for="swatch in bentoPalette"
-                :key="swatch.hex"
-                class="rounded-2xl border border-wnx-border p-1.5 bg-wnx-surface text-center"
+              <span
+                class="w-9 h-9 rounded-xl bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0"
               >
-                <div
-                  class="w-full h-10 rounded-xl border border-black/10"
-                  :style="{ backgroundColor: swatch.hex }"
-                />
-                <p class="text-[10px] font-bold font-mono-version mt-1.5 text-wnx-text">
-                  {{ swatch.hex }}
+                <ReactIcon :name="activeSignal.icon" class="w-4 h-4" />
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#0B2E83]">{{ activeSignal.label }}</p>
+                <p class="text-xs text-[#0B2E83]/80 mt-1 leading-relaxed">
+                  {{ activeSignal.detail }}
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- Bento Card 4: Privacy & Export -->
+          <!-- Card 2 (SOLID ROYAL BLUE): Automatic Background Scanning & Live Badge -->
           <article
             data-reveal
             data-reveal-delay="1"
-            class="lg:col-span-7 min-w-0 rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 text-white p-5 sm:p-7 shadow-wnx-md flex flex-col justify-between gap-6"
+            class="lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#1447C9] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div>
               <div class="flex items-center justify-between gap-3">
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25"
-                >
-                  Privacy &amp; Portability
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FACC15] text-[#0B2E83]">
+                  Auto-Scan Badge
                 </span>
-                <ReactIcon name="LuLock" class="w-5 h-5 text-wnx-accent" />
+                <ReactIcon name="LuZap" class="w-5 h-5 text-[#FACC15]" />
               </div>
-              <h3 class="text-2xl font-bold mt-4">Zero Telemetry. Instant Reports.</h3>
-              <p class="text-sm text-blue-100 mt-2 leading-relaxed max-w-xl">
-                Every font, icon, and fingerprint ships inside the extension bundle under strict
-                Manifest V3 CSP (<code class="font-mono-version text-white">script-src 'self'</code
-                >). Export any scan to JSON, CSV, or Markdown, or import custom JSON rules locally.
+              <h3 class="text-2xl font-bold tracking-tight text-white mt-4">
+                Zero-Click Awareness While You Browse
+              </h3>
+              <p class="text-sm text-white/85 mt-2 leading-relaxed">
+                Scans automatically on tab load and navigation, debounces async tag-manager scripts,
+                and displays the live count on your pinned toolbar icon.
               </p>
             </div>
 
-            <div class="grid sm:grid-cols-3 gap-3">
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
-                <p class="text-xs font-bold text-wnx-accent">Strict MV3 CSP</p>
-                <p class="text-xs text-blue-100 mt-1">Zero remote scripts or dynamic evaluation</p>
+            <div class="rounded-2xl bg-[#0B2E83] text-white p-4 border-2 border-white/20 space-y-3">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-white/80">
+                <span class="font-mono-version">tabs.onUpdated &rarr; auto-scan</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold">
+                  Live
+                </span>
               </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
-                <p class="text-xs font-bold text-wnx-accent">JSON · CSV · MD</p>
-                <p class="text-xs text-blue-100 mt-1">One-click export &amp; clipboard summary</p>
+              <div
+                class="rounded-xl bg-white text-[#0B2E83] px-3.5 py-2.5 flex items-center justify-between gap-3"
+              >
+                <span class="text-xs font-bold font-mono-version truncate">
+                  https://acme-cloud.dev
+                </span>
+                <div class="relative shrink-0">
+                  <img
+                    src="/icons/logo.svg"
+                    alt="Revert247"
+                    width="24"
+                    height="24"
+                    class="w-6 h-6 rounded-md"
+                  />
+                  <span
+                    class="absolute -right-1.5 -bottom-1 px-1 py-0.5 rounded text-[9px] font-bold font-mono-version bg-[#FACC15] text-[#0B2E83] leading-none"
+                  >
+                    14
+                  </span>
+                </div>
               </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
-                <p class="text-xs font-bold text-wnx-accent">Custom Rules</p>
-                <p class="text-xs text-blue-100 mt-1">Add internal tech signatures locally</p>
+              <div
+                class="flex items-center justify-between text-[11px] text-white/85 font-semibold"
+              >
+                <span>419 bundled SVG icons</span>
+                <span class="text-[#FACC15]">Instant Light / Dark mode</span>
               </div>
             </div>
           </article>
-        </div>
-      </section>
 
-      <!-- Boxed Interactive Fingerprint Explorer -->
-      <section
-        id="categories"
-        class="scroll-mt-28 wnx-section-tint w-full border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
-      >
-        <div data-reveal class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <!-- Card 3 (SOLID SOLAR YELLOW): Typography Provenance & CIELAB Studio -->
+          <article
+            data-reveal
+            class="lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#FACC15] text-[#0B2E83] p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0B2E83] text-white">
+                  Design Audit
+                </span>
+                <ReactIcon name="LuPalette" class="w-5 h-5 text-[#0B2E83]" />
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight text-[#0B2E83] mt-4">
+                Font Provenance &amp; CIELAB Colors
+              </h3>
+              <p class="text-sm text-[#0B2E83]/85 mt-2 leading-relaxed font-medium">
+                Ranks active fonts by rendered surface area, detects Google Fonts, Adobe Fonts, or
+                self-hosted WOFF2, and extracts perceptually clustered colors using CIELAB
+                <code class="font-mono-version font-bold">&Delta;E</code> distance.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div
+                class="rounded-2xl bg-white border-2 border-[#0B2E83] p-3.5 flex items-center justify-between gap-3"
+              >
+                <div>
+                  <p class="text-xl font-bold tracking-tight text-[#0B2E83]">Aa Bb 123</p>
+                  <p class="text-[11px] font-mono-version text-[#1447C9] font-bold">
+                    DM Sans &middot; 400 / 500 / 700
+                  </p>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#1447C9] text-white"
+                >
+                  Self-hosted WOFF2
+                </span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2">
+                <button
+                  v-for="swatch in bentoPalette"
+                  :key="swatch"
+                  type="button"
+                  class="min-w-0 rounded-xl border-2 border-[#0B2E83] p-1.5 bg-white hover:bg-[#0B2E83] hover:text-white transition-colors text-center"
+                  :title="`Copy ${swatch}`"
+                  @click="copyHeroColor(swatch)"
+                >
+                  <span
+                    class="block w-full h-7 rounded-lg border border-[#0B2E83]/25"
+                    :style="{ backgroundColor: swatch }"
+                  />
+                  <span class="block text-[9px] font-bold font-mono-version mt-1 truncate">
+                    {{ copiedHeroColor === swatch ? 'Copied' : swatch }}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (SOLID DEEP BLUE): Exports & Custom JSON Rules -->
+          <article
+            data-reveal
+            data-reveal-delay="1"
+            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+          >
+            <div class="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+              <div class="max-w-lg">
+                <span
+                  class="px-2.5 py-1 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] text-white"
+                >
+                  Exports &amp; Extensibility
+                </span>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white mt-3 sm:mt-4">
+                  One-Click Reports &amp; Custom Fingerprints
+                </h3>
+                <p class="text-xs sm:text-sm text-white/80 mt-2 leading-relaxed">
+                  Export structured scan snapshots in JSON, CSV, or Markdown, or import your team’s
+                  private JSON signature rules locally in Settings.
+                </p>
+              </div>
+
+              <!-- Format Preview Switcher -->
+              <div class="flex items-center gap-1 p-1 rounded-full bg-[#1447C9] shrink-0">
+                <button
+                  v-for="tab in exportTabs"
+                  :key="tab.id"
+                  type="button"
+                  class="px-2.5 py-1 sm:px-3 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors"
+                  :class="
+                    activeExportTab === tab.id
+                      ? 'bg-[#FACC15] text-[#0B2E83]'
+                      : 'text-white hover:text-[#FACC15]'
+                  "
+                  @click="activeExportTab = tab.id"
+                >
+                  {{ tab.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#1447C9] border-2 border-white/20 overflow-hidden">
+              <div
+                class="px-4 py-2 border-b border-white/15 flex items-center justify-between text-[11px] text-white font-mono-version"
+              >
+                <span>{{ currentExportSnippet.filename }}</span>
+                <button
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                  @click="copySnippet(currentExportSnippet.code, 'export')"
+                >
+                  <ReactIcon
+                    :name="copiedSnippetKey === 'export' ? 'LuCheck' : 'LuCopy'"
+                    class="w-3.5 h-3.5"
+                  />
+                  <span>{{ copiedSnippetKey === 'export' ? 'Copied' : 'Copy' }}</span>
+                </button>
+              </div>
+              <pre
+                class="p-4 text-xs font-mono-version leading-relaxed text-white overflow-x-auto bg-[#0B2E83]"
+              ><code>{{ currentExportSnippet.code }}</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. TABBED LANGUAGES & TECH STACKS OBSERVATORY (PURE WHITE)          -->
+    <!-- =================================================================== -->
+    <section
+      id="languages-stacks"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83]"
+    >
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div
+          data-reveal
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8"
+        >
           <div>
             <span
-              class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
+              class="text-xs font-bold uppercase tracking-widest text-[#1447C9] inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="LuTerminal" class="w-3.5 h-3.5" />
+              Instant Recognition
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83] mt-2">
+              Every major language &amp; full-stack architecture
+            </h2>
+          </div>
+
+          <!-- Flat Segmented Tab Control -->
+          <div
+            class="w-full sm:w-auto inline-flex p-1 rounded-full bg-white border-2 border-[#1447C9] self-start md:self-auto"
+          >
+            <button
+              type="button"
+              class="flex-1 sm:flex-initial justify-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+              :class="
+                showcaseTab === 'languages'
+                  ? 'bg-[#1447C9] text-white'
+                  : 'text-[#0B2E83] hover:text-[#1447C9]'
+              "
+              @click="showcaseTab = 'languages'"
+            >
+              <ReactIcon
+                name="LuTerminal"
+                class="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                :class="showcaseTab === 'languages' ? 'text-[#FACC15]' : ''"
+              />
+              <span>Languages</span>
+              <span class="font-mono-version">{{ programmingLanguages.length }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="flex-1 sm:flex-initial justify-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+              :class="
+                showcaseTab === 'stacks'
+                  ? 'bg-[#1447C9] text-white'
+                  : 'text-[#0B2E83] hover:text-[#1447C9]'
+              "
+              @click="showcaseTab = 'stacks'"
+            >
+              <ReactIcon
+                name="LuLayers"
+                class="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                :class="showcaseTab === 'stacks' ? 'text-[#FACC15]' : ''"
+              />
+              <span>Tech Stacks</span>
+              <span class="font-mono-version">{{ techStacks.length }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          <button
+            v-for="item in activeShowcaseItems"
+            :key="item.name"
+            type="button"
+            class="group rounded-xl sm:rounded-2xl bg-white hover:bg-[#FACC15] border-2 border-[#1447C9]/20 hover:border-[#0B2E83] p-2.5 sm:p-3.5 transition-colors flex items-center gap-2 sm:gap-3 text-left min-w-0"
+            @click="
+              inspectTechnology(
+                item.name,
+                showcaseTab === 'languages' ? 'programming-languages' : 'tech-stack',
+              )
+            "
+          >
+            <span
+              class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
+            >
+              <ReactIcon
+                :name="getTechnologyReactIcon(item.name, item.categories).icon"
+                :color="getTechnologyReactIcon(item.name, item.categories).color"
+                class="w-4 h-4 sm:w-5 sm:h-5"
+              />
+            </span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-[#0B2E83] truncate">{{ item.name }}</span>
+              <span
+                class="block text-[10px] font-bold font-mono-version text-[#1447C9] group-hover:text-[#0B2E83] mt-0.5"
+              >
+                Inspect &rarr;
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. MASTER-DETAIL FINGERPRINT EXPLORER (SOLID ROYAL BLUE #1447C9)    -->
+    <!-- =================================================================== -->
+    <section id="categories" class="scroll-mt-16 sm:scroll-mt-20 w-full bg-[#1447C9] text-white">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
+        <div
+          data-reveal
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10"
+        >
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#FACC15] text-[#0B2E83]"
             >
               <ReactIcon name="LuDatabase" class="w-3.5 h-3.5" />
-              Fingerprint Database
+              Interactive Fingerprint Database
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-              {{ categoryList.length }} Detection Categories · {{ totalTechnologies }} Signatures
+            <h2 class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-tight text-white">
+              {{ categoryList.length }} Categories.
+              <span class="text-[#FACC15]">{{ totalTechnologies }} Signatures.</span>
             </h2>
-            <p class="text-sm text-wnx-muted mt-1.5">
-              Filter by category or search across every built-in technology fingerprint.
+            <p class="mt-2 text-xs sm:text-sm text-white/85">
+              Browse every built-in detection category or search instantly across all rules.
             </p>
           </div>
 
-          <div class="relative w-full sm:w-80">
+          <!-- Crisp White Search Input -->
+          <div class="relative w-full lg:w-96">
             <ReactIcon
               name="LuSearch"
-              class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-wnx-muted pointer-events-none"
+              class="w-4 h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#1447C9] pointer-events-none"
             />
             <input
               v-model="searchQuery"
               type="search"
-              placeholder="Search technologies (e.g. React, Stripe)..."
+              placeholder="Search technologies (e.g. React, Stripe, Nginx)..."
               aria-label="Filter fingerprint catalog"
-              class="w-full pl-9 pr-4 py-2.5 rounded-full text-xs font-semibold bg-white border border-wnx-border text-wnx-text placeholder:text-wnx-muted shadow-wnx-sm"
+              class="w-full pl-10 sm:pl-11 pr-16 sm:pr-20 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-white border-2 border-[#0B2E83] text-[#0B2E83] placeholder:text-[#0B2E83]/50 outline-none"
             />
+            <span
+              class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-[#FACC15] text-[#0B2E83]"
+            >
+              {{ filteredTechnologies.length }}
+            </span>
           </div>
         </div>
 
-        <!-- Category Pills -->
-        <div class="flex flex-wrap gap-2 mb-8">
+        <!-- Mobile Horizontal Category Strip -->
+        <div class="flex lg:hidden gap-1.5 overflow-x-auto pb-3 mb-4 r247-scroll">
           <button
-            v-for="cat in categoryList"
+            v-for="cat in orderedCategories"
             :key="cat.category"
             type="button"
-            class="px-3 py-1.5 rounded-full text-xs font-bold border transition-all inline-flex items-center gap-1.5"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold border-2 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             :class="
               selectedCategory === cat.category && !searchQuery
-                ? 'bg-wnx-primary text-white border-wnx-primary shadow-wnx-sm'
-                : 'bg-white text-wnx-text border-wnx-border hover:border-wnx-primary hover:text-wnx-primary'
+                ? 'bg-[#FACC15] text-[#0B2E83] border-[#FACC15]'
+                : 'bg-[#0B2E83] text-white border-white/20'
             "
             @click="selectCategory(cat.category)"
           >
-            <ReactIcon :name="getCategoryReactIcon(cat.category)" class="w-3.5 h-3.5" />
+            <ReactIcon :name="getCategoryReactIcon(cat.category)" class="w-3 h-3" />
             <span>{{ formatCategoryLabel(cat.category) }}</span>
-            <span
-              class="px-1.5 py-0.5 rounded-full text-[10px] font-mono-version"
-              :class="
-                selectedCategory === cat.category && !searchQuery
-                  ? 'bg-white/20 text-white'
-                  : 'bg-wnx-surface text-wnx-muted'
-              "
-            >
+            <span class="font-mono-version text-[10px]">
               {{ cat.technologies.length }}
             </span>
           </button>
         </div>
 
-        <!-- Results Grid -->
-        <div
-          v-if="filteredTechnologies.length > 0"
-          class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"
-        >
-          <div
-            v-for="tech in filteredTechnologies"
-            :key="`${tech.name}-${tech.website}`"
-            class="rounded-2xl bg-white border border-wnx-border p-4 shadow-wnx-sm hover:border-wnx-primary/60 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+        <!-- Master-Detail Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Crisp White Scrollable Category Rail (Desktop) -->
+          <aside
+            class="hidden lg:block lg:col-span-3 rounded-3xl bg-white border-2 border-[#0B2E83] p-2.5 max-h-[620px] overflow-y-auto r247-scroll"
+            aria-label="Detection categories"
           >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <TechIconBadge :name="tech.name" :categories="tech.categories" />
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-wnx-text truncate">{{ tech.name }}</p>
-                  <p class="text-[11px] text-wnx-primary truncate font-mono-version">
-                    {{ tech.website.replace(/^https?:\/\//, '') }}
-                  </p>
-                </div>
-              </div>
-              <span
-                v-if="tech.implies"
-                class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black shrink-0"
+            <div class="space-y-1">
+              <button
+                v-for="cat in orderedCategories"
+                :key="cat.category"
+                type="button"
+                class="w-full px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-between gap-2 text-left"
+                :class="
+                  selectedCategory === cat.category && !searchQuery
+                    ? 'bg-[#1447C9] text-white'
+                    : 'text-[#0B2E83] hover:bg-[#FACC15]'
+                "
+                @click="selectCategory(cat.category)"
               >
-                implies
+                <span class="flex items-center gap-2 min-w-0">
+                  <ReactIcon
+                    :name="getCategoryReactIcon(cat.category)"
+                    class="w-3.5 h-3.5 shrink-0"
+                    :class="
+                      selectedCategory === cat.category && !searchQuery
+                        ? 'text-[#FACC15]'
+                        : 'text-[#1447C9]'
+                    "
+                  />
+                  <span class="truncate">{{ formatCategoryLabel(cat.category) }}</span>
+                </span>
+                <span
+                  class="px-1.5 py-0.5 rounded-md text-[10px] font-mono-version shrink-0"
+                  :class="
+                    selectedCategory === cat.category && !searchQuery
+                      ? 'bg-[#FACC15] text-[#0B2E83]'
+                      : 'bg-[#1447C9]/10 text-[#1447C9]'
+                  "
+                >
+                  {{ cat.technologies.length }}
+                </span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Crisp White Technology Cards Pane -->
+          <div class="lg:col-span-9 min-w-0">
+            <div
+              class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1 text-xs text-white"
+            >
+              <span v-if="searchQuery">
+                Showing <strong>{{ filteredTechnologies.length }}</strong> matches for "<strong
+                  class="text-[#FACC15]"
+                  >{{ searchQuery }}</strong
+                >"
               </span>
+              <span v-else class="inline-flex items-center gap-2">
+                <ReactIcon
+                  :name="getCategoryReactIcon(selectedCategory)"
+                  class="w-4 h-4 text-[#FACC15]"
+                />
+                <strong class="text-sm">{{ formatCategoryLabel(selectedCategory) }}</strong>
+                <span class="text-white/80">
+                  &middot; {{ filteredTechnologies.length }} built-in signatures
+                </span>
+              </span>
+
+              <button
+                v-if="searchQuery"
+                type="button"
+                class="px-3 py-1 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                @click="searchQuery = ''"
+              >
+                Clear search
+              </button>
             </div>
 
-            <div class="flex flex-wrap gap-1">
-              <span
-                v-for="sig in describeSignals(tech)"
-                :key="sig"
-                class="px-2 py-0.5 rounded-md text-[10px] font-semibold font-mono-version bg-wnx-surface border border-wnx-border text-wnx-muted"
+            <div
+              v-if="filteredTechnologies.length > 0"
+              class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[580px] overflow-y-auto pr-1 r247-scroll"
+            >
+              <div
+                v-for="tech in filteredTechnologies"
+                :key="`${tech.name}-${tech.website}`"
+                class="rounded-2xl bg-white border-2 border-[#0B2E83] p-4 flex flex-col justify-between gap-3 text-[#0B2E83]"
               >
-                {{ sig }}
-              </span>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <TechIconBadge :name="tech.name" :categories="tech.categories" />
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-[#0B2E83] truncate">{{ tech.name }}</p>
+                      <p
+                        class="text-[11px] text-[#1447C9] truncate font-mono-version font-semibold"
+                      >
+                        {{ tech.website.replace(/^https?:\/\//, '') }}
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    v-if="tech.implies"
+                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
+                  >
+                    implies
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap gap-1">
+                  <span
+                    v-for="sig in describeSignals(tech)"
+                    :key="sig"
+                    class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-white border border-[#1447C9]/30 text-[#1447C9]"
+                  >
+                    {{ sig }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              v-else
+              class="rounded-3xl bg-white border-2 border-[#0B2E83] p-12 text-center text-sm text-[#0B2E83]"
+            >
+              No fingerprints matched "<strong>{{ searchQuery }}</strong
+              >".
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div
-          v-else
-          class="rounded-3xl bg-white border border-wnx-border p-10 text-center text-sm text-wnx-muted"
-        >
-          No fingerprints matched "<strong class="text-wnx-text">{{ searchQuery }}</strong
-          >".
-        </div>
-      </section>
-
-      <!-- Architecture / How It Works -->
-      <section id="architecture" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div data-reveal class="mb-10">
+    <!-- =================================================================== -->
+    <!-- 6. 3-STAGE PIPELINE & AUDITABLE PRIVACY VAULT (PURE WHITE)          -->
+    <!-- =================================================================== -->
+    <section
+      id="privacy"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83] border-b-2 border-[#1447C9]/15"
+    >
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
+        <!-- 3-Step Local Architecture Strip -->
+        <div data-reveal class="mb-10 sm:mb-14">
           <span
-            class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
+            class="text-xs font-bold uppercase tracking-widest text-[#1447C9] inline-flex items-center gap-1.5"
           >
             <ReactIcon name="LuNetwork" class="w-3.5 h-3.5" />
-            How It Works
+            Local-First Architecture
           </span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-            Three local stages from page load to full stack breakdown
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83]">
+            Three local stages — never touching a remote server
           </h2>
+
+          <div class="mt-6 sm:mt-8 grid md:grid-cols-3 gap-4 sm:gap-6">
+            <article
+              v-for="(step, idx) in architectureSteps"
+              :key="step.num"
+              data-reveal
+              :data-reveal-delay="idx"
+              class="min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9]/25 p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="px-2.5 py-1 sm:px-3 rounded-full bg-[#FACC15] text-[#0B2E83] font-mono-version text-[11px] sm:text-xs font-bold"
+                >
+                  STEP {{ step.num }}
+                </span>
+                <span
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1447C9] text-white flex items-center justify-center"
+                >
+                  <ReactIcon :name="step.icon" class="w-4 h-4 sm:w-5 sm:h-5" />
+                </span>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#0B2E83]">{{ step.title }}</h3>
+                <p class="text-xs sm:text-sm text-[#0B2E83]/80 mt-1.5 sm:mt-2 leading-relaxed">
+                  {{ step.description }}
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <article
-            v-for="(step, idx) in architectureSteps"
-            :key="step.num"
-            data-reveal
-            :data-reveal-delay="idx"
-            class="rounded-3xl bg-wnx-surface border border-wnx-border p-7 shadow-wnx-sm flex flex-col gap-4"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="w-10 h-10 rounded-2xl bg-wnx-primary text-white font-bold font-mono-version text-sm flex items-center justify-center shadow-wnx-sm"
-              >
-                {{ step.num }}
-              </span>
-              <ReactIcon :name="step.icon" class="w-6 h-6 text-wnx-primary/80" />
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-wnx-text">{{ step.title }}</h3>
-              <p class="text-sm text-wnx-muted mt-2 leading-relaxed">{{ step.description }}</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Privacy & Permissions -->
-      <section
-        id="privacy"
-        class="scroll-mt-28 w-full bg-wnx-surface border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
-      >
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Privacy Commitments + Permissions Table -->
+        <div
+          id="architecture"
+          class="pt-8 sm:pt-12 border-t-2 border-[#1447C9]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start"
+        >
           <div data-reveal class="lg:col-span-5 min-w-0">
             <span
-              class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#FACC15] text-[#0B2E83]"
             >
               <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5" />
-              Privacy &amp; Minimal Permissions
+              Privacy &amp; Least Privilege
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-              Auditable, least-privilege browser access
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B2E83]">
+              Auditable permissions, zero tracking
             </h2>
-            <p class="text-sm text-wnx-muted mt-3 leading-relaxed">
-              Revert247 bundles all fonts, icons, and fingerprint databases directly inside the
-              package and makes zero network calls by default. Optional same-origin deep probes
-              (<code class="font-mono-version text-wnx-text">/robots.txt</code> and
-              <code class="font-mono-version text-wnx-text">/wp-json</code> with
-              <code class="font-mono-version text-wnx-text">credentials: 'omit'</code>) stay off
-              unless explicitly enabled in Options.
+            <p class="mt-3 text-sm text-[#0B2E83]/80 leading-relaxed">
+              Every font, icon, and fingerprint signature ships inside the extension package under a
+              strict Manifest V3 CSP (<code class="font-mono-version font-bold text-[#1447C9]"
+                >script-src 'self'</code
+              >). Optional same-origin deep probes stay disabled unless you explicitly enable them.
             </p>
 
-            <ul class="mt-6 space-y-2.5 text-sm font-semibold text-wnx-text">
-              <li class="flex items-center gap-2.5">
-                <ReactIcon name="LuCheck" class="w-4 h-4 text-emerald-600" />
-                Cookie values are always discarded — only cookie names are matched
+            <ul class="mt-6 space-y-3 text-sm font-semibold text-[#0B2E83]">
+              <li class="flex items-start gap-2.5">
+                <span
+                  class="w-5 h-5 rounded-full bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <ReactIcon name="LuCheck" class="w-3.5 h-3.5" />
+                </span>
+                <span>Cookie values are immediately discarded — only cookie names are matched</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <ReactIcon name="LuCheck" class="w-4 h-4 text-emerald-600" />
-                Automated CI blocks remote scripts, remote fonts, and dynamic code evaluation
+              <li class="flex items-start gap-2.5">
+                <span
+                  class="w-5 h-5 rounded-full bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <ReactIcon name="LuCheck" class="w-3.5 h-3.5" />
+                </span>
+                <span>
+                  CI automatically blocks remote scripts, remote fonts, and dynamic code evaluation
+                </span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <ReactIcon name="LuCheck" class="w-4 h-4 text-emerald-600" />
-                Per-tab scan buffers live in ephemeral session storage only
+              <li class="flex items-start gap-2.5">
+                <span
+                  class="w-5 h-5 rounded-full bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <ReactIcon name="LuCheck" class="w-3.5 h-3.5" />
+                </span>
+                <span>One-click On/Off per-site pause &amp; ephemeral session scan buffers</span>
               </li>
             </ul>
           </div>
@@ -765,336 +1344,317 @@
           <div
             data-reveal
             data-reveal-delay="1"
-            class="lg:col-span-7 min-w-0 rounded-3xl bg-white border border-wnx-border shadow-wnx-sm overflow-hidden"
+            class="lg:col-span-7 min-w-0 rounded-3xl bg-white border-2 border-[#1447C9] overflow-hidden"
           >
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs border-collapse">
+              <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
                 <thead>
-                  <tr class="bg-wnx-surface border-b border-wnx-border text-wnx-muted uppercase">
-                    <th class="py-3.5 px-5 font-bold">Permission</th>
-                    <th class="py-3.5 px-5 font-bold">Purpose</th>
-                    <th class="py-3.5 px-5 font-bold">Scope</th>
+                  <tr class="bg-[#1447C9] text-white uppercase">
+                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Permission</th>
+                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Purpose</th>
+                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Scope</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-wnx-border">
+                <tbody class="divide-y divide-[#1447C9]/15">
                   <tr
                     v-for="perm in permissionsList"
                     :key="perm.name"
-                    class="hover:bg-wnx-surface/60"
+                    class="hover:bg-[#FACC15]/15 transition-colors"
                   >
                     <td
-                      class="py-3.5 px-5 font-mono-version font-bold text-wnx-primary whitespace-nowrap"
+                      class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-mono-version font-bold text-[#1447C9] whitespace-nowrap"
                     >
                       {{ perm.name }}
                     </td>
-                    <td class="py-3.5 px-5 text-wnx-text">{{ perm.purpose }}</td>
-                    <td class="py-3.5 px-5 text-wnx-muted whitespace-nowrap">{{ perm.scope }}</td>
+                    <td class="py-2.5 px-3 sm:py-3.5 sm:px-5 text-[#0B2E83]">{{ perm.purpose }}</td>
+                    <td
+                      class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-semibold text-[#0B2E83]/75 whitespace-nowrap"
+                    >
+                      {{ perm.scope }}
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Cross-Browser Installation -->
-      <section id="install" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <!-- =================================================================== -->
+    <!-- 7. INTERACTIVE CROSS-BROWSER INSTALL HUB (PURE WHITE + SOLID BLUE)  -->
+    <!-- =================================================================== -->
+    <section id="install" class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83]">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
+        <div
+          data-reveal
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10"
+        >
           <div>
             <span
-              class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
+              class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] text-white"
             >
-              <ReactIcon name="LuBoxes" class="w-3.5 h-3.5" />
+              <ReactIcon name="LuBoxes" class="w-3.5 h-3.5 text-[#FACC15]" />
               Cross-Browser Setup
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-              Download &amp; install in Chrome, Brave, Edge, or Firefox
+            <h2 class="mt-3 sm:mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83]">
+              Install Revert247 in under 60 seconds
             </h2>
-            <p class="text-sm text-wnx-muted mt-1.5 max-w-2xl">
-              Visit the GitHub
-              <a
-                href="https://github.com/Ibrahist/Revert247/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-bold text-wnx-primary hover:underline"
-              >
-                Latest Release
-              </a>
-              page of the Revert247 repository, download the archive for your browser, extract it,
-              and load it using the steps below.
+            <p class="mt-2 text-xs sm:text-sm text-[#0B2E83]/80 max-w-xl">
+              Choose your browser below to download the matching Manifest V3 release package or
+              build directly from source.
             </p>
           </div>
+
           <a
             href="https://github.com/Ibrahist/Revert247/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-colors inline-flex items-center gap-2 self-start md:self-auto shrink-0"
+            class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2 self-start md:self-auto shrink-0"
           >
-            <ReactIcon name="SiGithub" class="w-4 h-4" />
-            <span>Download Latest Release</span>
-            <ReactIcon name="LuDownload" class="w-3.5 h-3.5" />
+            <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span>GitHub Latest Release</span>
+            <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- 1. Google Chrome Card -->
-          <div
-            data-reveal
-            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+        <!-- Interactive Browser Selector Pills -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6">
+          <button
+            v-for="browserItem in browserGuides"
+            :key="browserItem.id"
+            type="button"
+            class="rounded-xl sm:rounded-2xl border-2 p-2.5 sm:p-4 text-left transition-colors flex items-center gap-2 sm:gap-3"
+            :class="
+              activeBrowserId === browserItem.id
+                ? 'bg-[#1447C9] text-white border-[#1447C9]'
+                : 'bg-white text-[#0B2E83] border-[#1447C9]/25 hover:border-[#1447C9]'
+            "
+            @click="activeBrowserId = browserItem.id"
           >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-2.5">
+            <span
+              class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border border-[#1447C9]/15 flex items-center justify-center shrink-0"
+            >
+              <ReactIcon
+                :name="browserItem.icon"
+                :color="browserItem.color"
+                class="w-4 h-4 sm:w-5 sm:h-5"
+              />
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold truncate">{{ browserItem.name }}</p>
+              <p
+                class="text-[10px] sm:text-[11px] font-semibold truncate"
+                :class="activeBrowserId === browserItem.id ? 'text-[#FACC15]' : 'text-[#1447C9]'"
+              >
+                {{ browserItem.subtitle }}
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Selected Browser Walkthrough + Build From Source -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+          <!-- Selected Browser Guide (White) -->
+          <div
+            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9] p-4 sm:p-8"
+          >
+            <div
+              class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-5 sm:mb-6 border-b-2 border-[#1447C9]/15"
+            >
+              <div class="flex items-center gap-2.5 sm:gap-3">
                 <span
-                  class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0"
+                  class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border-2 border-[#1447C9]/20 flex items-center justify-center"
                 >
-                  <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-5 h-5" />
+                  <ReactIcon
+                    :name="activeBrowser.icon"
+                    :color="activeBrowser.color"
+                    class="w-5 h-5 sm:w-6 sm:h-6"
+                  />
                 </span>
                 <div>
-                  <h3 class="text-lg font-bold">Google Chrome</h3>
-                  <p class="text-xs text-wnx-muted">Chrome Manifest V3 release package</p>
+                  <h3 class="text-base sm:text-xl font-bold text-[#0B2E83]">
+                    {{ activeBrowser.name }}
+                  </h3>
+                  <p class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9]">
+                    {{ activeBrowser.archive }}
+                  </p>
                 </div>
               </div>
+
               <a
                 href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+                class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5"
               >
-                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
-                Latest Release
+                <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span>Download Archive</span>
               </a>
             </div>
 
+            <!-- Copyable Extensions URL Bar -->
             <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
+              class="rounded-2xl bg-white border-2 border-[#1447C9]/25 px-3 sm:px-4 py-2.5 sm:py-3 mb-5 sm:mb-6 flex items-center justify-between gap-2.5 sm:gap-3"
             >
-              revert247-chrome-*.zip
-            </div>
-
-            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
-              <li>
-                Go to the
-                <a
-                  href="https://github.com/Ibrahist/Revert247/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-bold text-wnx-primary hover:underline"
-                >
-                  GitHub Latest Release
-                </a>
-                page, download
-                <code class="font-mono-version text-wnx-text">revert247-chrome-*.zip</code>, and
-                extract it.
-              </li>
-              <li>
-                Open <code class="font-mono-version text-wnx-primary">chrome://extensions</code> in
-                the address bar.
-              </li>
-              <li>
-                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (top-right corner).
-              </li>
-              <li>
-                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Revert247</strong> from the toolbar.
-              </li>
-            </ol>
-          </div>
-
-          <!-- 2. Brave Browser Card -->
-          <div
-            data-reveal
-            data-reveal-delay="1"
-            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-2.5">
+              <div class="min-w-0">
                 <span
-                  class="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center shrink-0"
+                  class="block text-[10px] font-bold uppercase tracking-wider text-[#0B2E83]/65"
                 >
-                  <ReactIcon name="SiBrave" color="#FB542B" class="w-5 h-5" />
+                  Extensions Page URL
                 </span>
-                <div>
-                  <h3 class="text-lg font-bold">Brave Browser</h3>
-                  <p class="text-xs text-wnx-muted">Runs the Chrome MV3 package natively</p>
-                </div>
-              </div>
-              <a
-                href="https://github.com/Ibrahist/Revert247/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-              >
-                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
-                Latest Release
-              </a>
-            </div>
-
-            <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
-            >
-              revert247-chrome-*.zip
-            </div>
-
-            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
-              <li>
-                Go to the
-                <a
-                  href="https://github.com/Ibrahist/Revert247/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-bold text-wnx-primary hover:underline"
+                <code
+                  class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9] break-all"
                 >
-                  GitHub Latest Release
-                </a>
-                page, download
-                <code class="font-mono-version text-wnx-text">revert247-chrome-*.zip</code>, and
-                extract it.
-              </li>
-              <li>
-                Open <code class="font-mono-version text-wnx-primary">brave://extensions</code> in
-                the address bar.
-              </li>
-              <li>
-                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (top-right corner).
-              </li>
-              <li>
-                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Revert247</strong> in Brave’s toolbar.
-              </li>
-            </ol>
-          </div>
-
-          <!-- 3. Microsoft Edge Card -->
-          <div
-            data-reveal
-            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span
-                  class="w-10 h-10 rounded-2xl bg-sky-50 flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon name="FaEdge" color="#0078D7" class="w-5 h-5" />
-                </span>
-                <div>
-                  <h3 class="text-lg font-bold">Microsoft Edge</h3>
-                  <p class="text-xs text-wnx-muted">Edge Manifest V3 release package</p>
-                </div>
-              </div>
-              <a
-                href="https://github.com/Ibrahist/Revert247/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-              >
-                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
-                Latest Release
-              </a>
-            </div>
-
-            <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
-            >
-              revert247-edge-*.zip
-            </div>
-
-            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
-              <li>
-                Go to the
-                <a
-                  href="https://github.com/Ibrahist/Revert247/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-bold text-wnx-primary hover:underline"
-                >
-                  GitHub Latest Release
-                </a>
-                page, download
-                <code class="font-mono-version text-wnx-text">revert247-edge-*.zip</code>, and
-                extract it.
-              </li>
-              <li>
-                Open <code class="font-mono-version text-wnx-primary">edge://extensions</code> in
-                the address bar.
-              </li>
-              <li>
-                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (left sidebar or top
-                toggle).
-              </li>
-              <li>
-                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Revert247</strong> to the toolbar.
-              </li>
-            </ol>
-          </div>
-
-          <!-- 4. Mozilla Firefox Card -->
-          <div
-            data-reveal
-            data-reveal-delay="1"
-            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span
-                  class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0"
-                >
-                  <ReactIcon name="SiFirefoxbrowser" color="#FF7139" class="w-5 h-5" />
-                </span>
-                <div>
-                  <h3 class="text-lg font-bold">Mozilla Firefox (MV3)</h3>
-                  <p class="text-xs text-wnx-muted">Gecko Manifest V3 release package</p>
-                </div>
-              </div>
-              <a
-                href="https://github.com/Ibrahist/Revert247/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-              >
-                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
-                Latest Release
-              </a>
-            </div>
-
-            <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
-            >
-              revert247-firefox-*.zip
-            </div>
-
-            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
-              <li>
-                Go to the
-                <a
-                  href="https://github.com/Ibrahist/Revert247/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-bold text-wnx-primary hover:underline"
-                >
-                  GitHub Latest Release
-                </a>
-                page, download
-                <code class="font-mono-version text-wnx-text">revert247-firefox-*.zip</code>, and
-                extract the archive.
-              </li>
-              <li>
-                Open
-                <code class="font-mono-version text-wnx-primary break-all">
-                  about:debugging#/runtime/this-firefox
+                  {{ activeBrowser.extensionsUrl }}
                 </code>
-                .
-              </li>
-              <li>Click <strong class="text-wnx-text">Load Temporary Add-on...</strong></li>
-              <li>
-                Select <code class="font-mono-version text-wnx-text">manifest.json</code> inside the
-                extracted folder.
+              </div>
+              <button
+                type="button"
+                class="px-2.5 py-1.5 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white inline-flex items-center gap-1 sm:gap-1.5 shrink-0 transition-colors"
+                @click="copySnippet(activeBrowser.extensionsUrl, 'browserUrl')"
+              >
+                <ReactIcon
+                  :name="copiedSnippetKey === 'browserUrl' ? 'LuCheck' : 'LuCopy'"
+                  class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]"
+                />
+                <span>{{ copiedSnippetKey === 'browserUrl' ? 'Copied' : 'Copy URL' }}</span>
+              </button>
+            </div>
+
+            <ol class="space-y-3 sm:space-y-3.5">
+              <li
+                v-for="(stepText, sIdx) in activeBrowser.steps"
+                :key="stepText"
+                class="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#0B2E83]"
+              >
+                <span
+                  class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#1447C9] text-[#FACC15] font-mono-version text-[11px] sm:text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  {{ sIdx + 1 }}
+                </span>
+                <span class="leading-relaxed">{{ stepText }}</span>
               </li>
             </ol>
+          </div>
+
+          <!-- Build From Source Solid Deep Blue Terminal -->
+          <div
+            class="lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FACC15] text-[#0B2E83]">
+                  Build From Source
+                </span>
+                <ReactIcon name="LuTerminal" class="w-4 h-4 text-[#FACC15]" />
+              </div>
+              <h3 class="text-xl font-bold text-white">Reproducible Local Build</h3>
+              <p class="text-xs text-white/80 mt-1.5 leading-relaxed">
+                Requires Node.js &ge; 22 and pnpm &ge; 10. Builds Chromium, Edge, and Firefox MV3
+                packages in one command.
+              </p>
+
+              <div class="mt-5 rounded-2xl bg-[#1447C9] border-2 border-white/20 overflow-hidden">
+                <div
+                  class="px-4 py-2 border-b border-white/15 flex items-center justify-between text-[11px] font-mono-version text-white"
+                >
+                  <span>terminal</span>
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                    @click="copySnippet(buildCommands, 'buildCmd')"
+                  >
+                    <ReactIcon
+                      :name="copiedSnippetKey === 'buildCmd' ? 'LuCheck' : 'LuCopy'"
+                      class="w-3.5 h-3.5"
+                    />
+                    <span>{{ copiedSnippetKey === 'buildCmd' ? 'Copied' : 'Copy' }}</span>
+                  </button>
+                </div>
+                <pre
+                  class="p-4 text-xs font-mono-version leading-relaxed text-[#FACC15] overflow-x-auto bg-[#0B2E83]"
+                ><code>{{ buildCommands }}</code></pre>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center font-mono-version text-[11px]">
+              <div class="rounded-xl bg-[#1447C9] border border-white/20 py-2 px-2">
+                <span class="block text-white/75 text-[10px]">Chrome / Brave</span>
+                <span class="text-white font-bold">dist/chrome</span>
+              </div>
+              <div class="rounded-xl bg-[#1447C9] border border-white/20 py-2 px-2">
+                <span class="block text-white/75 text-[10px]">Edge</span>
+                <span class="text-white font-bold">dist/edge</span>
+              </div>
+              <div class="rounded-xl bg-[#1447C9] border border-white/20 py-2 px-2">
+                <span class="block text-white/75 text-[10px]">Firefox</span>
+                <span class="text-[#FACC15] font-bold">dist/firefox</span>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. BOLD FLAT YELLOW FINAL CTA BANNER (ZERO GRADIENTS)               -->
+    <!-- =================================================================== -->
+    <section class="w-full bg-white pb-12 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div
+          data-reveal
+          class="rounded-2xl sm:rounded-3xl bg-[#FACC15] border-2 border-[#0B2E83] p-6 sm:p-12 text-center text-[#0B2E83]"
+        >
+          <img
+            src="/icons/logo.svg"
+            alt="Revert247"
+            width="52"
+            height="52"
+            class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl mx-auto mb-4 sm:mb-5 border-2 border-white"
+          />
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83]">
+            Ready to inspect any website locally?
+          </h2>
+          <p
+            class="mt-2.5 sm:mt-3 text-xs sm:text-base text-[#0B2E83]/85 max-w-xl mx-auto font-medium"
+          >
+            Free, open-source under MIT, and engineered for zero telemetry across Chrome, Brave,
+            Edge, and Firefox.
+          </p>
+
+          <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <a
+              href="https://github.com/Ibrahist/Revert247/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+            >
+              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FACC15]" />
+              <span>Download Latest Release</span>
+            </a>
+
+            <a
+              href="https://github.com/Ibrahist/Revert247"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white border-2 border-[#0B2E83] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+            >
+              <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Star on GitHub</span>
+            </a>
+
+            <NuxtLink
+              to="/options"
+              class="px-3.5 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#0B2E83] hover:underline inline-flex items-center gap-1.5"
+            >
+              <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Configure Settings</span>
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <AppFooter />
   </div>
@@ -1115,17 +1675,26 @@ import type { ReactIconName } from '~/src/utils/reactIconsData'
 const { t } = useI18n()
 useScrollReveal()
 
+// ---------------------------------------------------------------------------
+// Hero Interactive Workbench State
+// ---------------------------------------------------------------------------
 interface HeroPreset {
   domain: string
+  detectedCount: number
   scanMs: number
-  fontFamily: string
-  fontWeights: string
-  fontSource: string
-  colors: string[]
+  colors: Array<{ hex: string; role: string }>
+  fonts: Array<{ family: string; weights: string; source: string }>
   stack: Array<{
     name: string
     category: string
-    confidence: number
+    version?: string
+    icon: ReactIconName
+    color: string
+  }>
+  extras: Array<{
+    category: string
+    catIcon: ReactIconName
+    name: string
     icon: ReactIconName
     color: string
   }>
@@ -1133,116 +1702,192 @@ interface HeroPreset {
 
 const heroPresets: HeroPreset[] = [
   {
-    domain: 'nuxt.com',
-    scanMs: 14,
-    fontFamily: 'Circular Regular',
-    fontWeights: '400 · 600 · 700',
-    fontSource: 'Self-hosted',
-    colors: ['#2563EB', '#FACC15', '#0F172A', '#F8FAFC'],
-    stack: [
-      {
-        name: 'Nuxt 3',
-        category: 'JS Framework',
-        confidence: 100,
-        icon: 'SiNuxt',
-        color: '#00DC82',
-      },
-      {
-        name: 'Vue.js 3.5',
-        category: 'UI Framework',
-        confidence: 100,
-        icon: 'SiVuedotjs',
-        color: '#4FC08D',
-      },
-      {
-        name: 'Tailwind CSS',
-        category: 'CSS Framework',
-        confidence: 98,
-        icon: 'SiTailwindcss',
-        color: '#06B6D4',
-      },
-      {
-        name: 'Cloudflare',
-        category: 'CDN & Edge',
-        confidence: 96,
-        icon: 'SiCloudflare',
-        color: '#F38020',
-      },
+    domain: 'acme-cloud.dev',
+    detectedCount: 14,
+    scanMs: 12,
+    colors: [
+      { hex: '#1447C9', role: 'Primary Blue' },
+      { hex: '#0B2E83', role: 'Deep Blue' },
+      { hex: '#FACC15', role: 'Yellow' },
+      { hex: '#FFFFFF', role: 'White' },
     ],
-  },
-  {
-    domain: 'shopify.com',
-    scanMs: 19,
-    fontFamily: 'Inter',
-    fontWeights: '400 · 500 · 700',
-    fontSource: 'Self-hosted',
-    colors: ['#16A34A', '#0F172A', '#E2E8F0', '#FFFFFF'],
+    fonts: [
+      { family: 'Inter', weights: '400, 500, 600, 700', source: 'Google Fonts' },
+      { family: 'JetBrains Mono', weights: '500, 600', source: 'Self-hosted' },
+    ],
     stack: [
       {
-        name: 'Shopify',
-        category: 'Ecommerce',
-        confidence: 100,
-        icon: 'SiShopify',
-        color: '#7AB55C',
+        name: 'Next.js',
+        category: 'Web Framework',
+        version: 'v15.2.0',
+        icon: 'SiNextdotjs',
+        color: '#0B2E83',
       },
       {
         name: 'React',
         category: 'JS Framework',
-        confidence: 95,
+        version: 'v19.0.0',
         icon: 'SiReact',
-        color: '#0EA5E9',
+        color: '#1447C9',
       },
       {
-        name: 'Cloudflare',
-        category: 'Reverse Proxy',
-        confidence: 97,
-        icon: 'SiCloudflare',
-        color: '#F38020',
+        name: 'Tailwind CSS',
+        category: 'UI Framework',
+        version: 'v4.0',
+        icon: 'SiTailwindcss',
+        color: '#1447C9',
+      },
+      { name: 'Vercel', category: 'PaaS & Edge', icon: 'SiVercel', color: '#0B2E83' },
+    ],
+    extras: [
+      {
+        category: 'Payment Processors',
+        catIcon: 'LuCreditCard',
+        name: 'Stripe',
+        icon: 'SiStripe',
+        color: '#1447C9',
       },
       {
-        name: 'HSTS',
-        category: 'Security',
-        confidence: 100,
-        icon: 'LuShieldCheck',
-        color: '#2563EB',
+        category: 'Authentication',
+        catIcon: 'LuKeyRound',
+        name: 'Auth0',
+        icon: 'SiAuth0',
+        color: '#0B2E83',
+      },
+    ],
+  },
+  {
+    domain: 'nuxt.com',
+    detectedCount: 11,
+    scanMs: 14,
+    colors: [
+      { hex: '#1447C9', role: 'Primary Blue' },
+      { hex: '#0B2E83', role: 'Deep Blue' },
+      { hex: '#FACC15', role: 'Yellow' },
+      { hex: '#FFFFFF', role: 'White' },
+    ],
+    fonts: [
+      { family: 'DM Sans', weights: '400, 500, 700', source: 'Self-hosted' },
+      { family: 'Fira Code', weights: '400, 500', source: 'Google Fonts' },
+    ],
+    stack: [
+      {
+        name: 'Nuxt',
+        category: 'JS Framework',
+        version: 'v3.16',
+        icon: 'SiNuxt',
+        color: '#1447C9',
+      },
+      {
+        name: 'Vue.js',
+        category: 'UI Library',
+        version: 'v3.5',
+        icon: 'SiVuedotjs',
+        color: '#1447C9',
+      },
+      {
+        name: 'Tailwind CSS',
+        category: 'UI Framework',
+        version: 'v4.0',
+        icon: 'SiTailwindcss',
+        color: '#1447C9',
+      },
+      { name: 'Cloudflare', category: 'CDN & Edge', icon: 'SiCloudflare', color: '#0B2E83' },
+    ],
+    extras: [
+      {
+        category: 'Analytics',
+        catIcon: 'LuChartNoAxesCombined',
+        name: 'Plausible',
+        icon: 'SiPlausibleanalytics',
+        color: '#1447C9',
+      },
+      {
+        category: 'Search Engines',
+        catIcon: 'LuSearchCode',
+        name: 'Algolia',
+        icon: 'SiAlgolia',
+        color: '#1447C9',
       },
     ],
   },
   {
     domain: 'stripe.com',
+    detectedCount: 12,
     scanMs: 16,
-    fontFamily: 'Plus Jakarta',
-    fontWeights: '500 · 600 · 700',
-    fontSource: 'Google Fonts',
-    colors: ['#4F46E5', '#0EA5E9', '#0F172A', '#F1F5F9'],
+    colors: [
+      { hex: '#1447C9', role: 'Primary Blue' },
+      { hex: '#0B2E83', role: 'Deep Blue' },
+      { hex: '#FACC15', role: 'Yellow' },
+      { hex: '#FFFFFF', role: 'White' },
+    ],
+    fonts: [
+      { family: 'Sohne', weights: '400, 500, 600', source: 'Self-hosted' },
+      { family: 'Source Code Pro', weights: '500, 600', source: 'Google Fonts' },
+    ],
     stack: [
+      { name: 'Stripe', category: 'Payments', icon: 'SiStripe', color: '#1447C9' },
       {
-        name: 'Stripe',
-        category: 'Payments',
-        confidence: 100,
-        icon: 'SiStripe',
-        color: '#635BFF',
-      },
-      {
-        name: 'Next.js',
+        name: 'React',
         category: 'JS Framework',
-        confidence: 96,
-        icon: 'SiNextdotjs',
-        color: '#0F172A',
+        version: 'v18.3',
+        icon: 'SiReact',
+        color: '#1447C9',
+      },
+      { name: 'Fastly', category: 'CDN', icon: 'SiFastly', color: '#0B2E83' },
+      { name: 'Mapbox', category: 'Maps', version: 'v3.7.0', icon: 'SiMapbox', color: '#0B2E83' },
+    ],
+    extras: [
+      {
+        category: 'RUM & Errors',
+        catIcon: 'LuActivity',
+        name: 'Sentry',
+        icon: 'SiSentry',
+        color: '#0B2E83',
       },
       {
-        name: 'Fastly',
-        category: 'CDN',
-        confidence: 94,
-        icon: 'SiFastly',
-        color: '#FF282D',
-      },
-      {
-        name: 'CSP',
         category: 'Security',
-        confidence: 100,
+        catIcon: 'LuShieldCheck',
+        name: 'HSTS & CSP',
         icon: 'LuLock',
-        color: '#2563EB',
+        color: '#1447C9',
+      },
+    ],
+  },
+  {
+    domain: 'shopify.com',
+    detectedCount: 9,
+    scanMs: 18,
+    colors: [
+      { hex: '#1447C9', role: 'Primary Blue' },
+      { hex: '#0B2E83', role: 'Deep Blue' },
+      { hex: '#FACC15', role: 'Yellow' },
+      { hex: '#FFFFFF', role: 'White' },
+    ],
+    fonts: [
+      { family: 'Inter', weights: '400, 600, 700', source: 'Self-hosted' },
+      { family: 'IBM Plex Mono', weights: '400, 500', source: 'Google Fonts' },
+    ],
+    stack: [
+      { name: 'Shopify', category: 'Ecommerce', icon: 'SiShopify', color: '#1447C9' },
+      { name: 'React', category: 'JS Framework', icon: 'SiReact', color: '#1447C9' },
+      { name: 'Cloudflare', category: 'Reverse Proxy', icon: 'SiCloudflare', color: '#0B2E83' },
+      { name: 'GraphQL', category: 'API Layer', icon: 'SiGraphql', color: '#1447C9' },
+    ],
+    extras: [
+      {
+        category: 'Analytics',
+        catIcon: 'LuChartNoAxesCombined',
+        name: 'PostHog',
+        icon: 'SiPosthog',
+        color: '#1447C9',
+      },
+      {
+        category: 'Digital Assets',
+        catIcon: 'LuImages',
+        name: 'Cloudinary',
+        icon: 'SiCloudinary',
+        color: '#1447C9',
       },
     ],
   },
@@ -1250,11 +1895,221 @@ const heroPresets: HeroPreset[] = [
 
 const activePresetIndex = ref(0)
 const activePreset = computed(() => heroPresets[activePresetIndex.value] ?? heroPresets[0]!)
-const copiedHeroHex = ref('')
+const previewTheme = ref<'light' | 'dark'>('light')
+const previewSitePaused = ref(false)
+const heroColorFormat = ref<'HEX' | 'RGB' | 'HSL'>('HEX')
+const copiedHeroColor = ref('')
 
+function selectHeroPreset(idx: number): void {
+  activePresetIndex.value = idx
+  previewSitePaused.value = false
+}
+
+function cycleColorFormat(): void {
+  const order: Array<'HEX' | 'RGB' | 'HSL'> = ['HEX', 'RGB', 'HSL']
+  const next = (order.indexOf(heroColorFormat.value) + 1) % order.length
+  heroColorFormat.value = order[next] ?? 'HEX'
+}
+
+function formatColorValue(hex: string): string {
+  if (heroColorFormat.value === 'HEX') return hex
+  const clean = hex.replace('#', '')
+  const r = parseInt(clean.slice(0, 2), 16)
+  const g = parseInt(clean.slice(2, 4), 16)
+  const b = parseInt(clean.slice(4, 6), 16)
+  if (heroColorFormat.value === 'RGB') return `rgb(${r},${g},${b})`
+
+  const rn = r / 255
+  const gn = g / 255
+  const bn = b / 255
+  const max = Math.max(rn, gn, bn)
+  const min = Math.min(rn, gn, bn)
+  const l = (max + min) / 2
+  let h = 0
+  let s = 0
+  if (max !== min) {
+    const d = max - min
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+    if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0)
+    else if (max === gn) h = (bn - rn) / d + 2
+    else h = (rn - gn) / d + 4
+    h /= 6
+  }
+  return `hsl(${Math.round(h * 360)},${Math.round(s * 100)}%,${Math.round(l * 100)}%)`
+}
+
+async function copyHeroColor(val: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(val)
+  } catch {
+    // Ignore clipboard failure in restricted contexts
+  }
+  copiedHeroColor.value = val
+  window.setTimeout(() => {
+    if (copiedHeroColor.value === val) copiedHeroColor.value = ''
+  }, 1400)
+}
+
+// ---------------------------------------------------------------------------
+// Marquee Tech Ticker (authentic brand colors on borderless white pills)
+// ---------------------------------------------------------------------------
+const tickerItems: Array<{
+  name: string
+  category: CategoryId
+  icon: ReactIconName
+  color: string
+}> = [
+  { name: 'React', category: 'javascript-frameworks', icon: 'SiReact', color: '#0EA5E9' },
+  { name: 'Nuxt', category: 'javascript-frameworks', icon: 'SiNuxt', color: '#00DC82' },
+  { name: 'Next.js', category: 'javascript-frameworks', icon: 'SiNextdotjs', color: '#000000' },
+  { name: 'Vue.js', category: 'javascript-frameworks', icon: 'SiVuedotjs', color: '#4FC08D' },
+  { name: 'Tailwind CSS', category: 'ui-frameworks', icon: 'SiTailwindcss', color: '#06B6D4' },
+  { name: 'Cloudflare', category: 'cdn', icon: 'SiCloudflare', color: '#F38020' },
+  { name: 'Vercel', category: 'paas', icon: 'SiVercel', color: '#000000' },
+  { name: 'Stripe', category: 'payment-processors', icon: 'SiStripe', color: '#635BFF' },
+  { name: 'Supabase', category: 'databases', icon: 'SiSupabase', color: '#3ECF8E' },
+  { name: 'Auth0', category: 'authentication', icon: 'SiAuth0', color: '#EB5424' },
+  { name: 'PostHog', category: 'analytics', icon: 'SiPosthog', color: '#1D4AFF' },
+  { name: 'Sentry', category: 'issue-trackers', icon: 'SiSentry', color: '#362D59' },
+  { name: 'Shopify', category: 'ecommerce', icon: 'SiShopify', color: '#7AB55C' },
+  { name: 'WordPress', category: 'cms', icon: 'SiWordpress', color: '#21759B' },
+  { name: 'Astro', category: 'static-site-generators', icon: 'SiAstro', color: '#FF5D01' },
+  { name: 'Svelte', category: 'javascript-frameworks', icon: 'SiSvelte', color: '#FF3E00' },
+  { name: 'Laravel', category: 'web-frameworks', icon: 'SiLaravel', color: '#FF2D20' },
+  { name: 'Mapbox', category: 'maps', icon: 'SiMapbox', color: '#000000' },
+  { name: 'Nginx', category: 'web-servers', icon: 'SiNginx', color: '#009639' },
+  { name: 'PostgreSQL', category: 'databases', icon: 'SiPostgresql', color: '#4169E1' },
+  { name: 'Rust', category: 'programming-languages', icon: 'SiRust', color: '#000000' },
+  { name: 'Go', category: 'programming-languages', icon: 'SiGo', color: '#00ADD8' },
+]
+
+const duplicatedTicker = [...tickerItems, ...tickerItems]
+
+// ---------------------------------------------------------------------------
+// Capabilities Bento Interactive State
+// ---------------------------------------------------------------------------
+const signalLayers: Array<{ label: string; icon: ReactIconName; detail: string }> = [
+  {
+    label: 'HTTP Headers',
+    icon: 'LuServer',
+    detail:
+      'Passively inspects main-document and 55+ same-origin XHR/fetch technology headers (Server, Via, CF-*, X-Vercel-*, X-Powered-By, HSTS, CSP).',
+  },
+  {
+    label: 'Cookie Names',
+    icon: 'LuCookie',
+    detail:
+      'Matches exact and wildcard/dotted cookie prefixes (_shopify_*, BIGipServer*, _pk_id.*) while discarding all cookie values immediately.',
+  },
+  {
+    label: 'Meta Tags',
+    icon: 'LuTag',
+    detail:
+      'Parses generator tags, Open Graph markers, CMS hints, and platform verification meta attributes across the document head.',
+  },
+  {
+    label: 'Resource URLs',
+    icon: 'LuGlobe',
+    detail:
+      'Collects Performance Resource Timing entries, responsive srcset/data-src assets, @font-face sources, iframes, and web manifests.',
+  },
+  {
+    label: 'HTML & DOM',
+    icon: 'LuCode',
+    detail:
+      'Runs targeted CSS selector queries and head+tail HTML sampling so large enterprise pages stay fast without missing footer loaders.',
+  },
+  {
+    label: 'CSS Variables',
+    icon: 'LuPalette',
+    detail:
+      'Inspects :root custom properties and computed styles to differentiate Tailwind v3/v4, Bootstrap 5, Chakra, Radix, and design systems.',
+  },
+  {
+    label: 'Main-World JS',
+    icon: 'LuTerminal',
+    detail:
+      'Lightweight 2.9 KB probe reads wildcard globals (webpackChunk*, __sveltekit_*), React 18/19 fibers, Vue 3 mounts, and Next.js App Router.',
+  },
+  {
+    label: 'Implies Graph',
+    icon: 'LuNetwork',
+    detail:
+      'Resolves transitive implies and excludes relationships with weighted confidence scoring and regex version extraction.',
+  },
+]
+
+const activeSignalIdx = ref(0)
+const activeSignal = computed(() => signalLayers[activeSignalIdx.value] ?? signalLayers[0]!)
+
+const bentoPalette = ['#1447C9', '#0B2E83', '#FACC15', '#FFFFFF']
+
+const exportTabs: Array<{ id: 'json' | 'md' | 'rule'; label: string }> = [
+  { id: 'json', label: 'JSON' },
+  { id: 'md', label: 'Markdown' },
+  { id: 'rule', label: 'Custom Rule' },
+]
+
+const activeExportTab = ref<'json' | 'md' | 'rule'>('json')
+
+const exportSnippets: Record<'json' | 'md' | 'rule', { filename: string; code: string }> = {
+  json: {
+    filename: 'revert247-acme-cloud.dev.json',
+    code: `{
+  "url": "https://acme-cloud.dev",
+  "detected": 14,
+  "technologies": [
+    { "name": "Next.js", "version": "15.2.0", "category": "Web Frameworks" },
+    { "name": "Tailwind CSS", "version": "4.0", "category": "UI Frameworks" },
+    { "name": "Stripe", "category": "Payment Processors" }
+  ],
+  "primaryColors": ["#1447C9", "#0B2E83", "#FACC15", "#FFFFFF"]
+}`,
+  },
+  md: {
+    filename: 'revert247-acme-cloud.dev.md',
+    code: `# Revert247 Report — acme-cloud.dev
+
+- **Tech Stack:** Next.js v15.2.0, React v19.0.0, Tailwind CSS v4.0, Vercel, Cloudflare
+- **Payment Processors:** Stripe
+- **Authentication:** Auth0, Clerk
+- **Primary Fonts:** Inter (Google Fonts), JetBrains Mono (Self-hosted)
+- **Primary Colors:** \`#1447C9\`, \`#0B2E83\`, \`#FACC15\`, \`#FFFFFF\``,
+  },
+  rule: {
+    filename: 'custom-fingerprints.json',
+    code: `[
+  {
+    "name": "Internal Design System",
+    "website": "https://design.acme.internal",
+    "categories": ["ui-frameworks"],
+    "css": ["--acme-brand-primary"],
+    "dom": ["[data-acme-ui]"]
+  }
+]`,
+  },
+}
+
+const currentExportSnippet = computed(() => exportSnippets[activeExportTab.value])
+const copiedSnippetKey = ref('')
+
+async function copySnippet(text: string, key: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    // Ignore clipboard failure in restricted contexts
+  }
+  copiedSnippetKey.value = key
+  window.setTimeout(() => {
+    if (copiedSnippetKey.value === key) copiedSnippetKey.value = ''
+  }, 1500)
+}
+
+// ---------------------------------------------------------------------------
+// Languages & Tech Stacks Tabbed Showcase
+// ---------------------------------------------------------------------------
 const categoryList = CATEGORY_FINGERPRINT_FILES
-const selectedCategory = ref<CategoryId>('javascript-frameworks')
-const searchQuery = ref('')
+const showcaseTab = ref<'languages' | 'stacks'>('languages')
 
 const programmingLanguages = computed(
   () => categoryList.find((file) => file.category === 'programming-languages')?.technologies ?? [],
@@ -1264,108 +2119,25 @@ const techStacks = computed(
   () => categoryList.find((file) => file.category === 'tech-stack')?.technologies ?? [],
 )
 
-const signalLayers: Array<{ label: string; icon: ReactIconName }> = [
-  { label: 'HTTP Headers', icon: 'LuServer' },
-  { label: 'Cookie Names', icon: 'LuCookie' },
-  { label: 'Meta Tags', icon: 'LuTag' },
-  { label: 'Script & XHR URLs', icon: 'LuGlobe' },
-  { label: 'HTML & DOM', icon: 'LuCode' },
-  { label: 'CSS Variables', icon: 'LuPalette' },
-  { label: 'Main-World JS', icon: 'LuTerminal' },
-  { label: 'Implies Graph', icon: 'LuNetwork' },
-]
+const activeShowcaseItems = computed(() =>
+  showcaseTab.value === 'languages' ? programmingLanguages.value : techStacks.value,
+)
 
-const bentoPalette = [
-  { hex: '#2563EB' },
-  { hex: '#60A5FA' },
-  { hex: '#FACC15' },
-  { hex: '#0F172A' },
-  { hex: '#F8FAFC' },
-]
+// ---------------------------------------------------------------------------
+// Fingerprint Explorer (Tech Stack first, then A-Z — matches popup order)
+// ---------------------------------------------------------------------------
+const selectedCategory = ref<CategoryId>('javascript-frameworks')
+const searchQuery = ref('')
 
-const architectureSteps: Array<{
-  num: string
-  icon: ReactIconName
-  title: string
-  description: string
-}> = [
-  {
-    num: '01',
-    icon: 'LuRadio',
-    title: 'Passive & On-Demand Capture',
-    description:
-      'Background service worker buffers response headers and cookie names locally while the content script inspects DOM, CSS, fonts, and main-world JS globals on demand.',
-  },
-  {
-    num: '02',
-    icon: 'LuCpu',
-    title: 'Deterministic Local Scoring',
-    description:
-      'Signals run through the framework-agnostic TypeScript detector with confidence weights, regex version capture, and transitive implies/excludes resolution.',
-  },
-  {
-    num: '03',
-    icon: 'LuFileCode',
-    title: 'Instant Breakdown & Export',
-    description:
-      'Review grouped technologies, font sources, and CIELAB swatches immediately — then export structured JSON, CSV, or Markdown reports in one click.',
-  },
-]
-
-const permissionsList = [
-  {
-    name: 'activeTab',
-    purpose: 'Inspect the current website only when you invoke Revert247',
-    scope: 'User-initiated',
-  },
-  {
-    name: 'scripting',
-    purpose: 'Inject the content script and main-world global probe on demand',
-    scope: 'Active tab only',
-  },
-  {
-    name: 'storage',
-    purpose: 'Persist local preferences and ephemeral per-tab scan buffers',
-    scope: 'Local device',
-  },
-  {
-    name: 'webRequest',
-    purpose: 'Observe response headers and cookie names only (values discarded)',
-    scope: 'Session storage',
-  },
-  {
-    name: '<all_urls> (optional)',
-    purpose: 'Opt-in host access for passive header capture on page load',
-    scope: 'Disabled by default',
-  },
-]
-
-function scrollToSection(id: string): void {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-function selectCategory(catId: CategoryId): void {
-  searchQuery.value = ''
-  selectedCategory.value = catId
-}
-
-function inspectTechnology(name: string, category: CategoryId): void {
-  selectedCategory.value = category
-  searchQuery.value = name
-  scrollToSection('categories')
-}
-
-async function copyHeroColor(hex: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(hex)
-  } catch {
-    // Ignore clipboard failure in restricted contexts
-  }
-  copiedHeroHex.value = hex
-  window.setTimeout(() => {
-    if (copiedHeroHex.value === hex) copiedHeroHex.value = ''
-  }, 1500)
-}
+const orderedCategories = computed(() => {
+  const copy = [...categoryList]
+  copy.sort((a, b) => {
+    if (a.category === 'tech-stack') return -1
+    if (b.category === 'tech-stack') return 1
+    return formatCategoryLabel(a.category).localeCompare(formatCategoryLabel(b.category))
+  })
+  return copy
+})
 
 const totalTechnologies = computed(() =>
   categoryList.reduce((sum, file) => sum + file.technologies.length, 0),
@@ -1402,4 +2174,166 @@ function describeSignals(tech: TechnologyFingerprint): string[] {
   if (tech.url) signals.push('url')
   return signals
 }
+
+function scrollToSection(id: string): void {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function selectCategory(catId: CategoryId): void {
+  searchQuery.value = ''
+  selectedCategory.value = catId
+}
+
+function inspectTechnology(name: string, category: CategoryId): void {
+  selectedCategory.value = category
+  searchQuery.value = name
+  scrollToSection('categories')
+}
+
+// ---------------------------------------------------------------------------
+// Architecture & Permissions (Synced with Manifest V3)
+// ---------------------------------------------------------------------------
+const architectureSteps: Array<{
+  num: string
+  icon: ReactIconName
+  title: string
+  description: string
+}> = [
+  {
+    num: '01',
+    icon: 'LuRadio',
+    title: 'Passive & Automatic Capture',
+    description:
+      'Service worker passively reads response headers and cookie names while the content script and 2.9 KB main-world probe inspect DOM, CSS, fonts, and globals.',
+  },
+  {
+    num: '02',
+    icon: 'LuCpu',
+    title: 'Deterministic Local Engine',
+    description:
+      'Signals run locally through the TypeScript detector across 51 categories and 849 signatures with version regexes and transitive implies resolution.',
+  },
+  {
+    num: '03',
+    icon: 'LuFileCode',
+    title: 'Instant Popup & Exports',
+    description:
+      'Updates the pinned toolbar badge automatically and renders a crisp two-column breakdown with Light/Dark themes and JSON, CSV, or Markdown exports.',
+  },
+]
+
+const permissionsList = [
+  {
+    name: 'activeTab',
+    purpose: 'Access active tab context when opening the popup or triggering a manual re-scan',
+    scope: 'Active tab',
+  },
+  {
+    name: 'scripting',
+    purpose: 'Inject the bundled content script and 2.9 KB main-world JS global probe',
+    scope: 'HTTP / HTTPS tabs',
+  },
+  {
+    name: 'storage',
+    purpose: 'Save preferences in storage.local and ephemeral per-tab buffers in storage.session',
+    scope: 'Local device only',
+  },
+  {
+    name: 'webRequest',
+    purpose: 'Passively observe HTTP response headers and cookie names (values always discarded)',
+    scope: 'Read-only session',
+  },
+  {
+    name: 'http://*/* & https://*/*',
+    purpose: 'Enable automatic background scanning and live toolbar badge counts on web pages',
+    scope: 'Per-site toggleable',
+  },
+]
+
+// ---------------------------------------------------------------------------
+// Cross-Browser Install Hub
+// ---------------------------------------------------------------------------
+interface BrowserGuide {
+  id: 'chrome' | 'brave' | 'edge' | 'firefox'
+  name: string
+  subtitle: string
+  icon: ReactIconName
+  color: string
+  archive: string
+  extensionsUrl: string
+  steps: string[]
+}
+
+const browserGuides: BrowserGuide[] = [
+  {
+    id: 'chrome',
+    name: 'Google Chrome',
+    subtitle: 'Chrome MV3',
+    icon: 'SiGooglechrome',
+    color: '#4285F4',
+    archive: 'revert247-chrome-*.zip',
+    extensionsUrl: 'chrome://extensions',
+    steps: [
+      'Download revert247-chrome-*.zip from GitHub Latest Release and extract it into a permanent folder.',
+      'Open chrome://extensions in your address bar.',
+      'Enable Developer mode using the toggle in the top-right corner.',
+      'Click Load unpacked, choose the extracted folder, and pin Revert247 to your toolbar.',
+    ],
+  },
+  {
+    id: 'brave',
+    name: 'Brave Browser',
+    subtitle: 'Chromium MV3',
+    icon: 'SiBrave',
+    color: '#FB542B',
+    archive: 'revert247-chrome-*.zip',
+    extensionsUrl: 'brave://extensions',
+    steps: [
+      'Download revert247-chrome-*.zip from GitHub Latest Release and extract it.',
+      'Open brave://extensions in Brave’s address bar.',
+      'Turn on Developer mode in the top-right corner.',
+      'Click Load unpacked, select the extracted folder, and pin Revert247 to the toolbar.',
+    ],
+  },
+  {
+    id: 'edge',
+    name: 'Microsoft Edge',
+    subtitle: 'Edge MV3',
+    icon: 'FaEdge',
+    color: '#0078D7',
+    archive: 'revert247-edge-*.zip',
+    extensionsUrl: 'edge://extensions',
+    steps: [
+      'Download revert247-edge-*.zip from GitHub Latest Release and extract it.',
+      'Open edge://extensions in Microsoft Edge.',
+      'Enable Developer mode in the left sidebar or top bar.',
+      'Click Load unpacked, select the extracted folder, and pin Revert247 to the toolbar.',
+    ],
+  },
+  {
+    id: 'firefox',
+    name: 'Mozilla Firefox',
+    subtitle: 'Gecko MV3',
+    icon: 'SiFirefoxbrowser',
+    color: '#FF7139',
+    archive: 'revert247-firefox-*.zip',
+    extensionsUrl: 'about:debugging#/runtime/this-firefox',
+    steps: [
+      'Download revert247-firefox-*.zip from GitHub Latest Release and extract the archive.',
+      'Open about:debugging#/runtime/this-firefox in Firefox.',
+      'Click Load Temporary Add-on... near the top of the page.',
+      'Select manifest.json inside the extracted folder and pin Revert247 to your toolbar.',
+    ],
+  },
+]
+
+const activeBrowserId = ref<BrowserGuide['id']>('chrome')
+const activeBrowser = computed(
+  () => browserGuides.find((b) => b.id === activeBrowserId.value) ?? browserGuides[0]!,
+)
+
+const buildCommands = `git clone https://github.com/Ibrahist/Revert247.git
+cd Revert247
+pnpm install
+pnpm build:all`
 </script>
