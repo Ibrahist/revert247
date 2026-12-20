@@ -32,6 +32,16 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 
 ## 📸 Screenshots
 
+### 🎬 Demo
+
+<p align="center">
+  <a href="docs/demo/demo.mp4">
+    <img src="docs/demo/demo.gif" alt="Revert247 demo: scanning a site, searching results, toggling a site off and changing settings" width="720" />
+  </a>
+</p>
+
+<p align="center"><sub>Click the preview to watch the full video (MP4, ~36 s).</sub></p>
+
 ### Extension Popup — Light & Dark Themes
 
 Revert247 opens directly into a compact `760px` two-column masonry scanner with **Tech Stack** first followed alphabetically (**A–Z**), colored self-hosted **React Icons** on every category and item, live search, **JSON / CSV / Markdown / Copy** exports, **Dark / Light** theme toggle, and a per-site **On/Off** control.
@@ -50,6 +60,8 @@ Revert247 opens directly into a compact `760px` two-column masonry scanner with 
     </td>
   </tr>
 </table>
+
+<p align="center"><sub>Top view of the popup — the popup scrolls to show every detected category.</sub></p>
 
 ### Per-Site On/Off Toggle & 52-Category Settings
 
