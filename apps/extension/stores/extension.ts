@@ -69,6 +69,7 @@ export const useExtensionStore = defineStore('extension', {
         this.extensionVersion = api.runtime.getManifest().version
       }
 
+      let loadedFromBackground = false
       if (api?.runtime?.sendMessage) {
         try {
           const loaded = (await api.runtime.sendMessage({
@@ -78,13 +79,16 @@ export const useExtensionStore = defineStore('extension', {
             const mode: ThemeMode = loaded.theme === 'dark' ? 'dark' : 'light'
             this.settings = { ...this.settings, ...loaded, theme: mode }
             this.theme = mode
+            loadedFromBackground = true
           }
         } catch {
           // Fallback to direct storage read
         }
       }
 
-      if (api?.storage?.local) {
+      // The background worker owns settings normalization/migration (e.g. enabling newly
+      // introduced categories). Only read raw storage when the background was unreachable.
+      if (!loadedFromBackground && api?.storage?.local) {
         const stored = await api.storage.local.get([SETTINGS_KEY])
         const s = stored[SETTINGS_KEY] as Partial<ExtensionSettings> | undefined
         if (s) {
@@ -153,6 +157,7 @@ export const useExtensionStore = defineStore('extension', {
       applyDocumentTheme(nextTheme)
 
       const api = await getBrowserApi()
+      let persistedByBackground = false
       if (api?.runtime?.sendMessage) {
         try {
           const saved = (await api.runtime.sendMessage({
@@ -164,13 +169,16 @@ export const useExtensionStore = defineStore('extension', {
             this.settings = { ...this.settings, ...saved, theme: savedTheme }
             this.theme = savedTheme
             applyDocumentTheme(savedTheme)
+            persistedByBackground = true
           }
         } catch {
           // Fallback below
         }
       }
 
-      if (api?.storage?.local) {
+      // Background already wrote storage.local; a second write from the popup would race it
+      // with a possibly stale copy. Only write directly when the background was unreachable.
+      if (!persistedByBackground && api?.storage?.local) {
         await api.storage.local.set({
           [SETTINGS_KEY]: JSON.parse(JSON.stringify(this.settings)),
           revert247_theme: this.theme,
