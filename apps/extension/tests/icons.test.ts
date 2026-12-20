@@ -2,13 +2,15 @@
 import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { describe, expect, it } from 'vitest'
 import {
+  getBrandIconDef,
   getCategoryIconClass,
   getCategoryReactIcon,
   getTechnologyReactIcon,
+  hasDedicatedBrandLogo,
 } from '../src/utils/icons.js'
 import { REACT_ICONS } from '../src/utils/reactIconsData.js'
 
-describe('React Icons mapping', () => {
+describe('React Icons & Brand Logo mapping', () => {
   it('provides a valid react-icons definition for all 51 detection categories', () => {
     expect(FINGERPRINT_CATEGORIES.length).toBe(51)
     for (const cat of FINGERPRINT_CATEGORIES) {
@@ -20,7 +22,7 @@ describe('React Icons mapping', () => {
     }
   })
 
-  it('maps programming languages, tech stacks, frameworks, and brands to authentic react-icons SVGs', () => {
+  it('maps programming languages, tech stacks, frameworks, Adobe, Amazon, and major brands to authentic SVGs', () => {
     expect(getTechnologyReactIcon('PHP', ['programming-languages']).icon).toBe('SiPhp')
     expect(getTechnologyReactIcon('Python', ['programming-languages']).icon).toBe('SiPython')
     expect(getTechnologyReactIcon('Ruby', ['programming-languages']).icon).toBe('SiRuby')
@@ -60,21 +62,32 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('Salesforce Data Cloud', ['customer-data-platform']).icon).toBe(
       'FaSalesforce',
     )
-    expect(getTechnologyReactIcon('mParticle', ['customer-data-platform']).icon).toBe('LuUsers')
+    expect(getTechnologyReactIcon('mParticle', ['customer-data-platform']).icon).toBe(
+      'BrandMparticle',
+    )
     expect(getTechnologyReactIcon('Ubuntu', ['operating-systems']).icon).toBe('SiUbuntu')
     expect(getTechnologyReactIcon('Windows Server', ['operating-systems']).icon).toBe('FaWindows')
     expect(getTechnologyReactIcon('Cloudways', ['paas']).icon).toBe('SiCloudways')
     expect(getTechnologyReactIcon('OneTrust', ['security', 'cookie-compliance']).icon).toBe(
-      'LuCookie',
+      'BrandOnetrust',
     )
+    expect(getTechnologyReactIcon('Cookiebot', ['security', 'cookie-compliance']).icon).toBe(
+      'BrandCookiebot',
+    )
+    expect(getTechnologyReactIcon('Google Analytics', ['analytics']).icon).toBe('SiGoogleanalytics')
     expect(getTechnologyReactIcon('Google Fonts', ['font-scripts']).icon).toBe('SiGooglefonts')
     expect(getTechnologyReactIcon('Meta Pixel', ['analytics']).icon).toBe('SiMeta')
+    expect(getTechnologyReactIcon('X Pixel', ['advertising']).icon).toBe('SiX')
     expect(getTechnologyReactIcon('Contentful', ['cms']).icon).toBe('SiContentful')
     expect(getTechnologyReactIcon('Yoast SEO', ['wordpress-plugins']).icon).toBe('SiYoast')
+    expect(getTechnologyReactIcon('WPForms', ['wordpress-plugins']).icon).toBe('FaWpforms')
     expect(getTechnologyReactIcon('jsDelivr', ['cdn']).icon).toBe('SiJsdelivr')
     expect(getTechnologyReactIcon('Algolia', ['databases']).icon).toBe('SiAlgolia')
     expect(getTechnologyReactIcon('Font Awesome', ['primary-fonts']).icon).toBe('SiFontawesome')
-    expect(getTechnologyReactIcon('LaunchDarkly', ['feature-management']).icon).toBe('LuFlag')
+    expect(getTechnologyReactIcon('FontAwesome Kit', ['font-scripts']).icon).toBe('SiFontawesome')
+    expect(getTechnologyReactIcon('LaunchDarkly', ['feature-management']).icon).toBe(
+      'BrandLaunchdarkly',
+    )
     expect(
       getTechnologyReactIcon('CloudBees Feature Management', ['feature-management']).icon,
     ).toBe('SiCloudbees')
@@ -87,16 +100,19 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('Jira', ['issue-trackers']).icon).toBe('SiJira')
     expect(getTechnologyReactIcon('Linear', ['issue-trackers']).icon).toBe('SiLinear')
     expect(getTechnologyReactIcon('Rollbar', ['issue-trackers']).icon).toBe('SiRollbar')
-    expect(getTechnologyReactIcon('Bugsnag', ['issue-trackers']).icon).toBe('LuBug')
+    expect(getTechnologyReactIcon('Bugsnag', ['issue-trackers']).monogram).toBe('Bs')
     expect(getTechnologyReactIcon('Okta', ['authentication']).icon).toBe('SiOkta')
     expect(getTechnologyReactIcon('Keycloak', ['authentication']).icon).toBe('SiKeycloak')
+    expect(getTechnologyReactIcon('FusionAuth', ['authentication']).icon).toBe('SiFusionauth')
     expect(getTechnologyReactIcon('YouTube Embed', ['video-players']).icon).toBe('SiYoutube')
     expect(getTechnologyReactIcon('Vimeo Player', ['video-players']).icon).toBe('SiVimeo')
-    expect(getTechnologyReactIcon('Video.js', ['video-players']).icon).toBe('LuCirclePlay')
+    expect(getTechnologyReactIcon('Video.js', ['video-players']).icon).toBe('BrandVideojs')
     expect(getTechnologyReactIcon('Meilisearch', ['search-engines']).icon).toBe('SiMeilisearch')
     expect(getTechnologyReactIcon('Elasticsearch', ['search-engines']).icon).toBe('SiElasticsearch')
+    expect(getTechnologyReactIcon('Typesense', ['search-engines']).icon).toBe('BrandTypesense')
     expect(getTechnologyReactIcon('FastAPI', ['web-frameworks']).icon).toBe('SiFastapi')
     expect(getTechnologyReactIcon('NestJS', ['web-frameworks']).icon).toBe('SiNestjs')
+    expect(getTechnologyReactIcon('Koa', ['web-frameworks']).icon).toBe('SiKoa')
     expect(getTechnologyReactIcon('Cloudflare Cache', ['caching']).icon).toBe('SiCloudflare')
     expect(getTechnologyReactIcon('Supabase', ['databases']).icon).toBe('SiSupabase')
     expect(getTechnologyReactIcon('Vercel', ['paas']).icon).toBe('SiVercel')
@@ -106,23 +122,60 @@ describe('React Icons mapping', () => {
       'SiCloudinary',
     )
     expect(getTechnologyReactIcon('Typeform', ['form-builders']).icon).toBe('SiTypeform')
+    expect(getTechnologyReactIcon('Jotform', ['form-builders']).icon).toBe('BrandJotform')
     expect(getTechnologyReactIcon('SurveyMonkey', ['surveys']).icon).toBe('SiSurveymonkey')
-    expect(getTechnologyReactIcon('Amazon Web Services', ['iaas']).icon).toBe('FaAws')
+    expect(getTechnologyReactIcon('Qualtrics', ['surveys']).icon).toBe('SiQualtrics')
     expect(getTechnologyReactIcon('Google Maps', ['maps']).icon).toBe('SiGooglemaps')
     expect(getTechnologyReactIcon('Leaflet', ['maps']).icon).toBe('SiLeaflet')
-    expect(getTechnologyReactIcon('MaxMind', ['geolocation']).icon).toBe('LuLocateFixed')
-    expect(getTechnologyReactIcon('UnknownCustomHost', ['hosting']).icon).toBe('LuHardDrive')
-    expect(getTechnologyReactIcon('UnknownCustomTool', ['cdn']).icon).toBe('LuGlobe')
+    expect(getTechnologyReactIcon('MaxMind', ['geolocation']).icon).toBe('BrandMaxmind')
+    expect(getTechnologyReactIcon('OVHcloud', ['hosting']).icon).toBe('SiOvh')
+    expect(getTechnologyReactIcon('F5 BIG-IP', ['reverse-proxies']).icon).toBe('SiF5')
+
+    // Adobe & Amazon & Oracle & IBM & Azure ecosystems
+    expect(getTechnologyReactIcon('Adobe Fonts', ['primary-fonts']).icon).toBe('BrandAdobe')
+    expect(getTechnologyReactIcon('Adobe Target', ['personalization']).icon).toBe('BrandAdobe')
+    expect(getTechnologyReactIcon('Adobe Real-Time CDP', ['customer-data-platform']).icon).toBe(
+      'BrandAdobe',
+    )
+    expect(getTechnologyReactIcon('Adobe Experience Platform Launch', ['tag-managers']).icon).toBe(
+      'BrandAdobe',
+    )
+    expect(
+      getTechnologyReactIcon('Adobe Experience Manager Assets', ['digital-asset-management']).icon,
+    ).toBe('BrandAdobe')
+    expect(getTechnologyReactIcon('Adobe Edge Web Fonts', ['font-scripts']).icon).toBe('BrandAdobe')
+    expect(getTechnologyReactIcon('Amazon Advertising', ['advertising']).icon).toBe('FaAmazon')
+    expect(getTechnologyReactIcon('Amazon Web Services', ['iaas']).icon).toBe('FaAws')
+    expect(getTechnologyReactIcon('Amazon S3', ['hosting']).icon).toBe('FaAws')
+    expect(getTechnologyReactIcon('Amazon CloudFront', ['cdn']).icon).toBe('FaAws')
+    expect(getTechnologyReactIcon('Oracle Cloud Infrastructure', ['iaas']).icon).toBe('BrandOracle')
+    expect(getTechnologyReactIcon('IBM Cloud', ['iaas']).icon).toBe('BrandIbm')
+    expect(getTechnologyReactIcon('Microsoft Azure', ['iaas']).icon).toBe('BrandAzure')
+    expect(getTechnologyReactIcon('Azure Front Door', ['reverse-proxies']).icon).toBe('BrandAzure')
+
+    // Unknown user-imported custom technologies still gracefully fall back to category icons
+    const unknownHost = getTechnologyReactIcon('UnknownCustomHost', ['hosting'])
+    expect(unknownHost.icon).toBe('LuHardDrive')
+    expect(unknownHost.monogram).toBeUndefined()
+    const unknownCdn = getTechnologyReactIcon('UnknownCustomTool', ['cdn'])
+    expect(unknownCdn.icon).toBe('LuGlobe')
+    expect(unknownCdn.monogram).toBeUndefined()
   })
 
-  it('resolves every technology across all 51 fingerprint files to a valid non-empty SVG', () => {
+  it('gives every single technology across all 51 detection categories a dedicated logo (zero missing logos)', () => {
+    const missing: string[] = []
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
         const spec = getTechnologyReactIcon(tech.name, tech.categories)
-        const def = REACT_ICONS[spec.icon]
-        expect(def, `Missing REACT_ICONS definition for ${spec.icon} (${tech.name})`).toBeDefined()
+        if (!hasDedicatedBrandLogo(tech.name, tech.categories)) {
+          missing.push(`${file.category}:${tech.name} -> ${spec.icon}`)
+        }
+        const def = getBrandIconDef(spec.icon)
+        expect(def, `Missing SVG definition for ${spec.icon} (${tech.name})`).toBeDefined()
         expect(def.children.length).toBeGreaterThan(0)
+        expect(spec.color, `Missing color for ${tech.name}`).toMatch(/^#[0-9A-F]{6}$/i)
       }
     }
+    expect(missing).toEqual([])
   })
 })

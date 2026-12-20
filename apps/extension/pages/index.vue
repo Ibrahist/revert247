@@ -1024,6 +1024,7 @@
               <ReactIcon
                 :name="getTechnologyReactIcon(item.name, item.categories).icon"
                 :color="getTechnologyReactIcon(item.name, item.categories).color"
+                :monogram="getTechnologyReactIcon(item.name, item.categories).monogram"
                 class="w-4 h-4 sm:w-5 sm:h-5"
               />
             </span>

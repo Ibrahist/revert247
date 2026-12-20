@@ -4,7 +4,12 @@
     class="w-8 h-8 rounded-xl bg-white border border-wnx-border shadow-wnx-sm flex items-center justify-center text-wnx-primary shrink-0 select-none"
     aria-hidden="true"
   >
-    <ReactIcon :name="iconSpec.icon" :color="iconSpec.color" class="w-4 h-4" />
+    <ReactIcon
+      :name="iconSpec.icon"
+      :color="iconSpec.color"
+      :monogram="iconSpec.monogram"
+      class="w-4 h-4"
+    />
   </span>
 </template>
 

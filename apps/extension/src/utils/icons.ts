@@ -1,10 +1,25 @@
 // SPDX-License-Identifier: MIT
 import type { CategoryId } from '@revert247/fingerprints'
-import type { ReactIconName } from './reactIconsData.js'
+import { BRAND_MONOGRAMS } from './brandMonograms.js'
+import { CUSTOM_BRAND_ICONS, type CustomBrandIconName } from './customBrandIcons.js'
+import { REACT_ICONS, type ReactIconDef, type ReactIconName } from './reactIconsData.js'
+
+export type AnyBrandIconName = ReactIconName | CustomBrandIconName
 
 export interface TechnologyReactIcon {
-  icon: ReactIconName
+  icon: AnyBrandIconName
   color?: string
+  monogram?: string
+}
+
+export function getBrandIconDef(name: AnyBrandIconName): ReactIconDef {
+  if (name in CUSTOM_BRAND_ICONS) {
+    return CUSTOM_BRAND_ICONS[name as CustomBrandIconName]
+  }
+  if (name in REACT_ICONS) {
+    return REACT_ICONS[name as ReactIconName]
+  }
+  return REACT_ICONS.LuCode
 }
 
 export const CATEGORY_REACT_ICON: Record<CategoryId, ReactIconName> = {
@@ -116,23 +131,47 @@ export const CATEGORY_REACT_ICON_COLOR: Record<CategoryId, string> = {
 }
 
 const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
-  // Programming languages (18) & Web Frameworks
+  // Major ecosystems & multi-product companies (ordered most-specific first)
+  [/adobe|typekit|marketo/i, { icon: 'BrandAdobe', color: '#FF0000' }],
+  [/amazon advertising/i, { icon: 'FaAmazon', color: '#FF9900' }],
+  [/aws|amazon|cloudfront/i, { icon: 'FaAws', color: '#FF9900' }],
+  [/\boracle\b/i, { icon: 'BrandOracle', color: '#F80000' }],
+  [/\bibm\b|carbon design tokens|instana/i, { icon: 'BrandIbm', color: '#0F62FE' }],
+  [/\bazure\b/i, { icon: 'BrandAzure', color: '#0078D4' }],
+  [/tencent/i, { icon: 'BrandTencent', color: '#00A4FF' }],
+  [/bing maps/i, { icon: 'DiBingSmall', color: '#008373' }],
+  [/yandex/i, { icon: 'FaYandex', color: '#FC3F1D' }],
+  [/cloudflare workers|pingora/i, { icon: 'SiCloudflareworkers', color: '#F38020' }],
+  [/cloudflare pages/i, { icon: 'SiCloudflarepages', color: '#F38020' }],
+  [/\bcdnjs\b/i, { icon: 'BrandCdnjs', color: '#EB5424' }],
+  [/cloudflare/i, { icon: 'SiCloudflare', color: '#F38020' }],
+
+  // Programming languages & Web Frameworks
   [/\bflask\b/i, { icon: 'SiFlask', color: '#0F172A' }],
   [/fastapi/i, { icon: 'SiFastapi', color: '#009688' }],
   [/symfony/i, { icon: 'SiSymfony', color: '#0F172A' }],
   [/codeigniter/i, { icon: 'SiCodeigniter', color: '#EF4223' }],
   [/nestjs/i, { icon: 'SiNestjs', color: '#E0234E' }],
   [/fastify/i, { icon: 'SiFastify', color: '#0F172A' }],
+  [/\bkoa\b/i, { icon: 'SiKoa', color: '#33333D' }],
+  [/\byii\b/i, { icon: 'SiYii', color: '#40B3DF' }],
   [/adonisjs/i, { icon: 'SiAdonisjs', color: '#5A45FF' }],
   [/\bphoenix\b/i, { icon: 'SiPhoenixframework', color: '#FD4F00' }],
   [/cakephp/i, { icon: 'SiCakephp', color: '#D33C43' }],
   [/\bmeteor\b/i, { icon: 'SiMeteor', color: '#DE4F4F' }],
   [/\bhono\b/i, { icon: 'SiHono', color: '#E36002' }],
   [/^\bgin\b$/i, { icon: 'SiGin', color: '#00ADD8' }],
+  [/^fiber$/i, { icon: 'SiGo', color: '#00ADD8' }],
   [/actix/i, { icon: 'SiActix', color: '#0F172A' }],
-  [/^php$|php\b/i, { icon: 'SiPhp', color: '#777BB4' }],
+  [/^rocket$/i, { icon: 'SiRocket', color: '#D33847' }],
+  [/aiohttp/i, { icon: 'SiAiohttp', color: '#2C5BB4' }],
+  [/\btornado\b/i, { icon: 'FaTornado', color: '#2C5BB4' }],
+  [/^php$|php\b|laminas/i, { icon: 'SiPhp', color: '#777BB4' }],
   [/gunicorn/i, { icon: 'SiGunicorn', color: '#499848' }],
-  [/^python$|django|uvicorn|pelican/i, { icon: 'SiPython', color: '#3776AB' }],
+  [
+    /^python$|django|uvicorn|pelican|waitress|werkzeug|\bnikola\b/i,
+    { icon: 'SiPython', color: '#3776AB' },
+  ],
   [/ruby on rails/i, { icon: 'SiRubyonrails', color: '#D30001' }],
   [/sinatra|padrino/i, { icon: 'SiRubysinatra', color: '#111827' }],
   [/hotwire/i, { icon: 'SiHotwire', color: '#D97706' }],
@@ -160,7 +199,10 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
     /\bjava\b|jakarta|micronaut|struts|play framework|grails|wildfly/i,
     { icon: 'FaJava', color: '#EA580C' },
   ],
-  [/\.net\b|asp\.net|orchard core|servicestack/i, { icon: 'SiDotnet', color: '#512BD4' }],
+  [
+    /\.net\b|asp\.net|orchard core|servicestack|\bkestrel\b|\byarp\b/i,
+    { icon: 'SiDotnet', color: '#512BD4' },
+  ],
   [/node\.js|express/i, { icon: 'SiNodedotjs', color: '#339933' }],
   [/^go$/i, { icon: 'SiGo', color: '#00ADD8' }],
   [/^rust$/i, { icon: 'SiRust', color: '#111827' }],
@@ -171,9 +213,9 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/^dart$/i, { icon: 'SiDart', color: '#0175C2' }],
   [/^typescript$/i, { icon: 'SiTypescript', color: '#3178C6' }],
   [/^coldfusion$/i, { icon: 'FaFire', color: '#E2231A' }],
-  [/^erlang$/i, { icon: 'SiErlang', color: '#A90533' }],
+  [/^erlang$|cowboy/i, { icon: 'SiErlang', color: '#A90533' }],
 
-  // Tech stacks (15)
+  // Tech stacks & Web Standards
   [/\bjamstack\b/i, { icon: 'SiJamstack', color: '#F0047F' }],
   [/\blamp stack\b/i, { icon: 'SiApache', color: '#D22128' }],
   [/\blemp stack\b/i, { icon: 'SiNginx', color: '#009639' }],
@@ -181,24 +223,36 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/\bnuxt\b/i, { icon: 'SiNuxt', color: '#00DC82' }],
   [/woocommerce/i, { icon: 'SiWoocommerce', color: '#96588A' }],
   [/elementor/i, { icon: 'SiElementor', color: '#92003B' }],
+  [/yoast/i, { icon: 'SiYoast', color: '#A4286A' }],
+  [/wp rocket/i, { icon: 'SiWprocket', color: '#F56640' }],
+  [/wpforms/i, { icon: 'FaWpforms', color: '#E27730' }],
+  [/rank math/i, { icon: 'BrandRankmath', color: '#6B5CE7' }],
+  [/wordfence/i, { icon: 'BrandWordfence', color: '#00709E' }],
+  [/gravity forms/i, { icon: 'BrandGravityforms', color: '#F15A29' }],
+  [/\bjetpack\b/i, { icon: 'BrandJetpack', color: '#069E08' }],
+  [/akismet/i, { icon: 'BrandAkismet', color: '#357CE6' }],
+  [/\bdivi\b/i, { icon: 'BrandDivi', color: '#8F42EC' }],
   [/wordpress/i, { icon: 'SiWordpress', color: '#21759B' }],
   [/shopify/i, { icon: 'SiShopify', color: '#7AB55C' }],
   [/laravel/i, { icon: 'SiLaravel', color: '#FF2D20' }],
   [/\bvite\b/i, { icon: 'SiVite', color: '#646CFF' }],
-  [/graphql/i, { icon: 'SiGraphql', color: '#E10098' }],
+  [/graphql|graphiql/i, { icon: 'SiGraphql', color: '#E10098' }],
   [/\btrpc\b/i, { icon: 'SiTrpc', color: '#2596BE' }],
-  [/cloudflare pages/i, { icon: 'SiCloudflarepages', color: '#F38020' }],
   [/github pages/i, { icon: 'SiGithubpages', color: '#181717' }],
-  [/aws|amazon|cloudfront/i, { icon: 'FaAws', color: '#FF9900' }],
   [/webassembly/i, { icon: 'SiWebassembly', color: '#654FF0' }],
+  [/http\/3/i, { icon: 'BrandHttp3', color: '#2563EB' }],
+  [/\bhsts\b/i, { icon: 'BrandHsts', color: '#16A34A' }],
+  [/content security policy/i, { icon: 'BrandCsp', color: '#0D9488' }],
+  [/\boklch\b/i, { icon: 'BrandOklch', color: '#EC4899' }],
+  [/prefers color scheme/i, { icon: 'BrandPrefersColorScheme', color: '#4F46E5' }],
 
-  // JavaScript frameworks (16)
+  // JavaScript frameworks
   [/^preact$/i, { icon: 'SiPreact', color: '#673AB8' }],
   [/\breact\b/i, { icon: 'SiReact', color: '#0EA5E9' }],
   [/\bvue(\.js)?\b/i, { icon: 'SiVuedotjs', color: '#4FC08D' }],
   [/\bangular\b/i, { icon: 'SiAngular', color: '#DD0031' }],
   [/\bsvelte/i, { icon: 'SiSvelte', color: '#FF3E00' }],
-  [/\bastro\b/i, { icon: 'SiAstro', color: '#BC52EE' }],
+  [/\bastro\b|\bstarlight\b/i, { icon: 'SiAstro', color: '#BC52EE' }],
   [/\bremix\b/i, { icon: 'SiRemix', color: '#121212' }],
   [/\bsolid/i, { icon: 'SiSolid', color: '#2C4F7C' }],
   [/\bqwik\b/i, { icon: 'SiQwik', color: '#AC7EF4' }],
@@ -207,10 +261,19 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/\balpine/i, { icon: 'SiAlpinedotjs', color: '#2D3441' }],
   [/\bbackbone/i, { icon: 'SiBackbonedotjs', color: '#0071B5' }],
 
-  // UI frameworks (16)
-  [/tailwind/i, { icon: 'SiTailwindcss', color: '#06B6D4' }],
+  // UI frameworks & Color palettes
+  [/tailwind|heroicons/i, { icon: 'SiTailwindcss', color: '#06B6D4' }],
   [/bootstrap/i, { icon: 'SiBootstrap', color: '#7952B3' }],
   [/material ui|\bmui\b/i, { icon: 'SiMui', color: '#007FFF' }],
+  [
+    /material design|material icons|material symbols/i,
+    { icon: 'SiMaterialdesign', color: '#757575' },
+  ],
+  [/primer design tokens/i, { icon: 'SiGithub', color: '#181717' }],
+  [/fluent ui tokens/i, { icon: 'FaMicrosoft', color: '#0078D4' }],
+  [/catppuccin/i, { icon: 'BrandCatppuccin', color: '#8839EF' }],
+  [/dracula/i, { icon: 'BrandDracula', color: '#BD93F9' }],
+  [/nord palette/i, { icon: 'BrandNord', color: '#5E81AC' }],
   [/\bbulma\b/i, { icon: 'SiBulma', color: '#00D1B2' }],
   [/ant design/i, { icon: 'SiAntdesign', color: '#0170FE' }],
   [/chakra/i, { icon: 'SiChakraui', color: '#319795' }],
@@ -224,10 +287,13 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/element plus/i, { icon: 'SiElement', color: '#409EFF' }],
   [/foundation|shoelace|css/i, { icon: 'FaCss3Alt', color: '#1572B6' }],
 
-  // Cloud, CDN, Servers, Databases, Payments, CMS, Libraries, Analytics
-  [/cloudflare/i, { icon: 'SiCloudflare', color: '#F38020' }],
+  // Cloud, CDN, Hosting, Servers, Proxies, Caching
   [/fastly/i, { icon: 'SiFastly', color: '#FF282D' }],
+  [/linode/i, { icon: 'FaLinode', color: '#00A95C' }],
   [/akamai/i, { icon: 'SiAkamai', color: '#0096D6' }],
+  [/stackpath/i, { icon: 'FaStackpath', color: '#0F172A' }],
+  [/imperva/i, { icon: 'BrandImperva', color: '#0B2545' }],
+  [/sucuri/i, { icon: 'BrandSucuri', color: '#5DB647' }],
   [/vercel/i, { icon: 'SiVercel', color: '#0F172A' }],
   [/netlify/i, { icon: 'SiNetlify', color: '#00C7B7' }],
   [/heroku/i, { icon: 'DiHeroku', color: '#430098' }],
@@ -244,6 +310,39 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/glitch/i, { icon: 'SiGlitch', color: '#3333FF' }],
   [/deno/i, { icon: 'SiDeno', color: '#0F172A' }],
   [/hetzner/i, { icon: 'SiHetzner', color: '#D50C2D' }],
+  [/siteground/i, { icon: 'BrandSiteground', color: '#7B4CE2' }],
+  [/bluehost/i, { icon: 'BrandBluehost', color: '#3575D3' }],
+  [/dreamhost/i, { icon: 'BrandDreamhost', color: '#0073EC' }],
+  [/upcloud/i, { icon: 'SiUpcloud', color: '#7B00FF' }],
+  [/exoscale/i, { icon: 'SiExoscale', color: '#DA291C' }],
+  [/wasabi/i, { icon: 'SiWasabi', color: '#00CE3E' }],
+  [/\bovh/i, { icon: 'SiOvh', color: '#123F6D' }],
+  [/vultr/i, { icon: 'SiVultr', color: '#007BFC' }],
+  [/hostinger/i, { icon: 'SiHostinger', color: '#673DE6' }],
+  [/godaddy/i, { icon: 'SiGodaddy', color: '#1BDBDB' }],
+  [/namecheap/i, { icon: 'SiNamecheap', color: '#DE3723' }],
+  [/varnish/i, { icon: 'BrandVarnish', color: '#0086BF' }],
+  [/haproxy/i, { icon: 'BrandHaproxy', color: '#106DA9' }],
+  [/litespeed/i, { icon: 'BrandLitespeed', color: '#1B5E9E' }],
+  [/lighttpd/i, { icon: 'BrandLighttpd', color: '#E67E22' }],
+  [/memcached/i, { icon: 'BrandMemcached', color: '#008C5A' }],
+  [/f5 big-ip/i, { icon: 'SiF5', color: '#E4002B' }],
+  [/citrix/i, { icon: 'SiCitrix', color: '#452170' }],
+  [/nginx|openresty|^unit$/i, { icon: 'SiNginx', color: '#009639' }],
+  [/apache|apisix/i, { icon: 'SiApache', color: '#D22128' }],
+  [/caddy/i, { icon: 'SiCaddy', color: '#1F88C0' }],
+  [/traefik/i, { icon: 'SiTraefikproxy', color: '#24A1C1' }],
+  [/envoy/i, { icon: 'SiEnvoyproxy', color: '#AC6199' }],
+  [/\bkong\b/i, { icon: 'SiKong', color: '#003459' }],
+  [/pomerium/i, { icon: 'SiPomerium', color: '#6F43E7' }],
+  [/docker/i, { icon: 'SiDocker', color: '#2496ED' }],
+  [/jsdelivr/i, { icon: 'SiJsdelivr', color: '#E84D3D' }],
+  [/\bunpkg\b/i, { icon: 'SiUnpkg', color: '#0F172A' }],
+  [/keycdn/i, { icon: 'SiKeycdn', color: '#047AED' }],
+  [/bunny/i, { icon: 'SiBunnydotnet', color: '#FF6600' }],
+  [/google cloud/i, { icon: 'SiGooglecloud', color: '#4285F4' }],
+
+  // Databases & Search
   [/supabase/i, { icon: 'SiSupabase', color: '#3ECF8E' }],
   [/firebase/i, { icon: 'SiFirebase', color: '#FFCA28' }],
   [/postgres/i, { icon: 'SiPostgresql', color: '#4169E1' }],
@@ -251,13 +350,23 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/mongodb/i, { icon: 'SiMongodb', color: '#47A248' }],
   [/redis/i, { icon: 'SiRedis', color: '#DC382D' }],
   [/sqlite/i, { icon: 'SiSqlite', color: '#003B57' }],
-  [/nginx|openresty/i, { icon: 'SiNginx', color: '#009639' }],
-  [/apache/i, { icon: 'SiApache', color: '#D22128' }],
-  [/caddy/i, { icon: 'SiCaddy', color: '#1F88C0' }],
-  [/traefik/i, { icon: 'SiTraefikproxy', color: '#24A1C1' }],
-  [/envoy/i, { icon: 'SiEnvoyproxy', color: '#AC6199' }],
-  [/\bkong\b/i, { icon: 'SiKong', color: '#003459' }],
-  [/docker/i, { icon: 'SiDocker', color: '#2496ED' }],
+  [/planetscale/i, { icon: 'SiPlanetscale', color: '#0F172A' }],
+  [/\bneon\b/i, { icon: 'SiNeon', color: '#00E599' }],
+  [/turso/i, { icon: 'SiTurso', color: '#4FF8D2' }],
+  [/upstash/i, { icon: 'SiUpstash', color: '#00E9A3' }],
+  [/appwrite/i, { icon: 'SiAppwrite', color: '#FD366E' }],
+  [/pocketbase/i, { icon: 'SiPocketbase', color: '#B8DBE4' }],
+  [/convex/i, { icon: 'SiConvex', color: '#EE342F' }],
+  [/algolia/i, { icon: 'SiAlgolia', color: '#003DFF' }],
+  [/elasticsearch/i, { icon: 'SiElasticsearch', color: '#005571' }],
+  [/meilisearch/i, { icon: 'SiMeilisearch', color: '#FF5CAA' }],
+  [/typesense/i, { icon: 'BrandTypesense', color: '#D52B6B' }],
+  [/mariadb/i, { icon: 'SiMariadb', color: '#003545' }],
+  [/prisma/i, { icon: 'SiPrisma', color: '#2D3748' }],
+  [/hasura/i, { icon: 'SiHasura', color: '#1EB4D4' }],
+  [/clickhouse/i, { icon: 'SiClickhouse', color: '#FFCC01' }],
+  [/cockroach/i, { icon: 'SiCockroachlabs', color: '#6933FF' }],
+
   // Payment Processors
   [/stripe/i, { icon: 'SiStripe', color: '#635BFF' }],
   [/paypal/i, { icon: 'SiPaypal', color: '#00457C' }],
@@ -270,10 +379,12 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/google pay/i, { icon: 'SiGooglepay', color: '#4285F4' }],
   [/paddle/i, { icon: 'SiPaddle', color: '#111827' }],
   [/lemon squeezy/i, { icon: 'SiLemonsqueezy', color: '#7047EB' }],
-  [
-    /affirm|mollie|checkout\.com|authorize\.net|recurly|chargebee|paystack|flutterwave|worldpay|fastspring/i,
-    { icon: 'LuCreditCard', color: '#2563EB' },
-  ],
+  [/mollie/i, { icon: 'BrandMollie', color: '#0F172A' }],
+  [/affirm/i, { icon: 'BrandAffirm', color: '#4A4AF4' }],
+  [/paystack/i, { icon: 'BrandPaystack', color: '#00C3F7' }],
+  [/flutterwave/i, { icon: 'BrandFlutterwave', color: '#F5A623' }],
+  [/chargebee/i, { icon: 'BrandChargebee', color: '#FF7846' }],
+  [/recurly/i, { icon: 'BrandRecurly', color: '#F30C6C' }],
 
   // Real User Monitoring (RUM)
   [/dynatrace/i, { icon: 'SiDynatrace', color: '#1496FF' }],
@@ -282,18 +393,17 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/elastic apm/i, { icon: 'SiElastic', color: '#005571' }],
   [/splunk/i, { icon: 'SiSplunk', color: '#000000' }],
   [/grafana/i, { icon: 'SiGrafana', color: '#F46800' }],
-  [
-    /speedcurve|raygun|appdynamics|instana|catchpoint|atatus|boomerang|debugbear/i,
-    { icon: 'LuActivity', color: '#2563EB' },
-  ],
+  [/appdynamics/i, { icon: 'SiCisco', color: '#049FD9' }],
 
-  // Customer Data Platforms (CDP)
-  [/salesforce/i, { icon: 'FaSalesforce', color: '#00A1E0' }],
+  // Customer Data Platforms (CDP) & Tag Managers
+  [/salesforce|pardot|evergage/i, { icon: 'FaSalesforce', color: '#00A1E0' }],
   [/snowflake/i, { icon: 'SiSnowflake', color: '#29B5E8' }],
-  [
-    /mparticle|tealium|bloomreach|treasure data|lytics|blueconic|zeotap|hightouch|actioniq|amperity|meiro|simon data|insider cdp|segment|rudderstack|snowplow|adobe real-time cdp/i,
-    { icon: 'LuUsers', color: '#2563EB' },
-  ],
+  [/tealium/i, { icon: 'BrandTealium', color: '#00A8B5' }],
+  [/mparticle/i, { icon: 'BrandMparticle', color: '#1A1F36' }],
+  [/rudderstack/i, { icon: 'BrandRudderstack', color: '#1063E8' }],
+  [/hightouch/i, { icon: 'BrandHightouch', color: '#6366F1' }],
+  [/dynamic yield/i, { icon: 'BrandDynamicyield', color: '#FF4D6D' }],
+  [/segment/i, { icon: 'BrandSegment', color: '#52BD95' }],
 
   // Operating Systems
   [/ubuntu/i, { icon: 'SiUbuntu', color: '#E95420' }],
@@ -311,21 +421,21 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/arch linux/i, { icon: 'SiArchlinux', color: '#1793D1' }],
   [/gentoo/i, { icon: 'SiGentoo', color: '#54487A' }],
   [/\bunix\b/i, { icon: 'SiLinux', color: '#0F172A' }],
+
   // Authentication & Video Players
   [/keycloak/i, { icon: 'SiKeycloak', color: '#4D4D4D' }],
+  [/fusionauth/i, { icon: 'SiFusionauth', color: '#F58320' }],
+  [/stytch/i, { icon: 'BrandStytch', color: '#19303D' }],
+  [/workos/i, { icon: 'BrandWorkos', color: '#6363F1' }],
+  [/kinde/i, { icon: 'BrandKinde', color: '#0F172A' }],
+  [/nextauth/i, { icon: 'BrandNextauth', color: '#6D28D9' }],
   [/sign in with apple/i, { icon: 'FaApple', color: '#0F172A' }],
-  [
-    /fusionauth|stytch|workos|descope|magic\.link|supertokens|frontegg|kinde|onelogin|ping identity|nextauth/i,
-    { icon: 'LuKeyRound', color: '#0D9488' },
-  ],
   [/youtube/i, { icon: 'SiYoutube', color: '#FF0000' }],
   [/vimeo/i, { icon: 'SiVimeo', color: '#1AB7EA' }],
   [/wistia/i, { icon: 'SiWistia', color: '#54BBFF' }],
   [/\bloom\b/i, { icon: 'SiLoom', color: '#625DF5' }],
-  [
-    /video\.js|\bplyr\b|hls\.js|dash\.js|jw player|mux player|brightcove|kaltura|bitmovin|shaka player|clappr|flowplayer|vidyard/i,
-    { icon: 'LuCirclePlay', color: '#DC2626' },
-  ],
+  [/\bmux\b/i, { icon: 'BrandMux', color: '#FB2491' }],
+  [/video\.js/i, { icon: 'BrandVideojs', color: '#111827' }],
 
   // Issue Trackers
   [/\bjira\b/i, { icon: 'SiJira', color: '#0052CC' }],
@@ -337,14 +447,12 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/rollbar/i, { icon: 'SiRollbar', color: '#0288D1' }],
   [/\bshortcut\b/i, { icon: 'SiShortcut', color: '#58B5E2' }],
   [/phabricator/i, { icon: 'SiPhabricator', color: '#4A5F88' }],
-  [/bugzilla|youtrack|mantisbt|\btrac\b|bugsnag/i, { icon: 'LuBug', color: '#E11D48' }],
+  [/youtrack|jetbrains/i, { icon: 'SiJetbrains', color: '#0F172A' }],
 
   // Feature Management & Static Site Generators
   [/cloudbees/i, { icon: 'SiCloudbees', color: '#1997B5' }],
-  [
-    /launchdarkly|split\.io|statsig|flagsmith|optimizely|configcat|unleash|growthbook|\bvwo\b|ab tasty|kameleoon|devcycle|harness feature|eppo/i,
-    { icon: 'LuFlag', color: '#7C3AED' },
-  ],
+  [/launchdarkly/i, { icon: 'BrandLaunchdarkly', color: '#405BFF' }],
+  [/optimizely/i, { icon: 'BrandOptimizely', color: '#0037FF' }],
   [/docusaurus/i, { icon: 'SiDocusaurus', color: '#2E8555' }],
   [/vitepress/i, { icon: 'SiVitepress', color: '#5C73E7' }],
   [/vuepress/i, { icon: 'SiVuedotjs', color: '#4FC08D' }],
@@ -353,15 +461,13 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/mintlify/i, { icon: 'SiMintlify', color: '#0D9373' }],
   [/gridsome/i, { icon: 'SiGridsome', color: '#00A672' }],
   [/\bzola\b/i, { icon: 'SiZola', color: '#0F172A' }],
-  [
-    /mkdocs|nextra|starlight|publii|\blume\b|nikola|antora|mdbook/i,
-    { icon: 'LuFileStack', color: '#0284C7' },
-  ],
+  [/mkdocs/i, { icon: 'SiMaterialformkdocs', color: '#526CFE' }],
+  [/nextra/i, { icon: 'SiNextra', color: '#0F172A' }],
+  [/mdbook/i, { icon: 'SiMdbook', color: '#0F172A' }],
 
-  // CMS, Blogs, Ecommerce, Page Builders, WordPress Plugins
-  [/yoast/i, { icon: 'SiYoast', color: '#A4286A' }],
-  [/wp rocket/i, { icon: 'SiWprocket', color: '#F56640' }],
+  // CMS, Blogs, Ecommerce, Page Builders
   [/magento/i, { icon: 'DiMagento', color: '#EE672F' }],
+  [/opencart/i, { icon: 'FaOpencart', color: '#2AC2EF' }],
   [/drupal/i, { icon: 'SiDrupal', color: '#0678BE' }],
   [/joomla/i, { icon: 'SiJoomla', color: '#5091CD' }],
   [/squarespace/i, { icon: 'SiSquarespace', color: '#0F172A' }],
@@ -396,46 +502,21 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/jekyll/i, { icon: 'SiJekyll', color: '#CC0000' }],
   [/\bhexo\b/i, { icon: 'SiHexo', color: '#0E83CD' }],
   [/blogger/i, { icon: 'SiBlogger', color: '#FF5722' }],
-
-  // Databases & Search
-  [/planetscale/i, { icon: 'SiPlanetscale', color: '#0F172A' }],
-  [/\bneon\b/i, { icon: 'SiNeon', color: '#00E599' }],
-  [/turso/i, { icon: 'SiTurso', color: '#4FF8D2' }],
-  [/upstash/i, { icon: 'SiUpstash', color: '#00E9A3' }],
-  [/appwrite/i, { icon: 'SiAppwrite', color: '#FD366E' }],
-  [/pocketbase/i, { icon: 'SiPocketbase', color: '#B8DBE4' }],
-  [/convex/i, { icon: 'SiConvex', color: '#EE342F' }],
-  [/algolia/i, { icon: 'SiAlgolia', color: '#003DFF' }],
-  [/elasticsearch/i, { icon: 'SiElasticsearch', color: '#005571' }],
-  [/meilisearch/i, { icon: 'SiMeilisearch', color: '#FF5CAA' }],
-  [/mariadb/i, { icon: 'SiMariadb', color: '#003545' }],
-  [/prisma/i, { icon: 'SiPrisma', color: '#2D3748' }],
-  [/hasura/i, { icon: 'SiHasura', color: '#1EB4D4' }],
-  [/clickhouse/i, { icon: 'SiClickhouse', color: '#FFCC01' }],
-  [/cockroach/i, { icon: 'SiCockroachlabs', color: '#6933FF' }],
-
-  // CDN, Hosting & Proxies
-  [/jsdelivr/i, { icon: 'SiJsdelivr', color: '#E84D3D' }],
-  [/\bunpkg\b/i, { icon: 'SiUnpkg', color: '#0F172A' }],
-  [/keycdn/i, { icon: 'SiKeycdn', color: '#047AED' }],
-  [/bunny/i, { icon: 'SiBunnydotnet', color: '#FF6600' }],
-  [/google cloud/i, { icon: 'SiGooglecloud', color: '#4285F4' }],
-  [/\bovh\b/i, { icon: 'SiOvh', color: '#123F6D' }],
-  [/vultr/i, { icon: 'SiVultr', color: '#007BFC' }],
-  [/hostinger/i, { icon: 'SiHostinger', color: '#673DE6' }],
-  [/godaddy/i, { icon: 'SiGodaddy', color: '#1BDBDB' }],
-  [/namecheap/i, { icon: 'SiNamecheap', color: '#DE3723' }],
-  [/pomerium/i, { icon: 'SiPomerium', color: '#6F43E7' }],
+  [/write\.as/i, { icon: 'SiWritedotas', color: '#404040' }],
+  [/micro\.blog/i, { icon: 'SiMicrodotblog', color: '#FF8800' }],
 
   // Fonts, Icons & JS Libraries
-  [/google fonts/i, { icon: 'SiGooglefonts', color: '#4285F4' }],
-  [/font awesome/i, { icon: 'SiFontawesome', color: '#528DD7' }],
+  [/google fonts|roboto webfont|open sans webfont/i, { icon: 'SiGooglefonts', color: '#4285F4' }],
+  [/font\s*awesome/i, { icon: 'SiFontawesome', color: '#528DD7' }],
   [/lucide/i, { icon: 'SiLucide', color: '#F56565' }],
+  [/feather icons/i, { icon: 'FaFeather', color: '#0F172A' }],
   [/phosphor/i, { icon: 'SiPhosphoricons', color: '#C4E456' }],
-  [/material icons|material symbols/i, { icon: 'SiMaterialdesign', color: '#757575' }],
+  [/ionicons/i, { icon: 'SiIonic', color: '#3880FF' }],
   [/swiper/i, { icon: 'SiSwiper', color: '#0080FF' }],
   [/anime\.js/i, { icon: 'SiAnimedotjs', color: '#252423' }],
   [/\bhtmx\b/i, { icon: 'SiHtmx', color: '#3366CC' }],
+  [/rxjs/i, { icon: 'SiReactivex', color: '#B7178C' }],
+  [/lottie/i, { icon: 'SiLottiefiles', color: '#00DDB3' }],
   [/leaflet/i, { icon: 'SiLeaflet', color: '#199900' }],
   [/mapbox/i, { icon: 'SiMapbox', color: '#0F172A' }],
   [/echarts/i, { icon: 'SiApacheecharts', color: '#AA344D' }],
@@ -456,6 +537,13 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   // Development, Mobile Frameworks, DAM, Surveys, Form Builders & IaaS
   [/storybook/i, { icon: 'SiStorybook', color: '#FF4785' }],
   [/swagger/i, { icon: 'SiSwagger', color: '#85EA2D' }],
+  [/scalar/i, { icon: 'SiScalar', color: '#0F172A' }],
+  [/turbopack/i, { icon: 'SiTurbo', color: '#EF4444' }],
+  [/tanstack/i, { icon: 'SiTanstack', color: '#FF4154' }],
+  [/codemirror/i, { icon: 'SiCodemirror', color: '#D30707' }],
+  [/monaco editor/i, { icon: 'BrandMonaco', color: '#007ACC' }],
+  [/\bparcel\b/i, { icon: 'BrandParcel', color: '#E7A977' }],
+  [/codepen/i, { icon: 'FaCodepen', color: '#0F172A' }],
   [/apollo/i, { icon: 'SiApollographql', color: '#311C87' }],
   [/stackblitz/i, { icon: 'SiStackblitz', color: '#1389FD' }],
   [/codesandbox/i, { icon: 'SiCodesandbox', color: '#151515' }],
@@ -467,19 +555,33 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/\bexpo\b/i, { icon: 'SiExpo', color: '#0F172A' }],
   [/quasar/i, { icon: 'SiQuasar', color: '#050A14' }],
   [/nativescript/i, { icon: 'SiNativescript', color: '#65ADF1' }],
+  [/framework7/i, { icon: 'SiFramework7', color: '#EE350F' }],
+  [/sencha/i, { icon: 'SiSencha', color: '#86BC40' }],
   [/cloudinary/i, { icon: 'SiCloudinary', color: '#3448C5' }],
+  [/imgix/i, { icon: 'BrandImgix', color: '#F8510B' }],
+  [/brandfolder/i, { icon: 'SiBrandfolder', color: '#40D1F5' }],
+  [/frontify/i, { icon: 'SiFrontify', color: '#0F172A' }],
   [/surveymonkey/i, { icon: 'SiSurveymonkey', color: '#00BF6F' }],
+  [/qualtrics/i, { icon: 'SiQualtrics', color: '#00B4EF' }],
+  [/uservoice/i, { icon: 'SiUservoice', color: '#F15A24' }],
+  [/formbricks/i, { icon: 'SiFormbricks', color: '#00C4B8' }],
   [/typeform/i, { icon: 'SiTypeform', color: '#262627' }],
+  [/jotform/i, { icon: 'BrandJotform', color: '#FF6100' }],
+  [/\btally\b/i, { icon: 'BrandTally', color: '#0F172A' }],
+  [/formstack/i, { icon: 'SiFormstack', color: '#21B573' }],
+  [/fillout/i, { icon: 'SiFillout', color: '#4F46E5' }],
   [/google forms/i, { icon: 'SiGoogleforms', color: '#7248B9' }],
   [/airtable/i, { icon: 'SiAirtable', color: '#18BFFF' }],
   [/alibaba/i, { icon: 'SiAlibabacloud', color: '#FF6A00' }],
   [/backblaze/i, { icon: 'SiBackblaze', color: '#E21E29' }],
   [/scaleway/i, { icon: 'SiScaleway', color: '#4F0599' }],
   [/huawei/i, { icon: 'SiHuawei', color: '#FF0000' }],
+
   // Maps & Geolocation
   [/google maps/i, { icon: 'SiGooglemaps', color: '#4285F4' }],
   [/openstreetmap/i, { icon: 'SiOpenstreetmap', color: '#7EBC6F' }],
   [/maplibre/i, { icon: 'SiMaplibre', color: '#396CB2' }],
+  [/maptiler/i, { icon: 'SiMaptiler', color: '#3388FF' }],
   [/openlayers/i, { icon: 'SiOpenlayers', color: '#1F6B75' }],
   [/here maps/i, { icon: 'SiHere', color: '#00AFAA' }],
   [/tomtom/i, { icon: 'SiTomtom', color: '#DF1B12' }],
@@ -487,6 +589,8 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/apple mapkit/i, { icon: 'FaApple', color: '#0F172A' }],
   [/cesium/i, { icon: 'SiCesium', color: '#6CADDF' }],
   [/\bcarto\b/i, { icon: 'SiCarto', color: '#EB1510' }],
+  [/maxmind/i, { icon: 'BrandMaxmind', color: '#0072CE' }],
+  [/^radar$/i, { icon: 'SiRadar', color: '#007AFF' }],
 
   // Analytics, Ads, Live Chat, Marketing & Security
   [/google analytics/i, { icon: 'SiGoogleanalytics', color: '#E37400' }],
@@ -495,12 +599,19 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/meta pixel|facebook/i, { icon: 'SiMeta', color: '#0467DF' }],
   [/tiktok/i, { icon: 'SiTiktok', color: '#0F172A' }],
   [/linkedin/i, { icon: 'FaLinkedin', color: '#0A66C2' }],
-  [/twitter|\bx\b ads/i, { icon: 'SiX', color: '#0F172A' }],
+  [/twitter|\bx\b (?:ads|pixel)/i, { icon: 'SiX', color: '#0F172A' }],
   [/reddit/i, { icon: 'SiReddit', color: '#FF4500' }],
   [/pinterest/i, { icon: 'SiPinterest', color: '#BD081C' }],
   [/snapchat/i, { icon: 'SiSnapchat', color: '#EAB308' }],
   [/adroll/i, { icon: 'SiAdroll', color: '#00AEEF' }],
+  [/criteo/i, { icon: 'BrandCriteo', color: '#F48120' }],
+  [/taboola/i, { icon: 'BrandTaboola', color: '#004C97' }],
+  [/outbrain/i, { icon: 'BrandOutbrain', color: '#EE6513' }],
   [/umami/i, { icon: 'SiUmami', color: '#0F172A' }],
+  [/fathom/i, { icon: 'SiFathom', color: '#9187FF' }],
+  [/amplitude/i, { icon: 'BrandAmplitude', color: '#1E61F0' }],
+  [/\bheap\b/i, { icon: 'BrandHeap', color: '#FF3366' }],
+  [/logrocket/i, { icon: 'BrandLogrocket', color: '#764ABC' }],
   [/google|gtag|adsense|recaptcha/i, { icon: 'SiGoogle', color: '#4285F4' }],
   [/plausible/i, { icon: 'SiPlausibleanalytics', color: '#5850EC' }],
   [/matomo/i, { icon: 'SiMatomo', color: '#3152A0' }],
@@ -510,6 +621,13 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/sentry/i, { icon: 'SiSentry', color: '#362D59' }],
   [/datadog/i, { icon: 'SiDatadog', color: '#632CA6' }],
   [/hubspot/i, { icon: 'SiHubspot', color: '#FF7A59' }],
+  [/klaviyo/i, { icon: 'BrandKlaviyo', color: '#111827' }],
+  [/convertkit/i, { icon: 'SiKit', color: '#FB6970' }],
+  [/braze/i, { icon: 'BrandBraze', color: '#801ED7' }],
+  [/crisp/i, { icon: 'BrandCrisp', color: '#1972F5' }],
+  [/\bdrift\b/i, { icon: 'BrandDrift', color: '#0176FF' }],
+  [/tidio/i, { icon: 'BrandTidio', color: '#0566FF' }],
+  [/tawk\.to/i, { icon: 'BrandTawkto', color: '#03A84E' }],
   [/mailchimp/i, { icon: 'SiMailchimp', color: '#FFE01B' }],
   [/brevo/i, { icon: 'SiBrevo', color: '#0B996E' }],
   [/mailgun/i, { icon: 'SiMailgun', color: '#F06B66' }],
@@ -523,14 +641,14 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/\bclerk\b/i, { icon: 'SiClerk', color: '#6C47FF' }],
   [/\bokta\b/i, { icon: 'SiOkta', color: '#007DC1' }],
   [/osano/i, { icon: 'SiOsano', color: '#7764FA' }],
-  [/datadome|perimeterx|human|modsecurity|arkose/i, { icon: 'LuShieldAlert', color: '#DC2626' }],
-  [
-    /onetrust|cookiebot|cookieyes|trustarc|usercentrics|didomi|complianz|cookie notice|borlabs|quantcast|axeptio|termly|iubenda|civic cookie|klaro|cookiefirst|cookie information|sourcepoint|ketch|consentmanager/i,
-    { icon: 'LuCookie', color: '#D97706' },
-  ],
+  [/onetrust/i, { icon: 'BrandOnetrust', color: '#147D3F' }],
+  [/cookiebot/i, { icon: 'BrandCookiebot', color: '#0066CC' }],
+  [/quantcast/i, { icon: 'SiQuantcast', color: '#1E262C' }],
+  [/hcaptcha/i, { icon: 'BrandHcaptcha', color: '#0074BF' }],
+  [/datadome/i, { icon: 'BrandDatadome', color: '#E11D48' }],
   [/github/i, { icon: 'SiGithub', color: '#181717' }],
   [/gitlab/i, { icon: 'SiGitlab', color: '#FC6D26' }],
-  [/microsoft|azure|iis/i, { icon: 'FaMicrosoft', color: '#00A4EF' }],
+  [/microsoft|iis/i, { icon: 'FaMicrosoft', color: '#00A4EF' }],
   [/javascript/i, { icon: 'SiJavascript', color: '#F7DF1E' }],
   [/html/i, { icon: 'SiHtml5', color: '#E34F26' }],
   [/linux/i, { icon: 'SiLinux', color: '#0F172A' }],
@@ -556,11 +674,31 @@ export function getTechnologyReactIcon(
       return spec
     }
   }
+  const monogramEntry = BRAND_MONOGRAMS[name.trim().toLowerCase()]
   const primaryCategory = categories[0]
+  if (monogramEntry) {
+    const [monogram, color] = monogramEntry
+    return {
+      icon: primaryCategory ? getCategoryReactIcon(primaryCategory) : 'LuCode',
+      color,
+      monogram,
+    }
+  }
   if (primaryCategory) {
     return getCategoryReactIconSpec(primaryCategory)
   }
   return { icon: 'LuCode', color: '#2563EB' }
+}
+
+/**
+ * Returns true if the technology resolves to a dedicated vector brand logo
+ * (`Si*`, `Fa*`, `Di*`, `Brand*`) or a curated brand monogram badge rather than
+ * falling back to a generic category icon.
+ */
+export function hasDedicatedBrandLogo(name: string, categories: CategoryId[] = []): boolean {
+  const spec = getTechnologyReactIcon(name, categories)
+  if (spec.monogram) return true
+  return !spec.icon.startsWith('Lu')
 }
 
 // Legacy Bootstrap Icon class helpers kept for compatibility
