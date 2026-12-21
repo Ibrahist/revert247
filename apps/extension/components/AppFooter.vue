@@ -4,7 +4,7 @@
     class="w-full mt-auto border-t-4"
     :class="
       isLanding
-        ? 'bg-[#0B2E83] border-[#FACC15] text-white'
+        ? 'r247-surface-blue bg-[#0B2E83] border-[#FACC15] text-white'
         : 'bg-wnx-surface border-wnx-border text-wnx-text'
     "
   >
@@ -12,7 +12,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
         <!-- Brand Column -->
         <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
-          <NuxtLink to="/" class="inline-flex items-center gap-3 group w-fit">
+          <NuxtLink to="/" class="min-h-[44px] inline-flex items-center gap-3 group w-fit">
             <img
               src="/icons/logo.svg"
               alt="Revert247 logo"
@@ -53,14 +53,14 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="min-h-[40px] px-3.5 py-2 sm:px-4 rounded-full text-xs font-bold border-2 transition-colors inline-flex items-center gap-2"
               :class="
                 isLanding
                   ? 'bg-[#1447C9] border-white/25 hover:bg-white hover:text-[#0B2E83] text-white'
                   : 'bg-wnx-bg border-wnx-border hover:border-[#1447C9] text-wnx-text'
               "
             >
-              <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="SiGithub" class="w-4 h-4" />
               <span>Built by @Ibrahist</span>
             </a>
 
@@ -68,9 +68,9 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 bg-[#FACC15] hover:bg-white text-[#0B2E83]"
+              class="min-h-[40px] px-3.5 py-2 sm:px-4 rounded-full text-xs font-bold transition-colors inline-flex items-center gap-1.5 bg-[#FACC15] hover:bg-white text-[#0B2E83]"
             >
-              <ReactIcon name="LuHeart" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <ReactIcon name="LuHeart" class="w-3.5 h-3.5" />
               <span>Support / Donate</span>
             </a>
           </div>
@@ -79,28 +79,45 @@
         <!-- Product & Resources -->
         <div class="lg:col-span-3 min-w-0">
           <h2
-            class="text-xs font-bold uppercase tracking-widest mb-4"
+            class="text-xs font-bold uppercase tracking-widest mb-2.5"
             :class="isLanding ? 'text-[#FACC15]' : 'text-[#0B2E83]'"
           >
             Explore
           </h2>
-          <ul
-            class="space-y-2.5 text-sm font-semibold"
-            :class="isLanding ? 'text-white/85' : 'text-wnx-muted'"
-          >
+          <ul class="text-sm font-semibold" :class="isLanding ? 'text-white/85' : 'text-wnx-muted'">
             <li>
               <NuxtLink
                 to="/"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Overview
               </NuxtLink>
             </li>
             <li>
+              <button
+                type="button"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+                @click="goToSection('categories')"
+              >
+                Fingerprints
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+                @click="goToSection('install')"
+              >
+                Install
+              </button>
+            </li>
+            <li>
               <NuxtLink
                 to="/popup"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Live Popup Scanner
@@ -109,7 +126,7 @@
             <li>
               <NuxtLink
                 to="/options"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Extension Settings
@@ -118,7 +135,7 @@
             <li>
               <NuxtLink
                 to="/privacy"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 {{ t('nav.privacy') }}
@@ -129,7 +146,7 @@
                 href="https://github.com/Ibrahist/Revert247"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 GitHub Source
@@ -140,7 +157,7 @@
                 href="https://github.com/Ibrahist/Revert247/releases"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Download Releases
@@ -151,7 +168,7 @@
                 href="https://github.com/Ibrahist/Revert247/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="transition-colors"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
                 Report an Issue
@@ -211,6 +228,27 @@
                   </span>
                 </span>
               </a>
+
+              <a
+                href="https://github.com/Ibrahist/Revert247/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-2xl px-3.5 py-3 transition-colors flex items-center gap-3 min-w-0 bg-white text-[#0B2E83] hover:bg-[#FACC15]"
+              >
+                <span
+                  class="w-9 h-9 rounded-xl bg-[#0B2E83] text-[#FACC15] flex items-center justify-center shrink-0"
+                >
+                  <ReactIcon name="SiGithub" class="w-4 h-4" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#1447C9]">
+                    Public Support
+                  </span>
+                  <span class="block text-xs font-bold font-mono-version truncate text-[#0B2E83]">
+                    GitHub Issues
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -231,11 +269,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
+const router = useRouter()
 const { t } = useI18n()
 const isLanding = computed(() => route.path === '/')
+
+async function goToSection(id: string): Promise<void> {
+  if (route.path !== '/') {
+    await router.push('/')
+    await nextTick()
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 60)
+    return
+  }
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 </script>

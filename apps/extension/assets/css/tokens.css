@@ -151,7 +151,20 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--wnx-focus-ring);
+  outline: 2.5px solid var(--wnx-focus-ring);
+  outline-offset: 2px;
+}
+
+/* High-contrast focus rings on solid blue & yellow surfaces */
+.r247-surface-blue :focus-visible,
+.r247-surface-blue:focus-visible {
+  outline: 2.5px solid #facc15;
+  outline-offset: 2px;
+}
+
+.r247-surface-yellow :focus-visible,
+.r247-surface-yellow:focus-visible {
+  outline: 2.5px solid #0b2e83;
   outline-offset: 2px;
 }
 
@@ -183,35 +196,37 @@ html.dark .wnx-hero-backdrop {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 
-/* Bidirectional scroll reveal animations (downward & upward scroll) */
+/* Scroll-reveal animations: visible by default (safe for reduced-motion, print, crawlers, no-JS).
+   Only hidden while pending below the fold when JS + no-preference motion are active. */
 [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.985);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal][data-reveal-dir='up'] {
-  transform: translate3d(0, -26px, 0) scale(0.985);
-}
-
-[data-reveal].wnx-reveal-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
-[data-reveal][data-reveal-delay='1'].wnx-reveal-visible {
-  transition-delay: 70ms;
-}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.wnx-reveal-ready [data-reveal] {
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-[data-reveal][data-reveal-delay='2'].wnx-reveal-visible {
-  transition-delay: 140ms;
-}
+  html.wnx-reveal-ready [data-reveal][data-reveal-pending='true'] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.99);
+    will-change: opacity, transform;
+  }
 
-[data-reveal][data-reveal-delay='3'].wnx-reveal-visible {
-  transition-delay: 210ms;
+  html.wnx-reveal-ready [data-reveal][data-reveal-delay='1']:not([data-reveal-pending='true']) {
+    transition-delay: 60ms;
+  }
+
+  html.wnx-reveal-ready [data-reveal][data-reveal-delay='2']:not([data-reveal-pending='true']) {
+    transition-delay: 120ms;
+  }
+
+  html.wnx-reveal-ready [data-reveal][data-reveal-delay='3']:not([data-reveal-pending='true']) {
+    transition-delay: 180ms;
+  }
 }
 
 .wnx-ext-mode [data-reveal] {
@@ -269,4 +284,29 @@ html.dark .wnx-hero-backdrop {
 .r247-scroll::-webkit-scrollbar-thumb {
   background: rgba(20, 71, 201, 0.35);
   border-radius: 9999px;
+}
+
+.r247-scroll-on-blue {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.85) rgba(11, 46, 131, 0.35);
+}
+
+.r247-scroll-on-blue::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.r247-scroll-on-blue::-webkit-scrollbar-track {
+  background: rgba(11, 46, 131, 0.35);
+  border-radius: 9999px;
+}
+
+.r247-scroll-on-blue::-webkit-scrollbar-thumb {
+  background: rgba(250, 204, 21, 0.85);
+  border-radius: 9999px;
+}
+
+.r247-scroll-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 88%, transparent 100%);
 }

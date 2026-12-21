@@ -15,7 +15,7 @@
           >
             <span>Manifest V3</span>
             <span>&middot;</span>
-            <span>{{ categoryList.length }} Categories</span>
+            <span>{{ totalCategories }} Categories</span>
             <span>&middot;</span>
             <span>{{ totalTechnologies }} Signatures</span>
             <span>&middot;</span>
@@ -40,23 +40,25 @@
             your device with zero telemetry.
           </p>
 
-          <!-- Sharp Flat CTA Row (compact on mobile) -->
-          <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <!-- Sharp Flat CTA Row (stacked full-width on mobile, inline on sm+) -->
+          <div
+            class="mt-6 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3"
+          >
             <button
               type="button"
-              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-2"
               @click="scrollToSection('install')"
             >
-              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FACC15]" />
+              <ReactIcon name="LuDownload" class="w-4 h-4 text-[#FACC15]" />
               <span>Install for Free</span>
-              <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="LuArrowRight" class="w-4 h-4" />
             </button>
 
             <NuxtLink
               to="/popup"
-              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-2"
             >
-              <ReactIcon name="LuRadar" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="LuRadar" class="w-4 h-4" />
               <span>Try Live Scanner</span>
             </NuxtLink>
 
@@ -64,9 +66,9 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-2"
             >
-              <ReactIcon name="LuHeart" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="LuHeart" class="w-4 h-4" />
               <span>Donate</span>
             </a>
           </div>
@@ -112,7 +114,7 @@
           >
             <!-- Solid Royal Blue Browser Chrome -->
             <div
-              class="px-3 sm:px-5 py-2.5 sm:py-3 bg-[#1447C9] flex flex-wrap items-center justify-between gap-2 sm:gap-3"
+              class="r247-surface-blue px-3 sm:px-5 py-2.5 sm:py-3 bg-[#1447C9] flex flex-wrap items-center justify-between gap-2 sm:gap-3"
             >
               <div class="flex items-center gap-2 sm:gap-3 min-w-0 max-w-full">
                 <div class="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -123,13 +125,17 @@
 
                 <!-- Selectable Website Tabs -->
                 <div
-                  class="flex items-center gap-1 p-0.5 sm:p-1 rounded-full bg-[#0B2E83] max-w-full overflow-x-auto r247-scroll"
+                  role="tablist"
+                  aria-label="Sample websites"
+                  class="flex items-center gap-1 p-1 rounded-full bg-[#0B2E83] max-w-full overflow-x-auto r247-scroll-on-blue"
                 >
                   <button
                     v-for="(preset, idx) in heroPresets"
                     :key="preset.domain"
                     type="button"
-                    class="px-2.5 py-1 sm:px-3 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors whitespace-nowrap shrink-0"
+                    role="tab"
+                    :aria-selected="activePresetIndex === idx"
+                    class="min-h-[40px] lg:min-h-[32px] px-3 py-1.5 rounded-full text-[11px] font-bold font-mono-version transition-colors whitespace-nowrap shrink-0"
                     :class="
                       activePresetIndex === idx
                         ? 'bg-[#FACC15] text-[#0B2E83]'
@@ -144,10 +150,15 @@
 
               <!-- Right Toolbar Controls: White / Blue Flip + Pinned Badge -->
               <div class="flex items-center gap-2 shrink-0">
-                <div class="flex items-center p-0.5 rounded-full bg-[#0B2E83]">
+                <div
+                  role="group"
+                  aria-label="Preview theme"
+                  class="flex items-center p-0.5 rounded-full bg-[#0B2E83]"
+                >
                   <button
                     type="button"
-                    class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                    :aria-pressed="previewTheme === 'light'"
+                    class="min-h-[40px] lg:min-h-[32px] px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
                     :class="
                       previewTheme === 'light'
                         ? 'bg-white text-[#0B2E83]'
@@ -155,12 +166,13 @@
                     "
                     @click="previewTheme = 'light'"
                   >
-                    <ReactIcon name="LuSun" class="w-3 h-3" />
+                    <ReactIcon name="LuSun" class="w-3.5 h-3.5" />
                     <span>Light</span>
                   </button>
                   <button
                     type="button"
-                    class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                    :aria-pressed="previewTheme === 'dark'"
+                    class="min-h-[40px] lg:min-h-[32px] px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
                     :class="
                       previewTheme === 'dark'
                         ? 'bg-[#FACC15] text-[#0B2E83]'
@@ -168,7 +180,7 @@
                     "
                     @click="previewTheme = 'dark'"
                   >
-                    <ReactIcon name="LuMoon" class="w-3 h-3" />
+                    <ReactIcon name="LuMoon" class="w-3.5 h-3.5" />
                     <span>Dark</span>
                   </button>
                 </div>
@@ -201,7 +213,9 @@
             <div
               class="p-4 sm:p-6 transition-colors duration-200"
               :class="
-                previewTheme === 'dark' ? 'bg-[#0B2E83] text-white' : 'bg-white text-[#0B2E83]'
+                previewTheme === 'dark'
+                  ? 'r247-surface-blue bg-[#0B2E83] text-white'
+                  : 'bg-white text-[#0B2E83]'
               "
             >
               <!-- Popup Top Bar -->
@@ -238,7 +252,8 @@
                   </span>
                   <button
                     type="button"
-                    class="px-2.5 py-1 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1 sm:gap-1.5"
+                    :aria-pressed="!previewSitePaused"
+                    class="min-h-[40px] px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5"
                     :class="
                       previewSitePaused
                         ? previewTheme === 'dark'
@@ -278,7 +293,7 @@
                 </p>
                 <button
                   type="button"
-                  class="px-5 py-2 rounded-full text-xs font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] border-2 border-[#0B2E83] inline-flex items-center gap-1.5 transition-colors"
+                  class="min-h-[44px] px-5 py-2.5 rounded-full text-xs font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] border-2 border-[#0B2E83] inline-flex items-center gap-1.5 transition-colors"
                   @click="previewSitePaused = false"
                 >
                   <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
@@ -453,7 +468,7 @@
 
                       <button
                         type="button"
-                        class="px-2.5 py-1 rounded-full text-[10px] font-bold font-mono-version transition-colors"
+                        class="min-h-[40px] lg:min-h-[32px] px-3 py-1.5 rounded-full text-[11px] font-bold font-mono-version transition-colors"
                         :class="
                           previewTheme === 'dark'
                             ? 'bg-[#0B2E83] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#0B2E83]'
@@ -607,7 +622,7 @@
             </div>
             <div>
               <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">
-                {{ categoryList.length }}
+                {{ totalCategories }}
               </p>
               <p
                 class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FACC15] mt-1"
@@ -616,7 +631,9 @@
               </p>
             </div>
             <div>
-              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">419</p>
+              <p class="text-2xl sm:text-4xl font-bold font-mono-version text-white">
+                {{ totalReactIcons }}
+              </p>
               <p
                 class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FACC15] mt-1"
               >
@@ -637,13 +654,15 @@
     <!-- =================================================================== -->
     <!-- 2. FLAT INFINITE TECHNOLOGY TICKER RIBBON (ZERO GRADIENTS)          -->
     <!-- =================================================================== -->
-    <div class="r247-marquee-wrap w-full bg-[#0B2E83] py-3 sm:py-4 overflow-hidden">
+    <div
+      class="r247-marquee-wrap r247-surface-blue w-full bg-[#0B2E83] py-3 sm:py-4 overflow-hidden"
+    >
       <div class="r247-marquee-track gap-2 sm:gap-3">
         <button
           v-for="(chip, idx) in duplicatedTicker"
           :key="`${chip.name}-${idx}`"
           type="button"
-          class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-[#FACC15] text-[#0B2E83] text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 transition-colors shrink-0"
+          class="min-h-[40px] px-3.5 py-2 sm:px-4 rounded-full bg-white hover:bg-[#FACC15] text-[#0B2E83] text-xs font-bold inline-flex items-center gap-2 transition-colors shrink-0"
           @click="inspectTechnology(chip.name, chip.category)"
         >
           <span
@@ -712,12 +731,14 @@
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 sm:gap-2">
+            <div role="tablist" aria-label="Detection signal layers" class="flex flex-wrap gap-2">
               <button
                 v-for="(layer, idx) in signalLayers"
                 :key="layer.label"
                 type="button"
-                class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5"
+                role="tab"
+                :aria-selected="activeSignalIdx === idx"
+                class="min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5"
                 :class="
                   activeSignalIdx === idx
                     ? 'bg-[#1447C9] text-white border-[#1447C9]'
@@ -804,7 +825,7 @@
               <div
                 class="flex items-center justify-between text-[11px] text-white/85 font-semibold"
               >
-                <span>419 bundled SVG icons</span>
+                <span>{{ totalReactIcons }} bundled SVG icons</span>
                 <span class="text-[#FACC15]">Instant Light / Dark mode</span>
               </div>
             </div>
@@ -813,7 +834,7 @@
           <!-- Card 3 (SOLID SOLAR YELLOW): Typography Provenance & CIELAB Studio -->
           <article
             data-reveal
-            class="lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#FACC15] text-[#0B2E83] p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+            class="r247-surface-yellow lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#FACC15] text-[#0B2E83] p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div>
               <div class="flex items-center justify-between gap-3">
@@ -854,7 +875,8 @@
                   v-for="swatch in bentoPalette"
                   :key="swatch"
                   type="button"
-                  class="min-w-0 rounded-xl border-2 border-[#0B2E83] p-1.5 bg-white hover:bg-[#0B2E83] hover:text-white transition-colors text-center"
+                  :aria-label="`Copy color ${swatch}`"
+                  class="min-w-0 min-h-[52px] rounded-xl border-2 border-[#0B2E83] p-1.5 bg-white hover:bg-[#0B2E83] hover:text-white transition-colors text-center"
                   :title="`Copy ${swatch}`"
                   @click="copyHeroColor(swatch)"
                 >
@@ -874,7 +896,7 @@
           <article
             data-reveal
             data-reveal-delay="1"
-            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+            class="r247-surface-blue lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div class="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
               <div class="max-w-lg">
@@ -893,12 +915,18 @@
               </div>
 
               <!-- Format Preview Switcher -->
-              <div class="flex items-center gap-1 p-1 rounded-full bg-[#1447C9] shrink-0">
+              <div
+                role="tablist"
+                aria-label="Export format preview"
+                class="flex items-center gap-1 p-1 rounded-full bg-[#1447C9] shrink-0"
+              >
                 <button
                   v-for="tab in exportTabs"
                   :key="tab.id"
                   type="button"
-                  class="px-2.5 py-1 sm:px-3 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors"
+                  role="tab"
+                  :aria-selected="activeExportTab === tab.id"
+                  class="min-h-[40px] lg:min-h-[32px] px-3 py-1.5 rounded-full text-[11px] font-bold font-mono-version transition-colors"
                   :class="
                     activeExportTab === tab.id
                       ? 'bg-[#FACC15] text-[#0B2E83]'
@@ -913,12 +941,13 @@
 
             <div class="rounded-2xl bg-[#1447C9] border-2 border-white/20 overflow-hidden">
               <div
-                class="px-4 py-2 border-b border-white/15 flex items-center justify-between text-[11px] text-white font-mono-version"
+                class="px-4 py-1.5 border-b border-white/15 flex items-center justify-between gap-2 text-[11px] text-white font-mono-version"
               >
-                <span>{{ currentExportSnippet.filename }}</span>
+                <span class="truncate">{{ currentExportSnippet.filename }}</span>
                 <button
                   type="button"
-                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                  aria-label="Copy export snippet"
+                  class="min-h-[40px] lg:min-h-[32px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold shrink-0"
                   @click="copySnippet(currentExportSnippet.code, 'export')"
                 >
                   <ReactIcon
@@ -929,7 +958,7 @@
                 </button>
               </div>
               <pre
-                class="p-4 text-xs font-mono-version leading-relaxed text-white overflow-x-auto bg-[#0B2E83]"
+                class="p-4 text-xs font-mono-version leading-relaxed text-white whitespace-pre-wrap break-words sm:whitespace-pre sm:break-normal overflow-x-auto r247-scroll-on-blue bg-[#0B2E83]"
               ><code>{{ currentExportSnippet.code }}</code></pre>
             </div>
           </article>
@@ -963,11 +992,15 @@
 
           <!-- Flat Segmented Tab Control -->
           <div
+            role="tablist"
+            aria-label="Languages and tech stacks"
             class="w-full sm:w-auto inline-flex p-1 rounded-full bg-white border-2 border-[#1447C9] self-start md:self-auto"
           >
             <button
               type="button"
-              class="flex-1 sm:flex-initial justify-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+              role="tab"
+              :aria-selected="showcaseTab === 'languages'"
+              class="min-h-[40px] flex-1 sm:flex-initial justify-center px-3.5 py-2 sm:px-4 rounded-full text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
               :class="
                 showcaseTab === 'languages'
                   ? 'bg-[#1447C9] text-white'
@@ -977,7 +1010,7 @@
             >
               <ReactIcon
                 name="LuTerminal"
-                class="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                class="w-3.5 h-3.5"
                 :class="showcaseTab === 'languages' ? 'text-[#FACC15]' : ''"
               />
               <span>Languages</span>
@@ -986,7 +1019,9 @@
 
             <button
               type="button"
-              class="flex-1 sm:flex-initial justify-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
+              role="tab"
+              :aria-selected="showcaseTab === 'stacks'"
+              class="min-h-[40px] flex-1 sm:flex-initial justify-center px-3.5 py-2 sm:px-4 rounded-full text-xs font-bold transition-colors inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"
               :class="
                 showcaseTab === 'stacks'
                   ? 'bg-[#1447C9] text-white'
@@ -996,7 +1031,7 @@
             >
               <ReactIcon
                 name="LuLayers"
-                class="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                class="w-3.5 h-3.5"
                 :class="showcaseTab === 'stacks' ? 'text-[#FACC15]' : ''"
               />
               <span>Tech Stacks</span>
@@ -1010,7 +1045,7 @@
             v-for="item in activeShowcaseItems"
             :key="item.name"
             type="button"
-            class="group rounded-xl sm:rounded-2xl bg-white hover:bg-[#FACC15] border-2 border-[#1447C9]/20 hover:border-[#0B2E83] p-2.5 sm:p-3.5 transition-colors flex items-center gap-2 sm:gap-3 text-left min-w-0"
+            class="group min-h-[56px] rounded-xl sm:rounded-2xl bg-white hover:bg-[#FACC15] border-2 border-[#1447C9]/20 hover:border-[#0B2E83] p-2.5 sm:p-3.5 transition-colors flex items-center gap-2 sm:gap-3 text-left min-w-0"
             @click="
               inspectTechnology(
                 item.name,
@@ -1044,7 +1079,10 @@
     <!-- =================================================================== -->
     <!-- 5. MASTER-DETAIL FINGERPRINT EXPLORER (SOLID ROYAL BLUE #1447C9)    -->
     <!-- =================================================================== -->
-    <section id="categories" class="scroll-mt-16 sm:scroll-mt-20 w-full bg-[#1447C9] text-white">
+    <section
+      id="categories"
+      class="r247-surface-blue scroll-mt-16 sm:scroll-mt-20 w-full bg-[#1447C9] text-white"
+    >
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
         <div
           data-reveal
@@ -1058,7 +1096,7 @@
               Interactive Fingerprint Database
             </span>
             <h2 class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-tight text-white">
-              {{ categoryList.length }} Categories.
+              {{ totalCategories }} Categories.
               <span class="text-[#FACC15]">{{ totalTechnologies }} Signatures.</span>
             </h2>
             <p class="mt-2 text-xs sm:text-sm text-white/85">
@@ -1067,7 +1105,7 @@
           </div>
 
           <!-- Crisp White Search Input -->
-          <div class="relative w-full lg:w-96">
+          <div class="relative w-full lg:w-[26rem]">
             <ReactIcon
               name="LuSearch"
               class="w-4 h-4 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#1447C9] pointer-events-none"
@@ -1075,12 +1113,12 @@
             <input
               v-model="searchQuery"
               type="search"
-              placeholder="Search technologies (e.g. React, Stripe, Nginx)..."
+              placeholder="Search technologies, e.g. React, Stripe…"
               aria-label="Filter fingerprint catalog"
-              class="w-full pl-10 sm:pl-11 pr-16 sm:pr-20 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-white border-2 border-[#0B2E83] text-[#0B2E83] placeholder:text-[#0B2E83]/50 outline-none"
+              class="w-full min-h-[44px] pl-10 sm:pl-11 pr-14 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold bg-white border-2 border-[#0B2E83] text-[#0B2E83] placeholder:text-[#0B2E83]/55"
             />
             <span
-              class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-[#FACC15] text-[#0B2E83]"
+              class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-[#FACC15] text-[#0B2E83] pointer-events-none"
             >
               {{ filteredTechnologies.length }}
             </span>
@@ -1088,12 +1126,13 @@
         </div>
 
         <!-- Mobile Horizontal Category Strip -->
-        <div class="flex lg:hidden gap-1.5 overflow-x-auto pb-3 mb-4 r247-scroll">
+        <div class="flex lg:hidden gap-2 overflow-x-auto pb-3 mb-4 r247-scroll-on-blue">
           <button
             v-for="cat in orderedCategories"
             :key="cat.category"
             type="button"
-            class="px-2.5 py-1 rounded-full text-[11px] font-bold border-2 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            :aria-pressed="selectedCategory === cat.category && !searchQuery"
+            class="min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold border-2 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             :class="
               selectedCategory === cat.category && !searchQuery
                 ? 'bg-[#FACC15] text-[#0B2E83] border-[#FACC15]'
@@ -1101,7 +1140,7 @@
             "
             @click="selectCategory(cat.category)"
           >
-            <ReactIcon :name="getCategoryReactIcon(cat.category)" class="w-3 h-3" />
+            <ReactIcon :name="getCategoryReactIcon(cat.category)" class="w-3.5 h-3.5" />
             <span>{{ formatCategoryLabel(cat.category) }}</span>
             <span class="font-mono-version text-[10px]">
               {{ cat.technologies.length }}
@@ -1121,7 +1160,8 @@
                 v-for="cat in orderedCategories"
                 :key="cat.category"
                 type="button"
-                class="w-full px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-between gap-2 text-left"
+                :aria-pressed="selectedCategory === cat.category && !searchQuery"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-between gap-2 text-left"
                 :class="
                   selectedCategory === cat.category && !searchQuery
                     ? 'bg-[#1447C9] text-white'
@@ -1180,52 +1220,62 @@
               <button
                 v-if="searchQuery"
                 type="button"
-                class="px-3 py-1 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
                 @click="searchQuery = ''"
               >
                 Clear search
               </button>
             </div>
 
-            <div
-              v-if="filteredTechnologies.length > 0"
-              class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[580px] overflow-y-auto pr-1 r247-scroll"
-            >
+            <div v-if="filteredTechnologies.length > 0" class="relative">
               <div
-                v-for="tech in filteredTechnologies"
-                :key="`${tech.name}-${tech.website}`"
-                class="rounded-2xl bg-white border-2 border-[#0B2E83] p-4 flex flex-col justify-between gap-3 text-[#0B2E83]"
+                class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[580px] overflow-y-auto pr-2 r247-scroll-on-blue"
+                :class="filteredTechnologies.length > 6 ? 'pb-12 r247-scroll-fade-bottom' : ''"
               >
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <TechIconBadge :name="tech.name" :categories="tech.categories" />
-                    <div class="min-w-0">
-                      <p class="text-sm font-bold text-[#0B2E83] truncate">{{ tech.name }}</p>
-                      <p
-                        class="text-[11px] text-[#1447C9] truncate font-mono-version font-semibold"
-                      >
-                        {{ tech.website.replace(/^https?:\/\//, '') }}
-                      </p>
+                <div
+                  v-for="tech in filteredTechnologies"
+                  :key="`${tech.name}-${tech.website}`"
+                  class="rounded-2xl bg-white border-2 border-[#0B2E83] p-4 flex flex-col justify-between gap-3 text-[#0B2E83]"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <TechIconBadge :name="tech.name" :categories="tech.categories" />
+                      <div class="min-w-0">
+                        <p class="text-sm font-bold text-[#0B2E83] truncate">{{ tech.name }}</p>
+                        <p
+                          class="text-[11px] text-[#1447C9] truncate font-mono-version font-semibold"
+                        >
+                          {{ tech.website.replace(/^https?:\/\//, '') }}
+                        </p>
+                      </div>
                     </div>
+                    <span
+                      v-if="tech.implies"
+                      class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
+                    >
+                      implies
+                    </span>
                   </div>
-                  <span
-                    v-if="tech.implies"
-                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
-                  >
-                    implies
-                  </span>
-                </div>
 
-                <div class="flex flex-wrap gap-1">
-                  <span
-                    v-for="sig in describeSignals(tech)"
-                    :key="sig"
-                    class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-white border border-[#1447C9]/30 text-[#1447C9]"
-                  >
-                    {{ sig }}
-                  </span>
+                  <div class="flex flex-wrap gap-1">
+                    <span
+                      v-for="sig in describeSignals(tech)"
+                      :key="sig"
+                      class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-version bg-white border border-[#1447C9]/30 text-[#1447C9]"
+                    >
+                      {{ sig }}
+                    </span>
+                  </div>
                 </div>
               </div>
+
+              <p
+                v-if="filteredTechnologies.length > 6"
+                class="mt-3 text-center text-xs font-bold text-white/90 flex items-center justify-center gap-1.5"
+              >
+                <span>Scroll list to explore all {{ filteredTechnologies.length }} signatures</span>
+                <span aria-hidden="true" class="text-[#FACC15]">&darr;</span>
+              </p>
             </div>
 
             <div
@@ -1344,7 +1394,7 @@
             <div class="mt-6">
               <NuxtLink
                 to="/privacy"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors"
+                class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors"
               >
                 <ReactIcon name="LuShieldCheck" class="w-4 h-4 text-[#FACC15]" />
                 <span>{{ t('privacy.readFullPolicy') }}</span>
@@ -1358,13 +1408,36 @@
             data-reveal-delay="1"
             class="lg:col-span-7 min-w-0 rounded-3xl bg-white border-2 border-[#1447C9] overflow-hidden"
           >
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+            <!-- Stacked Permission Cards on Mobile (< sm) -->
+            <div class="sm:hidden divide-y divide-[#1447C9]/15">
+              <div
+                class="bg-[#1447C9] text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider"
+              >
+                Manifest V3 Permissions
+              </div>
+              <article v-for="perm in permissionsList" :key="perm.name" class="p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-xs font-mono-version font-bold text-[#1447C9] break-all">
+                    {{ perm.name }}
+                  </h3>
+                  <span
+                    class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
+                  >
+                    {{ perm.scope }}
+                  </span>
+                </div>
+                <p class="text-xs text-[#0B2E83] leading-relaxed">{{ perm.purpose }}</p>
+              </article>
+            </div>
+
+            <!-- Structured Table on sm+ -->
+            <div class="hidden sm:block overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-[#1447C9] text-white uppercase">
-                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Permission</th>
-                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Purpose</th>
-                    <th class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-bold">Scope</th>
+                    <th scope="col" class="py-3.5 px-5 font-bold">Permission</th>
+                    <th scope="col" class="py-3.5 px-5 font-bold">Purpose</th>
+                    <th scope="col" class="py-3.5 px-5 font-bold">Scope</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#1447C9]/15">
@@ -1374,13 +1447,15 @@
                     class="hover:bg-[#FACC15]/15 transition-colors"
                   >
                     <td
-                      class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-mono-version font-bold text-[#1447C9] whitespace-nowrap"
+                      class="py-3.5 px-5 font-mono-version font-bold text-[#1447C9] whitespace-nowrap align-top"
                     >
                       {{ perm.name }}
                     </td>
-                    <td class="py-2.5 px-3 sm:py-3.5 sm:px-5 text-[#0B2E83]">{{ perm.purpose }}</td>
+                    <td class="py-3.5 px-5 text-[#0B2E83] leading-relaxed align-top">
+                      {{ perm.purpose }}
+                    </td>
                     <td
-                      class="py-2.5 px-3 sm:py-3.5 sm:px-5 font-semibold text-[#0B2E83]/75 whitespace-nowrap"
+                      class="py-3.5 px-5 font-semibold text-[#0B2E83]/75 whitespace-nowrap align-top"
                     >
                       {{ perm.scope }}
                     </td>
@@ -1422,21 +1497,27 @@
             href="https://github.com/Ibrahist/Revert247/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2 self-start md:self-auto shrink-0"
+            class="min-h-[44px] px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-2 self-start md:self-auto shrink-0"
           >
-            <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <ReactIcon name="SiGithub" class="w-4 h-4" />
             <span>GitHub Latest Release</span>
-            <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
+            <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-[#FACC15]" />
           </a>
         </div>
 
         <!-- Interactive Browser Selector Pills -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6">
+        <div
+          role="tablist"
+          aria-label="Supported browsers"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6"
+        >
           <button
             v-for="browserItem in browserGuides"
             :key="browserItem.id"
             type="button"
-            class="rounded-xl sm:rounded-2xl border-2 p-2.5 sm:p-4 text-left transition-colors flex items-center gap-2 sm:gap-3"
+            role="tab"
+            :aria-selected="activeBrowserId === browserItem.id"
+            class="min-h-[56px] rounded-xl sm:rounded-2xl border-2 p-2.5 sm:p-4 text-left transition-colors flex items-center gap-2 sm:gap-3"
             :class="
               activeBrowserId === browserItem.id
                 ? 'bg-[#1447C9] text-white border-[#1447C9]'
@@ -1498,9 +1579,9 @@
                 href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5"
+                class="min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5"
               >
-                <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <ReactIcon name="LuDownload" class="w-3.5 h-3.5" />
                 <span>Download Archive</span>
               </a>
             </div>
@@ -1523,7 +1604,8 @@
               </div>
               <button
                 type="button"
-                class="px-2.5 py-1.5 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white inline-flex items-center gap-1 sm:gap-1.5 shrink-0 transition-colors"
+                aria-label="Copy extensions page URL"
+                class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white inline-flex items-center gap-1.5 shrink-0 transition-colors"
                 @click="copySnippet(activeBrowser.extensionsUrl, 'browserUrl')"
               >
                 <ReactIcon
@@ -1552,7 +1634,7 @@
 
           <!-- Build From Source Solid Deep Blue Terminal -->
           <div
-            class="lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+            class="r247-surface-blue lg:col-span-5 min-w-0 rounded-2xl sm:rounded-3xl bg-[#0B2E83] text-white p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -1569,12 +1651,13 @@
 
               <div class="mt-5 rounded-2xl bg-[#1447C9] border-2 border-white/20 overflow-hidden">
                 <div
-                  class="px-4 py-2 border-b border-white/15 flex items-center justify-between text-[11px] font-mono-version text-white"
+                  class="px-4 py-1.5 border-b border-white/15 flex items-center justify-between text-[11px] font-mono-version text-white"
                 >
                   <span>terminal</span>
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
+                    aria-label="Copy build commands"
+                    class="min-h-[40px] lg:min-h-[32px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15] text-[#0B2E83] font-bold"
                     @click="copySnippet(buildCommands, 'buildCmd')"
                   >
                     <ReactIcon
@@ -1585,7 +1668,7 @@
                   </button>
                 </div>
                 <pre
-                  class="p-4 text-xs font-mono-version leading-relaxed text-[#FACC15] overflow-x-auto bg-[#0B2E83]"
+                  class="p-4 text-xs font-mono-version leading-relaxed text-[#FACC15] whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal overflow-x-auto r247-scroll-on-blue bg-[#0B2E83]"
                 ><code>{{ buildCommands }}</code></pre>
               </div>
             </div>
@@ -1616,7 +1699,7 @@
       <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div
           data-reveal
-          class="rounded-2xl sm:rounded-3xl bg-[#FACC15] border-2 border-[#0B2E83] p-6 sm:p-12 text-center text-[#0B2E83]"
+          class="r247-surface-yellow rounded-2xl sm:rounded-3xl bg-[#FACC15] border-2 border-[#0B2E83] p-6 sm:p-12 text-center text-[#0B2E83]"
         >
           <img
             src="/icons/logo.svg"
@@ -1635,14 +1718,16 @@
             Edge, and Firefox.
           </p>
 
-          <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <div
+            class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3"
+          >
             <a
               href="https://github.com/Ibrahist/Revert247/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-2"
             >
-              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FACC15]" />
+              <ReactIcon name="LuDownload" class="w-4 h-4 text-[#FACC15]" />
               <span>Download Latest Release</span>
             </a>
 
@@ -1650,17 +1735,17 @@
               href="https://github.com/Ibrahist/Revert247"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white border-2 border-[#0B2E83] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white border-2 border-[#0B2E83] transition-colors inline-flex items-center gap-2"
             >
-              <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="SiGithub" class="w-4 h-4" />
               <span>Star on GitHub</span>
             </a>
 
             <NuxtLink
               to="/options"
-              class="px-3.5 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#0B2E83] hover:underline inline-flex items-center gap-1.5"
+              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-[#0B2E83] hover:underline inline-flex items-center gap-1.5"
             >
-              <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ReactIcon name="LuSlidersHorizontal" class="w-4 h-4" />
               <span>Configure Settings</span>
             </NuxtLink>
           </div>
@@ -1675,6 +1760,8 @@
 <script setup lang="ts">
 import {
   CATEGORY_FINGERPRINT_FILES,
+  FINGERPRINT_CATEGORIES,
+  getFingerprints,
   type CategoryId,
   type TechnologyFingerprint,
 } from '@revert247/fingerprints'
@@ -1682,10 +1769,14 @@ import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'
 import { getCategoryReactIcon, getTechnologyReactIcon } from '~/src/utils/icons'
-import type { ReactIconName } from '~/src/utils/reactIconsData'
+import { REACT_ICONS, type ReactIconName } from '~/src/utils/reactIconsData'
 
 const { t } = useI18n()
 useScrollReveal()
+
+const totalCategories = FINGERPRINT_CATEGORIES.length
+const totalTechnologies = getFingerprints().length
+const totalReactIcons = Object.keys(REACT_ICONS).length
 
 // ---------------------------------------------------------------------------
 // Hero Interactive Workbench State
@@ -2005,7 +2096,7 @@ const signalLayers: Array<{ label: string; icon: ReactIconName; detail: string }
     label: 'HTTP Headers',
     icon: 'LuServer',
     detail:
-      'Passively inspects main-document and 55+ same-origin XHR/fetch technology headers (Server, Via, CF-*, X-Vercel-*, X-Powered-By, HSTS, CSP).',
+      'Passively inspects main-document headers and every same-origin XHR/fetch header used by a built-in or custom fingerprint (Server, Via, CF-*, X-Vercel-*, X-Powered-By, HSTS, CSP).',
   },
   {
     label: 'Cookie Names',
@@ -2041,7 +2132,7 @@ const signalLayers: Array<{ label: string; icon: ReactIconName; detail: string }
     label: 'Main-World JS',
     icon: 'LuTerminal',
     detail:
-      'Lightweight 2.9 KB probe reads wildcard globals (webpackChunk*, __sveltekit_*), React 18/19 fibers, Vue 3 mounts, and Next.js App Router.',
+      'A small main-world probe reads wildcard globals (webpackChunk*, __sveltekit_*), React 18/19 fibers, Vue 3 mounts, and Next.js App Router.',
   },
   {
     label: 'Implies Graph',
@@ -2151,10 +2242,6 @@ const orderedCategories = computed(() => {
   return copy
 })
 
-const totalTechnologies = computed(() =>
-  categoryList.reduce((sum, file) => sum + file.technologies.length, 0),
-)
-
 const filteredTechnologies = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
   const pool = query
@@ -2216,14 +2303,13 @@ const architectureSteps: Array<{
     icon: 'LuRadio',
     title: 'Passive & Automatic Capture',
     description:
-      'Service worker passively reads response headers and cookie names while the content script and 2.9 KB main-world probe inspect DOM, CSS, fonts, and globals.',
+      'Service worker passively reads response headers and cookie names while the content script and a small main-world probe inspect DOM, CSS, fonts, and globals.',
   },
   {
     num: '02',
     icon: 'LuCpu',
     title: 'Deterministic Local Engine',
-    description:
-      'Signals run locally through the TypeScript detector across 52 categories and 868 signatures with version regexes and transitive implies resolution.',
+    description: `Signals run locally through the TypeScript detector across ${totalCategories} categories and ${totalTechnologies} signatures with version regexes and transitive implies resolution.`,
   },
   {
     num: '03',
@@ -2242,7 +2328,7 @@ const permissionsList = [
   },
   {
     name: 'scripting',
-    purpose: 'Inject the bundled content script and 2.9 KB main-world JS global probe',
+    purpose: 'Inject the bundled content script and a small main-world JS global probe',
     scope: 'HTTP / HTTPS tabs',
   },
   {

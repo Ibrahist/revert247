@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - UI: added a dedicated in-extension Privacy page (`/privacy`) linked from the navbar, footer, landing page, popup, and settings.
 - README: added demo video and shortened popup screenshots.
 
+### Fixed
+
+- Landing page: replaced the cramped mobile permissions table with stacked cards, wrapped terminal code blocks on narrow viewports, aligned mobile hero CTAs and `>= 40px` touch targets, derived category/signature/icon counts dynamically from data, cleared navbar scroll-spy past Privacy, matched footer Explore links, made `[data-reveal]` visible by default, and improved search placeholder, scroll hints, and `:focus-visible` contrast.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
