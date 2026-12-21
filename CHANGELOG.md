@@ -9,11 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Accuracy & regression harness: added a 95-site real-world corpus (`scripts/accuracy/corpus.json`), Playwright live measurement runner (`scripts/accuracy/run.mjs`), 95 privacy-safe offline replay snapshots, CI snapshot regression suite (`packages/detector/tests/accuracy.snapshot.test.ts`), and before/after benchmark report (`docs/ACCURACY.md`).
+- Detection recall & signal collection: added bounded repeated automatic rescans (up to 4 per page load at `+1.2 s`, `+4 s`, `+10 s`, `+25 s`, triggered only on new hosts), `origin + pathname` URL deduplication with fingerprint-host prioritization up to 2,000 URLs, a 30 s throttled childList `MutationObserver` for late DOM scripts/iframes/stylesheets, and `sub_frame` URL + same-site CSP signal capture.
+- Fingerprints & detector engine: added independent second signals across 23 categories (pushing live infrastructure auto-scan recall from 88.5% to 99.6% across web servers, hosting, CDN, reverse proxies, caching, and load balancers), weak-signal combination with a `40` confidence floor, multi-value header/`Set-Cookie` matching, and improved multi-value version extraction with faster parsed-pattern reuse.
 - UI: added a dedicated in-extension Privacy page (`/privacy`) linked from the navbar, footer, landing page, popup, and settings.
 - README: added demo video and shortened popup screenshots.
 
 ### Fixed
 
+- Detection reliability & precision: fixed a DOM-clobbering crash in `content.ts` on pages with `<form><input name="action">` and eliminated all confirmed corpus false positives (`daisyUI`/`Tailwind CSS` on Bootstrap sites, `WordPress` on third-party Cloudinary proxies, `Laravel`/`Django`/`Fastly Cache`/`Matomo` from standalone weak signals, `Civic Cookie Control` on Cookiebot, `Blogger`/`Bugzilla` on prose links, and `Namecheap Hosting` on `LiteSpeed`), bringing confirmed corpus false positives from 21 to 0.
 - Landing page: replaced the cramped mobile permissions table with stacked cards, wrapped terminal code blocks on narrow viewports, aligned mobile hero CTAs and `>= 40px` touch targets, derived category/signature/icon counts dynamically from data, cleared navbar scroll-spy past Privacy, matched footer Explore links, made `[data-reveal]` visible by default, and improved search placeholder, scroll hints, and `:focus-visible` contrast.
 
 ## [1.1.0] - 2026-12-21
