@@ -89,7 +89,16 @@
           class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] hover:text-[#1447C9] hover:bg-[#1447C9]/10 transition-colors"
         >
           <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
-          <span>Options</span>
+          <span>{{ t('nav.options') }}</span>
+        </NuxtLink>
+
+        <NuxtLink
+          v-if="isLanding"
+          to="/privacy"
+          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] hover:text-[#1447C9] hover:bg-[#1447C9]/10 transition-colors"
+        >
+          <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-[#1447C9]" />
+          <span>{{ t('nav.privacy') }}</span>
         </NuxtLink>
 
         <a
@@ -209,7 +218,16 @@
             @click="mobileMenuOpen = false"
           >
             <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
-            <span>Options</span>
+            <span>{{ t('nav.options') }}</span>
+          </NuxtLink>
+
+          <NuxtLink
+            to="/privacy"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            @click="mobileMenuOpen = false"
+          >
+            <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-[#1447C9]" />
+            <span>{{ t('nav.privacy') }}</span>
           </NuxtLink>
 
           <a
@@ -279,6 +297,7 @@ const isLanding = computed(() => route.path === '/')
 const navItems: Array<{ to: string; key: string; icon: ReactIconName }> = [
   { to: '/', key: 'nav.home', icon: 'LuHouse' },
   { to: '/options', key: 'nav.options', icon: 'LuSlidersHorizontal' },
+  { to: '/privacy', key: 'nav.privacy', icon: 'LuShieldCheck' },
 ]
 
 const sectionItems: Array<{ id: string; label: string }> = [

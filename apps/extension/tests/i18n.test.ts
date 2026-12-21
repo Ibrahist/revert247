@@ -24,6 +24,7 @@ describe('English UI messages', () => {
       'nav.home',
       'nav.popup',
       'nav.options',
+      'nav.privacy',
       'nav.primaryNav',
       'options.uploadCustomLabel',
       'options.customJsonLabel',

@@ -95,7 +95,7 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 | **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                                                                                                           |
 | **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response & same-origin XHR headers, wildcard/dotted cookie & header prefixes, `<meta>` tags, Performance Resource Timing URLs, responsive `srcset`/`data-src`/`@font-face`/`iframe` assets, head+tail HTML, `:root` CSS variables, DOM, and wildcard main-world JS globals (`webpackChunk*`, `__sveltekit_*`, React/Vue/Next RSC).      |
 | **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                                                                                                                |
-| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.                                                                                                                    |
+| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with an in-extension **Privacy** page (`/privacy`), zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.                                                                     |
 
 <a id="detection-categories"></a>
 
@@ -301,7 +301,7 @@ To satisfy both **Nuxt 3 (`ssr: false`, `nuxt generate`)** for the extension UI 
 
 ## 🔐 Permissions Rationale
 
-Revert247 requests only the permissions required for automatic local inspection:
+Revert247 requests only the permissions required for automatic local inspection (also documented in-extension at `/privacy` and in [PRIVACY.md](PRIVACY.md)):
 
 | Permission                                        | Purpose                                                                                                                                                                           |
 | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

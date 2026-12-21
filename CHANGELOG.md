@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- UI: added a dedicated in-extension Privacy page (`/privacy`) linked from the navbar, footer, landing page, popup, and settings.
 - README: added demo video and shortened popup screenshots.
 
 ## [1.1.0] - 2026-12-21

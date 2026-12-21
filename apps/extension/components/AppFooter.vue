@@ -116,6 +116,15 @@
               </NuxtLink>
             </li>
             <li>
+              <NuxtLink
+                to="/privacy"
+                class="transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                {{ t('nav.privacy') }}
+              </NuxtLink>
+            </li>
+            <li>
               <a
                 href="https://github.com/Ibrahist/Revert247"
                 target="_blank"
@@ -224,7 +233,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from '~/composables/useI18n'
 
 const route = useRoute()
+const { t } = useI18n()
 const isLanding = computed(() => route.path === '/')
 </script>

@@ -1340,6 +1340,17 @@
                 <span>One-click On/Off per-site pause &amp; ephemeral session scan buffers</span>
               </li>
             </ul>
+
+            <div class="mt-6">
+              <NuxtLink
+                to="/privacy"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors"
+              >
+                <ReactIcon name="LuShieldCheck" class="w-4 h-4 text-[#FACC15]" />
+                <span>{{ t('privacy.readFullPolicy') }}</span>
+                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 text-[#FACC15]" />
+              </NuxtLink>
+            </div>
           </div>
 
           <div

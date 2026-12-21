@@ -579,8 +579,18 @@
           </article>
         </div>
 
-        <!-- Bottom Contribute / Donate Prompt -->
-        <div class="mt-4 pt-3 border-t border-wnx-border flex items-center justify-center">
+        <!-- Bottom Contribute / Donate & Privacy Footer -->
+        <div
+          class="mt-4 pt-3 border-t border-wnx-border flex flex-wrap items-center justify-center gap-2"
+        >
+          <NuxtLink
+            to="/privacy"
+            class="wnx-ext-control px-4 py-2 rounded-full text-xs font-bold bg-wnx-surface hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-1.5 shadow-wnx-sm"
+          >
+            <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-wnx-primary" />
+            <span>{{ t('nav.privacy') }}</span>
+          </NuxtLink>
+
           <a
             href="https://github.com/Ibrahist"
             target="_blank"
@@ -628,16 +638,26 @@
           {{ t('popup.loadDemo') }}
         </button>
 
-        <a
-          href="https://github.com/Ibrahist"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-2 px-4 py-2 rounded-full text-xs font-bold bg-wnx-bg hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-2"
-        >
-          <ReactIcon name="LuHeart" color="#E11D48" class="w-3.5 h-3.5" />
-          <span>{{ t('popup.donatePrompt') }}</span>
-          <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
-        </a>
+        <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <NuxtLink
+            to="/privacy"
+            class="wnx-ext-control px-4 py-2 rounded-full text-xs font-bold bg-wnx-bg hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-1.5"
+          >
+            <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-wnx-primary" />
+            <span>{{ t('nav.privacy') }}</span>
+          </NuxtLink>
+
+          <a
+            href="https://github.com/Ibrahist"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-full text-xs font-bold bg-wnx-bg hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-2"
+          >
+            <ReactIcon name="LuHeart" color="#E11D48" class="w-3.5 h-3.5" />
+            <span>{{ t('popup.donatePrompt') }}</span>
+            <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
+          </a>
+        </div>
       </section>
     </main>
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Revert247 is built with a **local-first, zero-telemetry** privacy architecture that makes **zero network calls by default**.
+Revert247 is built with a **local-first, zero-telemetry** privacy architecture that makes **zero network calls by default**. The same policy is also built into the extension UI at `/privacy` (`/#/privacy`).
 
 ## What Revert247 Does Not Collect
 

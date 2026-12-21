@@ -25,6 +25,13 @@
           <span>{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
         </button>
         <NuxtLink
+          to="/privacy"
+          class="wnx-ext-control px-3.5 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+        >
+          <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-wnx-primary" />
+          <span>{{ t('nav.privacy') }}</span>
+        </NuxtLink>
+        <NuxtLink
           to="/popup"
           class="wnx-ext-control px-3.5 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
         >
@@ -235,6 +242,19 @@
               >
                 {{ t('options.revokePerm') }}
               </button>
+            </div>
+
+            <div
+              class="pt-4 border-t border-wnx-border flex flex-wrap items-center justify-between gap-2"
+            >
+              <NuxtLink
+                to="/privacy"
+                class="text-xs font-bold text-wnx-link hover:underline inline-flex items-center gap-1.5"
+              >
+                <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5" />
+                <span>{{ t('privacy.readFullPolicy') }}</span>
+                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5" />
+              </NuxtLink>
             </div>
           </section>
         </div>

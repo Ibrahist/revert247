@@ -5,7 +5,9 @@
     class="wnx-ext-mode bg-wnx-bg text-wnx-text font-sans overflow-x-clip"
     :class="isExtensionPopup ? 'w-[760px] min-h-[480px]' : 'min-h-screen w-full'"
   >
-    <NuxtPage v-if="route.path === '/popup' || route.path === '/options'" />
+    <NuxtPage
+      v-if="route.path === '/popup' || route.path === '/options' || route.path === '/privacy'"
+    />
   </div>
   <div
     v-else-if="isLandingRoute"
@@ -31,25 +33,26 @@ const route = useRoute()
 const router = useRouter()
 const store = useExtensionStore()
 
+const EXTENSION_ROUTES = new Set(['/popup', '/options', '/privacy'])
 const inExtension = isBrowserExtensionContext()
-const isExtensionPopup = computed(() => inExtension && route.path !== '/options')
+const isExtensionPopup = computed(() => inExtension && route.path === '/popup')
 const isLandingRoute = computed(() => !inExtension && route.path === '/')
 
-if (inExtension && route.path !== '/options' && route.path !== '/popup') {
+if (inExtension && !EXTENSION_ROUTES.has(route.path)) {
   void router.replace('/popup')
 }
 
 watch(
   () => route.path,
   (path) => {
-    if (inExtension && path !== '/options' && path !== '/popup') {
+    if (inExtension && !EXTENSION_ROUTES.has(path)) {
       void router.replace('/popup')
     }
   },
 )
 
 onMounted(async () => {
-  if (inExtension && route.path !== '/options' && route.path !== '/popup') {
+  if (inExtension && !EXTENSION_ROUTES.has(route.path)) {
     await router.replace('/popup')
   }
   await store.hydrate()
