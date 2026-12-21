@@ -44,16 +44,6 @@
           <div
             class="mt-6 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3"
           >
-            <button
-              type="button"
-              class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-2"
-              @click="scrollToSection('install')"
-            >
-              <ReactIcon name="LuDownload" class="w-4 h-4 text-[#FACC15]" />
-              <span>Install for Free</span>
-              <ReactIcon name="LuArrowRight" class="w-4 h-4" />
-            </button>
-
             <NuxtLink
               to="/popup"
               class="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-2"

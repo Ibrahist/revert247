@@ -58,6 +58,13 @@
         >
           {{ sec.label }}
         </button>
+
+        <NuxtLink
+          to="/privacy"
+          class="min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap inline-flex items-center text-[#0B2E83] hover:bg-[#1447C9]/10 hover:text-[#1447C9]"
+        >
+          {{ t('nav.privacy') }}
+        </NuxtLink>
       </nav>
 
       <nav
@@ -91,15 +98,6 @@
         >
           <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
           <span>{{ t('nav.options') }}</span>
-        </NuxtLink>
-
-        <NuxtLink
-          v-if="isLanding"
-          to="/privacy"
-          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] hover:text-[#1447C9] hover:bg-[#1447C9]/10 transition-colors"
-        >
-          <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-[#1447C9]" />
-          <span>{{ t('nav.privacy') }}</span>
         </NuxtLink>
 
         <a
@@ -305,7 +303,6 @@ const sectionItems: Array<{ id: string; label: string }> = [
   { id: 'capabilities', label: 'Capabilities' },
   { id: 'languages-stacks', label: 'Languages & Stacks' },
   { id: 'categories', label: 'Fingerprints' },
-  { id: 'privacy', label: 'Privacy' },
 ]
 
 watch(
