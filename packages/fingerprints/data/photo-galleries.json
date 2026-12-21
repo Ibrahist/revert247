@@ -1,0 +1,275 @@
+{
+  "version": "1.0.0",
+  "category": "photo-galleries",
+  "technologies": [
+    {
+      "name": "Lightbox2",
+      "categories": ["photo-galleries"],
+      "website": "https://lokeshdhakar.com/projects/lightbox2/",
+      "icon": "lightbox2.svg",
+      "scripts": ["lightbox2", "/lightbox-plus-jquery(?:\\.min)?\\.js"],
+      "html": ["id=\"lightboxOverlay\"", "class=\"[^\"]*lb-outerContainer"],
+      "dom": {
+        "#lightboxOverlay": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "lightbox.option": ""
+      }
+    },
+    {
+      "name": "PhotoSwipe",
+      "categories": ["photo-galleries"],
+      "website": "https://photoswipe.com",
+      "icon": "photoswipe.svg",
+      "scripts": ["photoswipe(?:\\.esm)?(?:\\.min)?\\.js", "photoswipe-lightbox"],
+      "dom": {
+        ".pswp": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "PhotoSwipe": "",
+        "PhotoSwipeLightbox": ""
+      }
+    },
+    {
+      "name": "Fancybox",
+      "categories": ["photo-galleries"],
+      "website": "https://fancyapps.com/fancybox/",
+      "icon": "fancybox.svg",
+      "scripts": ["jquery\\.fancybox", "@fancyapps/ui", "/fancybox(?:\\.umd)?(?:\\.min)?\\.js"],
+      "dom": {
+        ".fancybox-container, .fancybox__container, [data-fancybox]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Fancybox": "",
+        "jQuery.fancybox": ""
+      }
+    },
+    {
+      "name": "lightGallery",
+      "categories": ["photo-galleries"],
+      "website": "https://www.lightgalleryjs.com",
+      "icon": "lightgallery.svg",
+      "scripts": ["lightgallery(?:\\.umd)?(?:\\.min)?\\.js"],
+      "dom": {
+        ".lg-outer, .lg-backdrop": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "lightGallery": ""
+      }
+    },
+    {
+      "name": "GLightbox",
+      "categories": ["photo-galleries"],
+      "website": "https://biati-digital.github.io/glightbox/",
+      "icon": "glightbox.svg",
+      "scripts": ["glightbox(?:\\.min)?\\.js"],
+      "dom": {
+        ".glightbox-container, .glightbox": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "GLightbox": ""
+      }
+    },
+    {
+      "name": "Magnific Popup",
+      "categories": ["photo-galleries"],
+      "website": "https://dimsemenov.com/plugins/magnific-popup/",
+      "icon": "magnificpopup.svg",
+      "scripts": ["jquery\\.magnific-popup"],
+      "dom": {
+        ".mfp-container, .mfp-wrap": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "jQuery.fn.magnificPopup": ""
+      }
+    },
+    {
+      "name": "Justified Gallery",
+      "categories": ["photo-galleries"],
+      "website": "https://miromannino.github.io/Justified-Gallery/",
+      "icon": "justifiedgallery.svg",
+      "scripts": ["jquery\\.justifiedGallery"],
+      "html": ["class=\"[^\"]*justified-gallery"],
+      "dom": {
+        ".justified-gallery": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "jQuery.fn.justifiedGallery": ""
+      }
+    },
+    {
+      "name": "Masonry",
+      "categories": ["photo-galleries"],
+      "website": "https://masonry.desandro.com",
+      "icon": "masonry.svg",
+      "scripts": ["masonry\\.pkgd(?:\\.min)?\\.js"],
+      "html": ["data-masonry="],
+      "dom": {
+        "[data-masonry]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Masonry": ""
+      }
+    },
+    {
+      "name": "Envira Gallery",
+      "categories": ["photo-galleries", "wordpress-plugins"],
+      "website": "https://enviragallery.com",
+      "icon": "enviragallery.svg",
+      "scripts": ["/wp-content/plugins/envira-gallery"],
+      "html": ["class=\"[^\"]*envira-gallery-wrap"],
+      "dom": {
+        ".envira-gallery-wrap": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "NextGEN Gallery",
+      "categories": ["photo-galleries", "wordpress-plugins"],
+      "website": "https://www.imagely.com/wordpress-gallery-plugin/nextgen-gallery/",
+      "icon": "nextgengallery.svg",
+      "scripts": ["/wp-content/plugins/nextgen-gallery/"],
+      "html": ["class=\"[^\"]*ngg-galleryoverview", "class=\"[^\"]*nggallery"],
+      "dom": {
+        ".ngg-galleryoverview, .nggallery": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "ngg_ajax": ""
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "FooGallery",
+      "categories": ["photo-galleries", "wordpress-plugins"],
+      "website": "https://fooplugins.com/foogallery-wordpress-gallery-plugin/",
+      "icon": "foogallery.svg",
+      "scripts": ["/wp-content/plugins/foogallery/"],
+      "html": ["class=\"[^\"]*foogallery"],
+      "dom": {
+        ".foogallery": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "FooGallery": ""
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Modula",
+      "categories": ["photo-galleries", "wordpress-plugins"],
+      "website": "https://wp-modula.com",
+      "icon": "modula.svg",
+      "scripts": ["/wp-content/plugins/modula-best-grid-gallery/"],
+      "html": ["class=\"[^\"]*modula-gallery"],
+      "dom": {
+        ".modula-gallery": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Flickr Embed",
+      "categories": ["photo-galleries"],
+      "website": "https://www.flickr.com",
+      "icon": "flickr.svg",
+      "scripts": ["embedr\\.flickr\\.com/assets/client-code\\.js"],
+      "html": ["data-flickr-embed="],
+      "dom": {
+        "a[data-flickr-embed]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Unite Gallery",
+      "categories": ["photo-galleries"],
+      "website": "https://unitegallery.net",
+      "icon": "unitegallery.svg",
+      "scripts": ["unitegallery(?:\\.min)?\\.js"],
+      "html": ["class=\"[^\"]*ug-gallery-wrapper"],
+      "dom": {
+        ".ug-gallery-wrapper": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "jQuery.fn.unitegallery": ""
+      }
+    },
+    {
+      "name": "Fotorama",
+      "categories": ["photo-galleries"],
+      "website": "https://fotorama.io",
+      "icon": "fotorama.svg",
+      "scripts": ["cdnjs\\.cloudflare\\.com/ajax/libs/fotorama/", "/fotorama(?:\\.min)?\\.js"],
+      "html": ["class=\"[^\"]*\\bfotorama\\b"],
+      "dom": {
+        ".fotorama": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "jQuery.fn.fotorama": ""
+      }
+    },
+    {
+      "name": "Pixieset",
+      "categories": ["photo-galleries"],
+      "website": "https://pixieset.com",
+      "icon": "pixieset.svg",
+      "url": ["\\.pixieset\\.com$"],
+      "scripts": ["cdn\\.pixieset\\.com/", "assets\\.pixieset\\.com/"],
+      "html": ["cdn\\.pixieset\\.com/"]
+    },
+    {
+      "name": "SmugMug",
+      "categories": ["photo-galleries"],
+      "website": "https://www.smugmug.com",
+      "icon": "smugmug.svg",
+      "url": ["\\.smugmug\\.com$"],
+      "scripts": ["cdn\\.smugmug\\.com/", "photos\\.smugmug\\.com/"],
+      "html": ["class=\"[^\"]*sm-page-widget"],
+      "dom": {
+        ".sm-page-widget": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Zenfolio",
+      "categories": ["photo-galleries"],
+      "website": "https://zenfolio.com",
+      "icon": "zenfolio.svg",
+      "url": ["\\.zenfolio\\.com$"],
+      "scripts": ["cdn\\.zenfolio\\.net/"],
+      "html": ["class=\"[^\"]*zf-gallery"],
+      "dom": {
+        ".zf-gallery": {
+          "exists": ""
+        }
+      }
+    }
+  ]
+}

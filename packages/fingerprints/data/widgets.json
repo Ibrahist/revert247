@@ -1,0 +1,258 @@
+{
+  "version": "1.0.0",
+  "category": "widgets",
+  "technologies": [
+    {
+      "name": "Elfsight",
+      "categories": ["widgets"],
+      "website": "https://elfsight.com",
+      "icon": "elfsight.svg",
+      "scripts": ["static\\.elfsight\\.com/", "apps\\.elfsight\\.com/"],
+      "html": ["elfsight-app-"],
+      "dom": {
+        "[class*=\"elfsight-app-\"]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "eapps": ""
+      }
+    },
+    {
+      "name": "Common Ninja",
+      "categories": ["widgets"],
+      "website": "https://www.commoninja.com",
+      "icon": "commonninja.svg",
+      "scripts": ["cdn\\.commoninja\\.com/"],
+      "html": ["commoninja_component"],
+      "dom": {
+        ".commoninja_component": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "CommonNinja": ""
+      }
+    },
+    {
+      "name": "POWr",
+      "categories": ["widgets"],
+      "website": "https://www.powr.io",
+      "icon": "powr.svg",
+      "scripts": ["powr\\.io/powr\\.js"],
+      "html": ["data-powr-id="],
+      "dom": {
+        "[class*=\"powr-\"][id]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "SociableKIT",
+      "categories": ["widgets"],
+      "website": "https://www.sociablekit.com",
+      "icon": "sociablekit.svg",
+      "scripts": ["widgets\\.sociablekit\\.com/"],
+      "html": ["sk-ww-"],
+      "dom": {
+        "[class*=\"sk-ww-\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Juicer",
+      "categories": ["widgets"],
+      "website": "https://www.juicer.io",
+      "icon": "juicer.svg",
+      "scripts": ["assets\\.juicer\\.io/", "juicer\\.io/embed/"],
+      "html": ["class=\"[^\"]*juicer-feed"],
+      "dom": {
+        ".juicer-feed": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Taggbox",
+      "categories": ["widgets"],
+      "website": "https://taggbox.com",
+      "icon": "taggbox.svg",
+      "scripts": ["widget\\.taggbox\\.com/", "taggbox\\.com/embed"],
+      "html": ["class=\"[^\"]*taggbox"],
+      "dom": {
+        ".taggbox, .taggbox-container": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Taggbox": ""
+      }
+    },
+    {
+      "name": "Trustpilot Widget",
+      "categories": ["widgets"],
+      "website": "https://www.trustpilot.com",
+      "icon": "trustpilot.svg",
+      "scripts": ["widget\\.trustpilot\\.com/"],
+      "html": ["class=\"[^\"]*trustpilot-widget"],
+      "dom": {
+        ".trustpilot-widget": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Trustpilot": ""
+      }
+    },
+    {
+      "name": "Yotpo Reviews",
+      "categories": ["widgets"],
+      "website": "https://www.yotpo.com",
+      "icon": "yotpo.svg",
+      "scripts": ["staticw2\\.yotpo\\.com/", "cdn-widgetsrepository\\.yotpo\\.com/"],
+      "dom": {
+        "[data-yotpo-element-id], .yotpo-widget-instance": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "yotpo": ""
+      }
+    },
+    {
+      "name": "Calendly",
+      "categories": ["widgets"],
+      "website": "https://calendly.com",
+      "icon": "calendly.svg",
+      "scripts": ["assets\\.calendly\\.com/assets/external/widget\\.js"],
+      "html": ["calendly-inline-widget"],
+      "dom": {
+        ".calendly-inline-widget": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Calendly.initInlineWidget": ""
+      }
+    },
+    {
+      "name": "AddToAny",
+      "categories": ["widgets"],
+      "website": "https://www.addtoany.com",
+      "icon": "addtoany.svg",
+      "scripts": ["static\\.addtoany\\.com/menu/page\\.js"],
+      "html": ["class=\"[^\"]*a2a_kit"],
+      "dom": {
+        ".a2a_kit": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "a2a_config": ""
+      }
+    },
+    {
+      "name": "ShareThis",
+      "categories": ["widgets"],
+      "website": "https://sharethis.com",
+      "icon": "sharethis.svg",
+      "scripts": ["platform-api\\.sharethis\\.com/", "sharethis\\.com/js/"],
+      "html": ["sharethis-inline-share-buttons"],
+      "dom": {
+        ".sharethis-inline-share-buttons": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "__sharethis__": ""
+      }
+    },
+    {
+      "name": "Sumo",
+      "categories": ["widgets"],
+      "website": "https://sumo.com",
+      "icon": "sumo.svg",
+      "scripts": ["load\\.sumo\\.com/", "load\\.sumome\\.com/"],
+      "html": ["data-sumo-site-id="],
+      "js": {
+        "sumo": ""
+      }
+    },
+    {
+      "name": "Weglot",
+      "categories": ["widgets"],
+      "website": "https://www.weglot.com",
+      "icon": "weglot.svg",
+      "scripts": ["cdn\\.weglot\\.com/"],
+      "html": ["class=\"[^\"]*weglot-container"],
+      "dom": {
+        ".weglot-container": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Weglot.initialize": ""
+      }
+    },
+    {
+      "name": "Google Translate Widget",
+      "categories": ["widgets"],
+      "website": "https://translate.google.com",
+      "icon": "googletranslate.svg",
+      "scripts": ["translate\\.google\\.com/translate_a/element\\.js"],
+      "dom": {
+        "#google_translate_element": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "google.translate.TranslateElement": ""
+      }
+    },
+    {
+      "name": "Disqus",
+      "categories": ["widgets"],
+      "website": "https://disqus.com",
+      "icon": "disqus.svg",
+      "scripts": ["\\.disqus\\.com/embed\\.js", "\\.disqus\\.com/count\\.js"],
+      "dom": {
+        "#disqus_thread": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "DISQUS": ""
+      }
+    },
+    {
+      "name": "Featurable",
+      "categories": ["widgets"],
+      "website": "https://featurable.com",
+      "icon": "featurable.svg",
+      "scripts": ["featurable\\.com/assets/bundle\\.js"],
+      "html": ["data-featurable-async"],
+      "dom": {
+        "[data-featurable-async]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Judge.me",
+      "categories": ["widgets"],
+      "website": "https://judge.me",
+      "icon": "judgeme.svg",
+      "scripts": ["cdn\\.judge\\.me/"],
+      "html": ["class=\"[^\"]*jdgm-widget"],
+      "dom": {
+        ".jdgm-widget": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "jdgm": ""
+      }
+    }
+  ]
+}

@@ -3,37 +3,6 @@
   "category": "wordpress-plugins",
   "technologies": [
     {
-      "name": "Yoast SEO",
-      "categories": ["wordpress-plugins"],
-      "website": "https://yoast.com",
-      "icon": "yoast.svg",
-      "html": [
-        "<!-- This site is optimized with the Yoast SEO plugin",
-        "class=\"yoast-schema-graph\""
-      ],
-      "implies": ["WordPress"],
-      "scripts": ["/wp-content/plugins/wordpress-seo/"],
-      "dom": {
-        "script.yoast-schema-graph": {
-          "exists": ""
-        }
-      }
-    },
-    {
-      "name": "Rank Math",
-      "categories": ["wordpress-plugins"],
-      "website": "https://rankmath.com",
-      "icon": "rankmath.svg",
-      "html": ["<!-- Search Engine Optimization by Rank Math", "class=\"rank-math-schema\""],
-      "implies": ["WordPress"],
-      "scripts": ["/wp-content/plugins/seo-by-rank-math/"],
-      "dom": {
-        "script.rank-math-schema": {
-          "exists": ""
-        }
-      }
-    },
-    {
       "name": "Contact Form 7",
       "categories": ["wordpress-plugins", "form-builders"],
       "website": "https://contactform7.com",
@@ -113,7 +82,7 @@
     },
     {
       "name": "Slider Revolution",
-      "categories": ["wordpress-plugins"],
+      "categories": ["wordpress-plugins", "photo-galleries"],
       "website": "https://www.sliderrevolution.com",
       "icon": "revslider.svg",
       "html": ["class=\"[^\"]*rev_slider", "/plugins/revslider/"],
@@ -166,18 +135,63 @@
       "scripts": ["/wp-content/plugins/wp-smush"]
     },
     {
-      "name": "All in One SEO",
+      "name": "The Events Calendar",
       "categories": ["wordpress-plugins"],
-      "website": "https://aioseo.com",
-      "icon": "aioseo.svg",
-      "html": ["<!-- All in One SEO ([\\d.]+)\\;version:\\1", "class=\"aioseo-schema\""],
-      "implies": ["WordPress"],
-      "scripts": ["/wp-content/plugins/all-in-one-seo-pack/"],
+      "website": "https://theeventscalendar.com",
+      "icon": "theeventscalendar.svg",
+      "meta": {
+        "generator": ["^TEC\\s+([\\d.]+)\\;version:\\1"]
+      },
+      "html": ["/wp-content/plugins/the-events-calendar/", "class=\"[^\"]*tribe-events"],
+      "scripts": ["/wp-content/plugins/the-events-calendar/"],
       "dom": {
-        "script.aioseo-schema": {
+        ".tribe-events": {
           "exists": ""
         }
-      }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "TablePress",
+      "categories": ["wordpress-plugins"],
+      "website": "https://tablepress.org",
+      "icon": "tablepress.svg",
+      "html": ["/wp-content/plugins/tablepress/", "class=\"[^\"]*tablepress-id-"],
+      "scripts": ["/wp-content/plugins/tablepress/"],
+      "dom": {
+        "table.tablepress": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "BuddyPress",
+      "categories": ["wordpress-plugins"],
+      "website": "https://buddypress.org",
+      "icon": "buddypress.svg",
+      "html": ["/wp-content/plugins/buddypress/", "id=\"bp-nouveau-css\""],
+      "scripts": ["/wp-content/plugins/buddypress/"],
+      "dom": {
+        "body.buddypress": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "LearnDash",
+      "categories": ["wordpress-plugins"],
+      "website": "https://www.learndash.com",
+      "icon": "learndash.svg",
+      "html": ["/wp-content/plugins/sfwd-lms/", "class=\"[^\"]*learndash-wrapper"],
+      "scripts": ["/wp-content/plugins/sfwd-lms/"],
+      "dom": {
+        ".learndash-wrapper": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
     }
   ]
 }

@@ -52,6 +52,12 @@ export const FINGERPRINT_CATEGORIES = [
   'geolocation',
   'maps',
   'message-boards',
+  'livestreaming',
+  'segmentation',
+  'widgets',
+  'photo-galleries',
+  'seo',
+  'wordpress-themes',
   'miscellaneous',
 ] as const
 

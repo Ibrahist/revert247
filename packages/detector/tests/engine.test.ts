@@ -968,4 +968,130 @@ describe('Detection engine', () => {
     expect(names).toContain('CloudFront Cache')
     expect(names).toContain('Varnish')
   })
+
+  it('detects Livestreaming, Segmentation, Widgets, Photo Galleries, SEO, and WordPress Themes with versions, implies, single-instance moves, and negative guards', () => {
+    // 1. SEO: Yoast SEO HTML comment with version + Rank Math + All in One SEO (moved from wordpress-plugins, detected exactly once each)
+    const seoRes = detectTechnologies({
+      url: 'https://blog.example.com/',
+      html: '<!-- This site is optimized with the Yoast SEO plugin v22.1 - https://yoast.com/ -->',
+      scripts: [
+        'https://blog.example.com/wp-content/plugins/wordpress-seo/js/dist/frontend.js',
+        'https://analytics.ahrefs.com/analytics.js',
+      ],
+      meta: {
+        'google-site-verification': 'abc123token',
+        'msvalidate.01': 'def456token',
+      },
+      headers: {
+        'x-prerender-requestid': 'pr-999',
+      },
+    })
+    const yoastEntries = seoRes.technologies.filter((t) => t.name === 'Yoast SEO')
+    expect(yoastEntries).toHaveLength(1)
+    expect(yoastEntries[0]?.version).toBe('22.1')
+    expect(yoastEntries[0]?.categories).toEqual(
+      expect.arrayContaining(['seo', 'wordpress-plugins']),
+    )
+    expect(seoRes.grouped.seo.map((t) => t.name)).toEqual(
+      expect.arrayContaining([
+        'Yoast SEO',
+        'Ahrefs',
+        'Google Search Console',
+        'Bing Webmaster Tools',
+        'Prerender.io',
+      ]),
+    )
+    expect(seoRes.grouped['wordpress-plugins'].map((t) => t.name)).toContain('Yoast SEO')
+    expect(seoRes.technologies.map((t) => t.name)).toContain('WordPress')
+
+    // 2. WordPress Themes: Astra with ?ver=4.6.0 implies WordPress
+    const themeRes = detectTechnologies({
+      url: 'https://astra-site.example.com/',
+      stylesheets: [
+        'https://astra-site.example.com/wp-content/themes/astra/assets/css/minified/main.min.css?ver=4.6.0',
+      ],
+      dom: [{ selector: 'body.ast-desktop, body.theme-astra', exists: true }],
+    })
+    const astra = themeRes.technologies.find((t) => t.name === 'Astra')
+    expect(astra).toBeDefined()
+    expect(astra?.version).toBe('4.6.0')
+    expect(themeRes.grouped['wordpress-themes'].map((t) => t.name)).toContain('Astra')
+    expect(themeRes.technologies.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['WordPress', 'PHP']),
+    )
+
+    // 3. Photo Galleries: Fancybox + PhotoSwipe DOM & globals
+    const galleryRes = detectTechnologies({
+      url: 'https://photos.example.com/',
+      scripts: [
+        'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js',
+        'https://cdn.jsdelivr.net/npm/photoswipe@5.4/dist/photoswipe-lightbox.esm.min.js',
+      ],
+      dom: [
+        { selector: '.fancybox-container, .fancybox__container, [data-fancybox]', exists: true },
+        { selector: '.pswp', exists: true },
+      ],
+      js: { Fancybox: true, PhotoSwipe: true },
+    })
+    expect(galleryRes.grouped['photo-galleries'].map((t) => t.name)).toEqual(
+      expect.arrayContaining(['Fancybox', 'PhotoSwipe']),
+    )
+
+    // 4. Livestreaming: Twitch Embed iframe URL + Agora SDK
+    const liveRes = detectTechnologies({
+      url: 'https://stream.example.com/',
+      html: '<iframe src="https://player.twitch.tv/?channel=example&parent=stream.example.com"></iframe>',
+      scripts: ['https://download.agora.io/sdk/release/AgoraRTC_N.js'],
+      dom: [{ selector: 'iframe[src*="player.twitch.tv"]', exists: true }],
+      js: { 'Twitch.Embed': true, AgoraRTC: true },
+    })
+    expect(liveRes.grouped.livestreaming.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['Twitch Embed', 'Agora']),
+    )
+
+    // 5. Widgets: Elfsight div + script, Trustpilot Widget
+    const widgetRes = detectTechnologies({
+      url: 'https://widgets.example.com/',
+      html: '<div class="elfsight-app-12345"></div>',
+      scripts: [
+        'https://static.elfsight.com/platform/platform.js',
+        'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js',
+      ],
+      dom: [{ selector: '[class*="elfsight-app-"]', exists: true }],
+    })
+    expect(widgetRes.grouped.widgets.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['Elfsight', 'Trustpilot Widget']),
+    )
+
+    // 6. Segmentation: Braze + Segment (moved from marketing-automation/analytics, detected once each) + Pendo
+    const segRes = detectTechnologies({
+      url: 'https://app.example.com/',
+      scripts: [
+        'https://js.appboycdn.com/web-sdk/5.0/braze.min.js',
+        'https://cdn.segment.com/analytics.js/v1/abc/analytics.min.js',
+        'https://cdn.pendo.io/agent/static/xyz/pendo.js',
+      ],
+      js: { 'braze.initialize': true, 'analytics.identify': true, 'pendo.initialize': true },
+    })
+    expect(segRes.technologies.filter((t) => t.name === 'Braze')).toHaveLength(1)
+    expect(segRes.technologies.filter((t) => t.name === 'Segment')).toHaveLength(1)
+    expect(segRes.grouped.segmentation.map((t) => t.name)).toEqual(
+      expect.arrayContaining(['Braze', 'Segment', 'Pendo']),
+    )
+    expect(segRes.grouped.analytics.map((t) => t.name)).toContain('Segment')
+    expect(segRes.grouped['marketing-automation'].map((t) => t.name)).toContain('Braze')
+
+    // Negative guards for all 6 new categories: generic prose mentioning "live", "segment", "widget", "gallery", "seo", "theme" must NOT match
+    const plainArticle = detectTechnologies({
+      url: 'https://plain.example.com/guide',
+      title: 'Live photo gallery widget and SEO theme segmentation guide',
+      html: '<article><h1>Live stream gallery &amp; SEO tips</h1><p>Choose a responsive theme, optimize SEO, build a photo gallery widget, broadcast live video, and segment your audience.</p></article>',
+    })
+    expect(plainArticle.grouped.livestreaming).toEqual([])
+    expect(plainArticle.grouped.segmentation).toEqual([])
+    expect(plainArticle.grouped.widgets).toEqual([])
+    expect(plainArticle.grouped['photo-galleries']).toEqual([])
+    expect(plainArticle.grouped.seo).toEqual([])
+    expect(plainArticle.grouped['wordpress-themes']).toEqual([])
+  })
 })

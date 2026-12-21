@@ -23,6 +23,7 @@ import issueTrackers from '../data/issue-trackers.json'
 import javascriptFrameworks from '../data/javascript-frameworks.json'
 import javascriptLibraries from '../data/javascript-libraries.json'
 import liveChat from '../data/live-chat.json'
+import livestreaming from '../data/livestreaming.json'
 import loadBalancers from '../data/load-balancers.json'
 import maps from '../data/maps.json'
 import marketingAutomation from '../data/marketing-automation.json'
@@ -35,6 +36,7 @@ import pageBuilders from '../data/page-builders.json'
 import paymentProcessors from '../data/payment-processors.json'
 import performance from '../data/performance.json'
 import personalization from '../data/personalization.json'
+import photoGalleries from '../data/photo-galleries.json'
 import primaryColors from '../data/primary-colors.json'
 import primaryFonts from '../data/primary-fonts.json'
 import programmingLanguages from '../data/programming-languages.json'
@@ -42,6 +44,8 @@ import reverseProxies from '../data/reverse-proxies.json'
 import rum from '../data/rum.json'
 import searchEngines from '../data/search-engines.json'
 import security from '../data/security.json'
+import segmentation from '../data/segmentation.json'
+import seo from '../data/seo.json'
 import staticSiteGenerators from '../data/static-site-generators.json'
 import surveys from '../data/surveys.json'
 import tagManagers from '../data/tag-managers.json'
@@ -50,7 +54,9 @@ import uiFrameworks from '../data/ui-frameworks.json'
 import videoPlayers from '../data/video-players.json'
 import webFrameworks from '../data/web-frameworks.json'
 import webServers from '../data/web-servers.json'
+import widgets from '../data/widgets.json'
 import wordpressPlugins from '../data/wordpress-plugins.json'
+import wordpressThemes from '../data/wordpress-themes.json'
 import type { CategoryFingerprintFile, TechnologyFingerprint } from './types.js'
 
 export * from './types.js'
@@ -107,6 +113,12 @@ export const CATEGORY_FINGERPRINT_FILES: CategoryFingerprintFile[] = [
   geolocation as unknown as CategoryFingerprintFile,
   maps as unknown as CategoryFingerprintFile,
   messageBoards as unknown as CategoryFingerprintFile,
+  livestreaming as unknown as CategoryFingerprintFile,
+  segmentation as unknown as CategoryFingerprintFile,
+  widgets as unknown as CategoryFingerprintFile,
+  photoGalleries as unknown as CategoryFingerprintFile,
+  seo as unknown as CategoryFingerprintFile,
+  wordpressThemes as unknown as CategoryFingerprintFile,
   miscellaneous as unknown as CategoryFingerprintFile,
 ]
 

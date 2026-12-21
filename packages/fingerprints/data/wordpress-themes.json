@@ -1,0 +1,314 @@
+{
+  "version": "1.0.0",
+  "category": "wordpress-themes",
+  "technologies": [
+    {
+      "name": "Astra",
+      "categories": ["wordpress-themes"],
+      "website": "https://wpastra.com",
+      "icon": "astra.svg",
+      "scripts": [
+        "/wp-content/themes/astra/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/astra/"
+      ],
+      "html": ["/wp-content/themes/astra/", "id=\"astra-theme-css\""],
+      "dom": {
+        "body.ast-desktop, body.theme-astra": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "GeneratePress",
+      "categories": ["wordpress-themes"],
+      "website": "https://generatepress.com",
+      "icon": "generatepress.svg",
+      "scripts": [
+        "/wp-content/themes/generatepress/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/generatepress/"
+      ],
+      "html": ["/wp-content/themes/generatepress/", "id=\"generate-style-css\""],
+      "dom": {
+        "body.generatepress, body.theme-generatepress": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "OceanWP",
+      "categories": ["wordpress-themes"],
+      "website": "https://oceanwp.org",
+      "icon": "oceanwp.svg",
+      "scripts": [
+        "/wp-content/themes/oceanwp/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/oceanwp/"
+      ],
+      "html": ["/wp-content/themes/oceanwp/", "id=\"oceanwp-style-css\""],
+      "dom": {
+        "body.oceanwp-theme, body.theme-oceanwp": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Kadence",
+      "categories": ["wordpress-themes"],
+      "website": "https://www.kadencewp.com",
+      "icon": "kadence.svg",
+      "scripts": [
+        "/wp-content/themes/kadence/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/kadence/"
+      ],
+      "html": ["/wp-content/themes/kadence/", "id=\"kadence-global-css\""],
+      "dom": {
+        "body.theme-kadence": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Divi Theme",
+      "categories": ["wordpress-themes"],
+      "website": "https://www.elegantthemes.com/gallery/divi/",
+      "icon": "divi.svg",
+      "meta": {
+        "generator": ["^Divi\\s+v\\.?([\\d.]+)\\;version:\\1"]
+      },
+      "scripts": [
+        "/wp-content/themes/Divi/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/Divi/"
+      ],
+      "html": ["/wp-content/themes/Divi/", "id=\"divi-style-css\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Avada",
+      "categories": ["wordpress-themes"],
+      "website": "https://avada.com",
+      "icon": "avada.svg",
+      "scripts": [
+        "/wp-content/themes/Avada/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/Avada/"
+      ],
+      "html": ["/wp-content/themes/Avada/", "id=\"avada-stylesheet-css\""],
+      "dom": {
+        "body.fusion-body": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Enfold",
+      "categories": ["wordpress-themes"],
+      "website": "https://kriesi.at/themes/enfold-overview/",
+      "icon": "enfold.svg",
+      "scripts": [
+        "/wp-content/themes/enfold/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/enfold/"
+      ],
+      "html": ["/wp-content/themes/enfold/", "id=\"avia-layout-css\""],
+      "dom": {
+        "html.avia_desktop, body.avia-responsive": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Hello Elementor",
+      "categories": ["wordpress-themes"],
+      "website": "https://elementor.com/products/hello-theme/",
+      "icon": "elementor.svg",
+      "scripts": [
+        "/wp-content/themes/hello-elementor/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/hello-elementor/"
+      ],
+      "html": ["/wp-content/themes/hello-elementor/", "id=\"hello-elementor-css\""],
+      "dom": {
+        "body.theme-hello-elementor": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Neve",
+      "categories": ["wordpress-themes"],
+      "website": "https://themeisle.com/themes/neve/",
+      "icon": "neve.svg",
+      "scripts": [
+        "/wp-content/themes/neve/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/neve/"
+      ],
+      "html": ["/wp-content/themes/neve/", "id=\"neve-style-css\""],
+      "dom": {
+        "body.theme-neve": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Twenty Twenty-Four",
+      "categories": ["wordpress-themes"],
+      "website": "https://wordpress.org/themes/twentytwentyfour/",
+      "icon": "wordpress.svg",
+      "scripts": [
+        "/wp-content/themes/twentytwentyfour/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/twentytwentyfour/"
+      ],
+      "html": ["/wp-content/themes/twentytwentyfour/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Twenty Twenty-Three",
+      "categories": ["wordpress-themes"],
+      "website": "https://wordpress.org/themes/twentytwentythree/",
+      "icon": "wordpress.svg",
+      "scripts": [
+        "/wp-content/themes/twentytwentythree/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/twentytwentythree/"
+      ],
+      "html": ["/wp-content/themes/twentytwentythree/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Storefront",
+      "categories": ["wordpress-themes"],
+      "website": "https://woocommerce.com/storefront/",
+      "icon": "woocommerce.svg",
+      "scripts": [
+        "/wp-content/themes/storefront/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/storefront/"
+      ],
+      "html": ["/wp-content/themes/storefront/", "id=\"storefront-style-css\""],
+      "dom": {
+        "body.theme-storefront": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress", "WooCommerce"]
+    },
+    {
+      "name": "Flatsome",
+      "categories": ["wordpress-themes"],
+      "website": "https://uxthemes.com/flatsome/",
+      "icon": "flatsome.svg",
+      "scripts": [
+        "/wp-content/themes/flatsome/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/flatsome/"
+      ],
+      "html": ["/wp-content/themes/flatsome/", "id=\"flatsome-main-css\""],
+      "dom": {
+        "body.theme-flatsome": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "The7",
+      "categories": ["wordpress-themes"],
+      "website": "https://the7.io",
+      "icon": "the7.svg",
+      "scripts": [
+        "/wp-content/themes/dt-the7/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/dt-the7/"
+      ],
+      "html": ["/wp-content/themes/dt-the7/", "id=\"dt-main-css\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Salient",
+      "categories": ["wordpress-themes"],
+      "website": "https://themenectar.com/salient/",
+      "icon": "salient.svg",
+      "scripts": [
+        "/wp-content/themes/salient/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/salient/"
+      ],
+      "html": ["/wp-content/themes/salient/", "id=\"salient-grid-system-css\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Bridge",
+      "categories": ["wordpress-themes"],
+      "website": "https://qodeinteractive.com/wordpress-theme/bridge-creative-multi-purpose-wordpress-theme/",
+      "icon": "bridge.svg",
+      "scripts": [
+        "/wp-content/themes/bridge/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/bridge/"
+      ],
+      "html": ["/wp-content/themes/bridge/", "id=\"bridge-stylesheet-css\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Blocksy",
+      "categories": ["wordpress-themes"],
+      "website": "https://creativethemes.com/blocksy/",
+      "icon": "blocksy.svg",
+      "scripts": [
+        "/wp-content/themes/blocksy/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/blocksy/"
+      ],
+      "html": ["/wp-content/themes/blocksy/", "id=\"ct-main-styles-css\""],
+      "dom": {
+        "body.theme-blocksy": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Hestia",
+      "categories": ["wordpress-themes"],
+      "website": "https://themeisle.com/themes/hestia/",
+      "icon": "hestia.svg",
+      "scripts": [
+        "/wp-content/themes/hestia/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/hestia/"
+      ],
+      "html": ["/wp-content/themes/hestia/", "id=\"hestia_style-css\""],
+      "dom": {
+        "body.theme-hestia": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Newspaper",
+      "categories": ["wordpress-themes"],
+      "website": "https://tagdiv.com/newspaper/",
+      "icon": "newspaper.svg",
+      "scripts": [
+        "/wp-content/themes/Newspaper/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/Newspaper/"
+      ],
+      "html": ["/wp-content/themes/Newspaper/", "id=\"td-theme-css\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Betheme",
+      "categories": ["wordpress-themes"],
+      "website": "https://muffingroup.com/betheme/",
+      "icon": "betheme.svg",
+      "scripts": [
+        "/wp-content/themes/betheme/[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
+        "/wp-content/themes/betheme/"
+      ],
+      "html": ["/wp-content/themes/betheme/", "id=\"mfn-be-css\""],
+      "dom": {
+        "body.theme-betheme": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "version": "1.0.0",
+  "category": "seo",
+  "technologies": [
+    {
+      "name": "Yoast SEO",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://yoast.com",
+      "icon": "yoast.svg",
+      "html": [
+        "<!-- This site is optimized with the Yoast SEO plugin v([\\d.]+)\\;version:\\1",
+        "<!-- This site is optimized with the Yoast SEO plugin",
+        "class=\"yoast-schema-graph\"",
+        "wp-json/yoast/"
+      ],
+      "scripts": ["/wp-content/plugins/wordpress-seo/"],
+      "dom": {
+        "script.yoast-schema-graph": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Rank Math",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://rankmath.com",
+      "icon": "rankmath.svg",
+      "html": [
+        "<!-- Search Engine Optimization by Rank Math",
+        "class=\"rank-math-schema\"",
+        "wp-json/rankmath/"
+      ],
+      "scripts": ["/wp-content/plugins/seo-by-rank-math/"],
+      "dom": {
+        "script.rank-math-schema": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "All in One SEO",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://aioseo.com",
+      "icon": "aioseo.svg",
+      "meta": {
+        "generator": ["^All in One SEO(?: Pro)? ([\\d.]+)\\;version:\\1"]
+      },
+      "html": [
+        "<!-- All in One SEO ([\\d.]+)\\;version:\\1",
+        "class=\"aioseo-schema\"",
+        "wp-json/aioseo/"
+      ],
+      "scripts": ["/wp-content/plugins/all-in-one-seo-pack/"],
+      "dom": {
+        "script.aioseo-schema": {
+          "exists": ""
+        }
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "SEOPress",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://www.seopress.org",
+      "icon": "seopress.svg",
+      "html": ["<!-- SEOPress", "/wp-content/plugins/wp-seopress/"],
+      "scripts": ["/wp-content/plugins/wp-seopress/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "The SEO Framework",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://theseoframework.com",
+      "icon": "theseoframework.svg",
+      "html": ["<!-- The SEO Framework by Sybre Waaijer", "class=\"tsf-schema\""],
+      "scripts": ["/wp-content/plugins/autodescription/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Squirrly SEO",
+      "categories": ["seo", "wordpress-plugins"],
+      "website": "https://plugin.squirrly.co",
+      "icon": "squirrlyseo.svg",
+      "html": ["<!-- Squirrly SEO", "/wp-content/plugins/squirrly-seo/"],
+      "scripts": ["/wp-content/plugins/squirrly-seo/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Ahrefs",
+      "categories": ["seo"],
+      "website": "https://ahrefs.com",
+      "icon": "ahrefs.svg",
+      "scripts": ["analytics\\.ahrefs\\.com/analytics\\.js"],
+      "meta": {
+        "ahrefs-site-verification": ""
+      }
+    },
+    {
+      "name": "Semrush",
+      "categories": ["seo"],
+      "website": "https://www.semrush.com",
+      "icon": "semrush.svg",
+      "scripts": ["static\\.semrush\\.com/", "cdn\\.semrush\\.com/"],
+      "meta": {
+        "semrush-site-verification": ""
+      }
+    },
+    {
+      "name": "Schema App",
+      "categories": ["seo"],
+      "website": "https://www.schemaapp.com",
+      "icon": "schemaapp.svg",
+      "scripts": ["cdn\\.schemaapp\\.com/javascript/", "schemaapp\\.com/javascript/"],
+      "js": {
+        "SchemaApp": ""
+      }
+    },
+    {
+      "name": "Prerender.io",
+      "categories": ["seo"],
+      "website": "https://prerender.io",
+      "icon": "prerender.svg",
+      "headers": {
+        "x-prerender-requestid": "",
+        "x-prerender": ""
+      },
+      "meta": {
+        "prerender-status-code": ""
+      }
+    },
+    {
+      "name": "Google Search Console",
+      "categories": ["seo"],
+      "website": "https://search.google.com/search-console/about",
+      "icon": "googlesearchconsole.svg",
+      "meta": {
+        "google-site-verification": ""
+      }
+    },
+    {
+      "name": "Bing Webmaster Tools",
+      "categories": ["seo"],
+      "website": "https://www.bing.com/webmasters",
+      "icon": "bing.svg",
+      "meta": {
+        "msvalidate.01": ""
+      }
+    },
+    {
+      "name": "Yandex Webmaster",
+      "categories": ["seo"],
+      "website": "https://webmaster.yandex.com",
+      "icon": "yandex.svg",
+      "meta": {
+        "yandex-verification": ""
+      }
+    },
+    {
+      "name": "BrightEdge",
+      "categories": ["seo"],
+      "website": "https://www.brightedge.com",
+      "icon": "brightedge.svg",
+      "scripts": ["cdn\\.bc0a\\.com/autopilot/", "ixfd2-api\\.bc0a\\.com/"],
+      "html": ["class=\"[^\"]*be_ixf"],
+      "js": {
+        "BEJSSDK": ""
+      }
+    },
+    {
+      "name": "SearchPilot",
+      "categories": ["seo"],
+      "website": "https://www.searchpilot.com",
+      "icon": "searchpilot.svg",
+      "headers": {
+        "x-searchpilot-": "",
+        "x-searchpilot": ""
+      },
+      "html": ["<!-- SearchPilot"]
+    },
+    {
+      "name": "Conductor",
+      "categories": ["seo"],
+      "website": "https://www.conductor.com",
+      "icon": "conductor.svg",
+      "headers": {
+        "x-conductor-": ""
+      },
+      "scripts": ["cdn\\.conductor\\.com/", "contentkingapp\\.com/"]
+    },
+    {
+      "name": "Nuxt SEO",
+      "categories": ["seo"],
+      "website": "https://nuxtseo.com",
+      "icon": "nuxt.svg",
+      "scripts": ["/__og-image__/"],
+      "html": ["/__og-image__/", "data-nuxt-seo"],
+      "implies": ["Nuxt"]
+    },
+    {
+      "name": "Botify",
+      "categories": ["seo"],
+      "website": "https://www.botify.com",
+      "icon": "botify.svg",
+      "headers": {
+        "x-botify-": ""
+      },
+      "scripts": ["cdn\\.botify\\.com/"]
+    }
+  ]
+}
