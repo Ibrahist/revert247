@@ -887,6 +887,7 @@ describe('Detection engine', () => {
       headers: { 'x-cache-hits': '42', 'x-cache': 'cp1087 hit' },
       meta: { 'csrf-token': 'abc123' },
       cookies: { sessionid: '' },
+      js: { _paq: true },
     })
     const loneNames = loneWeakBuiltins.technologies.map((t) => t.name)
     expect(loneNames).not.toContain('Fastly Cache')
@@ -894,6 +895,7 @@ describe('Detection engine', () => {
     expect(loneNames).not.toContain('Laravel')
     expect(loneNames).not.toContain('Django')
     expect(loneNames).not.toContain('Python')
+    expect(loneNames).not.toContain('Matomo')
 
     // Paired weak built-in signals combine cleanly
     const pairedBuiltins = detectTechnologies({

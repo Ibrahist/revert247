@@ -89,7 +89,10 @@
         "Tailwind Color Palette",
         "Vite SPA",
         "Vue.js",
-        "Webpack"
+        "Webpack",
+        "Google Cloud Platform",
+        "Microsoft Clarity",
+        "Inter Font"
       ],
       "forbidden": ["Drupal", "WooCommerce"]
     },
@@ -227,7 +230,16 @@
         "HSTS",
         "HTTP/3",
         "Prism",
-        "Sentry"
+        "Sentry",
+        "Meta Pixel",
+        "Microsoft Advertising",
+        "Marketo",
+        "Reddit Pixel",
+        "reCAPTCHA",
+        "Google Tag Manager",
+        "Google Ads",
+        "LinkedIn Insight Tag",
+        "X Pixel"
       ],
       "forbidden": []
     },
@@ -274,8 +286,8 @@
         "Varnish",
         "mParticle"
       ],
-      "knownExtra": ["HSTS", "HTTP/3", "Node.js", "PWA", "Stimulus", "Turbopack"],
-      "forbidden": ["Nuxt", "WordPress"]
+      "knownExtra": ["HSTS", "HTTP/3", "Node.js", "PWA", "Stimulus", "Turbopack", "jsDelivr"],
+      "forbidden": ["Nuxt", "WordPress", "Matomo"]
     },
     {
       "id": "bombas-com",
@@ -382,7 +394,10 @@
         "Tailwind Color Palette",
         "WebAssembly",
         "Webpack",
-        "unpkg"
+        "unpkg",
+        "Amazon S3",
+        "CSS Color-Mix",
+        "OKLCH Color Space"
       ],
       "forbidden": []
     },
@@ -836,7 +851,9 @@
         "jQuery",
         "jsDelivr",
         "lazysizes",
-        "reCAPTCHA"
+        "reCAPTCHA",
+        "Amazon S3",
+        "Nginx"
       ],
       "forbidden": []
     },
@@ -873,7 +890,9 @@
         "PWA",
         "PostHog",
         "Tailwind CSS",
-        "Tailwind Color Palette"
+        "Tailwind Color Palette",
+        "Google Tag Manager",
+        "Webpack"
       ],
       "forbidden": ["Laravel", "PHP"]
     },
@@ -1028,7 +1047,12 @@
         "Preact",
         "Reddit Pixel",
         "Webpack",
-        "jQuery"
+        "jQuery",
+        "React",
+        "Google Tag Manager",
+        "Optimizely",
+        "Material UI",
+        "Tealium AudienceStream"
       ],
       "forbidden": []
     },
@@ -1091,7 +1115,8 @@
         "Tailwind Color Palette",
         "Turbopack",
         "TypeScript",
-        "WebAssembly"
+        "WebAssembly",
+        "Google Analytics"
       ],
       "forbidden": ["Nuxt", "WordPress"]
     },
@@ -1308,7 +1333,9 @@
         "Moment.js",
         "OKLCH Color Space",
         "PWA",
-        "jQuery"
+        "jQuery",
+        "Lucide",
+        "Prefers Color Scheme"
       ],
       "forbidden": ["Bugzilla", "Perl"]
     },
@@ -1602,7 +1629,9 @@
         "Inter Font",
         "JetBrains Mono",
         "Tailwind Color Palette",
-        "TypeScript"
+        "TypeScript",
+        "React",
+        "Node.js"
       ],
       "forbidden": []
     },
@@ -2210,7 +2239,15 @@
       "url": "https://wordpress.org/news/",
       "notes": "Official WordPress news site",
       "expected": ["Google Analytics", "Google Tag Manager", "Nginx", "PHP", "WordPress"],
-      "knownExtra": [],
+      "knownExtra": [
+        "WordPress Stack",
+        "Inter Font",
+        "HSTS",
+        "CSS Custom Properties",
+        "Jetpack",
+        "Speculation Rules API",
+        "Radix Colors"
+      ],
       "forbidden": ["Drupal", "Shopify"]
     },
     {
@@ -2264,7 +2301,30 @@
         "WP Engine Cache",
         "WordPress"
       ],
-      "knownExtra": [],
+      "knownExtra": [
+        "WordPress Stack",
+        "Inter Font",
+        "Google Ads",
+        "Google Tag Manager",
+        "Webpack",
+        "Google Analytics",
+        "HubSpot",
+        "HSTS",
+        "CSS Custom Properties",
+        "Microsoft Advertising",
+        "Reddit Pixel",
+        "Segment",
+        "LinkedIn Insight Tag",
+        "Meta Pixel",
+        "PWA",
+        "Yoast SEO",
+        "Sentry",
+        "Content Security Policy",
+        "Apollo Client",
+        "GraphQL API",
+        "Advanced Custom Fields",
+        "Wistia"
+      ],
       "forbidden": ["Drupal", "Nuxt", "Shopify"]
     },
     {

@@ -57,14 +57,17 @@
       "website": "https://matomo.org",
       "icon": "matomo.svg",
       "scripts": ["/matomo\\.js", "/piwik\\.js", "matomo\\.php"],
-      "html": ["_paq\\.push\\("],
+      "html": [
+        "_paq\\.push\\(\\[\\s*['\"](?:trackPageView|setTrackerUrl|setSiteId|enableLinkTracking)['\"]"
+      ],
       "cookies": {
         "_pk_id.": "",
         "_pk_ses.": ""
       },
       "js": {
         "Matomo": "",
-        "_paq": ""
+        "Piwik": "",
+        "_paq": "\\;confidence:35"
       }
     },
     {
