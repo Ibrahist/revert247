@@ -1,0 +1,229 @@
+{
+  "version": "1.0.0",
+  "category": "livestreaming",
+  "technologies": [
+    {
+      "name": "Twitch Embed",
+      "categories": ["livestreaming"],
+      "website": "https://dev.twitch.tv/docs/embed/",
+      "icon": "twitch.svg",
+      "scripts": ["player\\.twitch\\.tv/", "embed\\.twitch\\.tv/"],
+      "html": ["player\\.twitch\\.tv/", "embed\\.twitch\\.tv/"],
+      "dom": {
+        "iframe[src*=\"player.twitch.tv\"]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Twitch.Embed": "",
+        "Twitch.Player": ""
+      }
+    },
+    {
+      "name": "YouTube Live",
+      "categories": ["livestreaming"],
+      "website": "https://www.youtube.com/live",
+      "icon": "youtube.svg",
+      "scripts": ["youtube\\.com/embed/live_stream", "youtube\\.com/live_chat"],
+      "html": ["youtube\\.com/embed/live_stream", "youtube\\.com/live_chat"],
+      "dom": {
+        "iframe[src*=\"youtube.com/embed/live_stream\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Vimeo Livestream",
+      "categories": ["livestreaming"],
+      "website": "https://vimeo.com/features/livestreaming",
+      "icon": "vimeo.svg",
+      "scripts": ["livestream\\.com/accounts/", "player\\.vimeo\\.com/live"],
+      "html": ["vimeo\\.com/event/", "livestream\\.com/accounts/"],
+      "dom": {
+        "iframe[src*=\"vimeo.com/event/\"], iframe[src*=\"livestream.com/accounts/\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Restream",
+      "categories": ["livestreaming"],
+      "website": "https://restream.io",
+      "icon": "restream.svg",
+      "scripts": ["player\\.restream\\.io/", "restream\\.io/embed/"],
+      "html": ["player\\.restream\\.io/", "restream\\.io/embed/"],
+      "dom": {
+        "iframe[src*=\"restream.io/\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "StreamYard",
+      "categories": ["livestreaming"],
+      "website": "https://streamyard.com",
+      "icon": "streamyard.svg",
+      "scripts": ["streamyard\\.com/watch/", "streamyard\\.com/embed/"],
+      "html": ["streamyard\\.com/watch/", "streamyard\\.com/embed/"],
+      "dom": {
+        "iframe[src*=\"streamyard.com/\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Mux Live",
+      "categories": ["livestreaming"],
+      "website": "https://www.mux.com/live-streaming",
+      "icon": "mux.svg",
+      "html": ["<mux-player[^>]+stream-type=\"(?:ll-)?live\""],
+      "dom": {
+        "mux-player[stream-type=\"live\"], mux-player[stream-type=\"ll-live\"]": {
+          "exists": ""
+        }
+      },
+      "implies": ["Mux Player"]
+    },
+    {
+      "name": "Agora",
+      "categories": ["livestreaming"],
+      "website": "https://www.agora.io",
+      "icon": "agora.svg",
+      "scripts": ["download\\.agora\\.io/sdk/", "agora-rtc-sdk"],
+      "js": {
+        "AgoraRTC": "",
+        "AgoraRTM": ""
+      }
+    },
+    {
+      "name": "Dacast",
+      "categories": ["livestreaming"],
+      "website": "https://www.dacast.com",
+      "icon": "dacast.svg",
+      "scripts": ["player\\.dacast\\.com/", "iframe\\.dacast\\.com/"],
+      "html": ["player\\.dacast\\.com/", "iframe\\.dacast\\.com/"],
+      "dom": {
+        "iframe[src*=\"dacast.com/\"]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "dacast": ""
+      }
+    },
+    {
+      "name": "Wowza Streaming Cloud",
+      "categories": ["livestreaming"],
+      "website": "https://www.wowza.com",
+      "icon": "wowza.svg",
+      "scripts": ["player\\.wowza\\.com/", "wowzacdn\\.net/"],
+      "html": ["wowzacdn\\.net/"],
+      "js": {
+        "WowzaPlayer": ""
+      }
+    },
+    {
+      "name": "IBM Video Streaming",
+      "categories": ["livestreaming"],
+      "website": "https://video.ibm.com",
+      "icon": "ibm.svg",
+      "scripts": ["video\\.ibm\\.com/embed/", "ustream\\.tv/embed/"],
+      "html": ["video\\.ibm\\.com/embed/", "ustream\\.tv/embed/"],
+      "dom": {
+        "iframe[src*=\"video.ibm.com/embed/\"], iframe[src*=\"ustream.tv/embed/\"]": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "UstreamEmbed": ""
+      }
+    },
+    {
+      "name": "Kick",
+      "categories": ["livestreaming"],
+      "website": "https://kick.com",
+      "icon": "kick.svg",
+      "scripts": ["player\\.kick\\.com/"],
+      "html": ["player\\.kick\\.com/"],
+      "dom": {
+        "iframe[src*=\"player.kick.com\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Castr",
+      "categories": ["livestreaming"],
+      "website": "https://castr.com",
+      "icon": "castr.svg",
+      "scripts": ["player\\.castr\\.com/", "castr\\.io/embed/"],
+      "html": ["player\\.castr\\.com/", "castr\\.io/embed/"],
+      "dom": {
+        "iframe[src*=\"player.castr.com\"]": {
+          "exists": ""
+        }
+      }
+    },
+    {
+      "name": "Ant Media",
+      "categories": ["livestreaming"],
+      "website": "https://antmedia.io",
+      "icon": "antmedia.svg",
+      "scripts": ["antmedia\\.io/", "/webrtc_adaptor\\.js"],
+      "js": {
+        "WebRTCAdaptor": ""
+      }
+    },
+    {
+      "name": "100ms",
+      "categories": ["livestreaming"],
+      "website": "https://www.100ms.live",
+      "icon": "100ms.svg",
+      "scripts": ["100ms\\.live/", "@100mslive/"],
+      "js": {
+        "HMSReactiveStore": ""
+      }
+    },
+    {
+      "name": "LiveKit",
+      "categories": ["livestreaming"],
+      "website": "https://livekit.io",
+      "icon": "livekit.svg",
+      "scripts": ["livekit-client", "\\.livekit\\.cloud/"],
+      "js": {
+        "LivekitClient": ""
+      }
+    },
+    {
+      "name": "Daily.co",
+      "categories": ["livestreaming"],
+      "website": "https://www.daily.co",
+      "icon": "daily.svg",
+      "scripts": ["@daily-co/daily-js", "unpkg\\.com/@daily-co/", "daily\\.co/embed"],
+      "js": {
+        "DailyIframe": ""
+      }
+    },
+    {
+      "name": "Zoom Video SDK",
+      "categories": ["livestreaming"],
+      "website": "https://developers.zoom.us/docs/video-sdk/",
+      "icon": "zoom.svg",
+      "scripts": ["source\\.zoom\\.us/", "@zoom/videosdk"],
+      "js": {
+        "ZoomVideo": ""
+      }
+    },
+    {
+      "name": "Amazon IVS",
+      "categories": ["livestreaming"],
+      "website": "https://aws.amazon.com/ivs/",
+      "icon": "aws.svg",
+      "scripts": ["player\\.live-video\\.net/"],
+      "js": {
+        "IVSPlayer": ""
+      },
+      "implies": ["Amazon Web Services"]
+    }
+  ]
+}

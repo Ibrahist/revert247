@@ -113,20 +113,6 @@
       }
     },
     {
-      "name": "Segment",
-      "categories": ["analytics", "customer-data-platform"],
-      "website": "https://segment.com",
-      "icon": "segment.svg",
-      "scripts": ["cdn\\.segment\\.com/analytics\\.js", "api\\.segment\\.io/"],
-      "cookies": {
-        "ajs_anonymous_id": "",
-        "ajs_user_id": ""
-      },
-      "js": {
-        "analytics.identify": ""
-      }
-    },
-    {
       "name": "PostHog",
       "categories": ["analytics", "feature-management", "ab-testing", "surveys"],
       "website": "https://posthog.com",

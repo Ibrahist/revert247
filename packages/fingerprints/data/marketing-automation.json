@@ -38,7 +38,7 @@
     },
     {
       "name": "Klaviyo",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "segmentation"],
       "website": "https://www.klaviyo.com",
       "icon": "klaviyo.svg",
       "scripts": [
@@ -184,26 +184,12 @@
     },
     {
       "name": "Customer.io",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "segmentation"],
       "website": "https://customer.io",
       "icon": "customerio.svg",
       "scripts": ["assets\\.customer\\.io/assets/track\\.js", "assets\\.customer\\.io/"],
       "js": {
         "_cio": ""
-      }
-    },
-    {
-      "name": "Braze",
-      "categories": ["marketing-automation"],
-      "website": "https://www.braze.com",
-      "icon": "braze.svg",
-      "scripts": ["js\\.appboycdn\\.com/", "sdk\\.iad-.*\\.braze\\.com/"],
-      "cookies": {
-        "ab.storage.": ""
-      },
-      "js": {
-        "braze.initialize": "",
-        "appboy": ""
       }
     },
     {

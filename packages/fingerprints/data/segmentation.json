@@ -1,0 +1,203 @@
+{
+  "version": "1.0.0",
+  "category": "segmentation",
+  "technologies": [
+    {
+      "name": "Segment",
+      "categories": ["segmentation", "analytics", "customer-data-platform"],
+      "website": "https://segment.com",
+      "icon": "segment.svg",
+      "scripts": ["cdn\\.segment\\.com/analytics\\.js", "api\\.segment\\.io/"],
+      "cookies": {
+        "ajs_anonymous_id": "",
+        "ajs_user_id": ""
+      },
+      "js": {
+        "analytics.identify": ""
+      }
+    },
+    {
+      "name": "Braze",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://www.braze.com",
+      "icon": "braze.svg",
+      "scripts": ["js\\.appboycdn\\.com/", "sdk\\.iad-.*\\.braze\\.com/"],
+      "cookies": {
+        "ab.storage.": ""
+      },
+      "js": {
+        "braze.initialize": "",
+        "braze.openSession": "",
+        "appboy": ""
+      }
+    },
+    {
+      "name": "Iterable",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://iterable.com",
+      "icon": "iterable.svg",
+      "scripts": ["js\\.iterable\\.com/", "iterable\\.com/web-sdk"],
+      "js": {
+        "Iterable": ""
+      }
+    },
+    {
+      "name": "CleverTap",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://clevertap.com",
+      "icon": "clevertap.svg",
+      "scripts": ["d2r1yp2w7bby2u\\.cloudfront\\.net/js/clevertap", "clevertap\\.com/js/"],
+      "cookies": {
+        "WZRK_G": ""
+      },
+      "js": {
+        "clevertap": ""
+      }
+    },
+    {
+      "name": "MoEngage",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://www.moengage.com",
+      "icon": "moengage.svg",
+      "scripts": ["cdn\\.moengage\\.com/"],
+      "cookies": {
+        "moe_uuid": ""
+      },
+      "js": {
+        "Moengage": ""
+      }
+    },
+    {
+      "name": "Userpilot",
+      "categories": ["segmentation"],
+      "website": "https://userpilot.com",
+      "icon": "userpilot.svg",
+      "scripts": ["js\\.userpilot\\.io/"],
+      "js": {
+        "userpilot.identify": "",
+        "userpilot": ""
+      }
+    },
+    {
+      "name": "Pendo",
+      "categories": ["segmentation", "analytics"],
+      "website": "https://www.pendo.io",
+      "icon": "pendo.svg",
+      "scripts": ["cdn\\.pendo\\.io/", "cdn\\.eu\\.pendo\\.io/"],
+      "cookies": {
+        "_pendo_visitorId.": ""
+      },
+      "js": {
+        "pendo.initialize": ""
+      }
+    },
+    {
+      "name": "Blueshift",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://blueshift.com",
+      "icon": "blueshift.svg",
+      "scripts": ["cdn\\.getblueshift\\.com/"],
+      "cookies": {
+        "_bs_id": ""
+      },
+      "js": {
+        "blueshift.track": ""
+      }
+    },
+    {
+      "name": "Lemnisk",
+      "categories": ["segmentation"],
+      "website": "https://www.lemnisk.co",
+      "icon": "lemnisk.svg",
+      "scripts": ["cdn25\\.lemnisk\\.co/", "cdn\\.lemnisk\\.co/"],
+      "js": {
+        "lmSMTObj": ""
+      }
+    },
+    {
+      "name": "Optimizely Data Platform",
+      "categories": ["segmentation"],
+      "website": "https://www.optimizely.com/products/data-platform/",
+      "icon": "optimizely.svg",
+      "scripts": ["d1igp3oop3iho5\\.cloudfront\\.net/v2/", "zaius\\.com/"],
+      "js": {
+        "zaius": ""
+      }
+    },
+    {
+      "name": "OneSignal",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://onesignal.com",
+      "icon": "onesignal.svg",
+      "scripts": ["cdn\\.onesignal\\.com/sdks/"],
+      "js": {
+        "OneSignal": "",
+        "OneSignalDeferred": ""
+      }
+    },
+    {
+      "name": "Appcues",
+      "categories": ["segmentation"],
+      "website": "https://www.appcues.com",
+      "icon": "appcues.svg",
+      "scripts": ["fast\\.appcues\\.com/"],
+      "js": {
+        "Appcues.identify": "",
+        "Appcues": ""
+      }
+    },
+    {
+      "name": "Chameleon",
+      "categories": ["segmentation"],
+      "website": "https://www.chameleon.io",
+      "icon": "chameleon.svg",
+      "scripts": ["fast\\.trychameleon\\.com/"],
+      "js": {
+        "chmln": ""
+      }
+    },
+    {
+      "name": "Ortto",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://ortto.com",
+      "icon": "ortto.svg",
+      "scripts": ["cdn3l\\.ink/", "cdn\\.ap3api\\.com/"],
+      "js": {
+        "ap3c": ""
+      }
+    },
+    {
+      "name": "WebEngage",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://webengage.com",
+      "icon": "webengage.svg",
+      "scripts": ["widgets\\.in\\.webengage\\.com/", "cdn\\.widgets\\.webengage\\.com/"],
+      "cookies": {
+        "_we_wk_ss_lsf_": ""
+      },
+      "js": {
+        "webengage": ""
+      }
+    },
+    {
+      "name": "Leanplum",
+      "categories": ["segmentation"],
+      "website": "https://www.leanplum.com",
+      "icon": "leanplum.svg",
+      "scripts": ["cdn\\.leanplum\\.com/"],
+      "js": {
+        "Leanplum": ""
+      }
+    },
+    {
+      "name": "Airship",
+      "categories": ["segmentation", "marketing-automation"],
+      "website": "https://www.airship.com",
+      "icon": "airship.svg",
+      "scripts": ["aswpsdkus\\.com/notify/", "aswpsdkeu\\.com/notify/"],
+      "js": {
+        "Airship": ""
+      }
+    }
+  ]
+}
