@@ -28,21 +28,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          type="button"
-          :aria-label="t('popup.toggleTheme')"
-          :title="t('popup.toggleTheme')"
-          class="wnx-ext-control px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-          @click="store.toggleTheme()"
-        >
-          <ReactIcon
-            :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
-            :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
-            class="w-3.5 h-3.5"
-          />
-          <span class="hidden sm:inline">{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
-        </button>
-
         <NuxtLink
           to="/popup"
           class="wnx-ext-control px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
@@ -74,21 +59,6 @@
           >
             <span aria-hidden="true">&larr;</span>
             <span>{{ t('privacy.back') }}</span>
-          </button>
-
-          <button
-            type="button"
-            :aria-label="t('popup.toggleTheme')"
-            :title="t('popup.toggleTheme')"
-            class="wnx-ext-control px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-            @click="store.toggleTheme()"
-          >
-            <ReactIcon
-              :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
-              :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
-              class="w-3.5 h-3.5"
-            />
-            <span>{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
           </button>
         </div>
 
@@ -438,9 +408,7 @@ import { useI18n } from '~/composables/useI18n'
 import pkg from '~/package.json'
 import { isBrowserExtensionContext } from '~/src/utils/env'
 import type { ReactIconName } from '~/src/utils/reactIconsData'
-import { useExtensionStore } from '~/stores/extension'
 
-const store = useExtensionStore()
 const router = useRouter()
 const { t } = useI18n()
 const inExtension = isBrowserExtensionContext()
