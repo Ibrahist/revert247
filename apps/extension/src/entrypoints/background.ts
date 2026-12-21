@@ -18,10 +18,20 @@ import {
   mergeTabSignals,
   parseSetCookieHeader,
 } from '../utils/signals.js'
+import {
+  addPrioritizedUrl,
+  buildFingerprintHostSet,
+  extractHostname,
+  extractSubFrameCspUrls,
+  MAX_BUFFERED_URLS,
+  MAX_PERSISTED_URL_CHARS,
+} from '../utils/urlBuffer.js'
 
-const MAX_BUFFERED_URLS = 800
 const SAME_ORIGIN_TECH_HEADERS = new Set([
   'server',
+  'server-timing',
+  'cache-status',
+  'akamai-cache-status',
   'via',
   'link',
   'x-powered-by',
@@ -29,11 +39,20 @@ const SAME_ORIGIN_TECH_HEADERS = new Set([
   'x-aspnet-version',
   'x-aspnetmvc-version',
   'x-generator',
+  'x-served',
   'x-served-by',
   'x-cache',
   'x-cache-hits',
+  'x-cache-status',
+  'x-timer',
   'x-varnish',
   'x-proxy-cache',
+  'x-lsadc-cache',
+  'x-turbo-charged-by',
+  'x-dc',
+  'x-stripe-proxy-response',
+  'x-hs-cfworker-meta',
+  'x-xf-cache-status',
   'x-application-context',
   'x-arequestid',
   'x-sitespect',
@@ -49,6 +68,8 @@ const SAME_ORIGIN_TECH_HEADERS = new Set([
   'content-security-policy',
 ])
 const SAME_ORIGIN_TECH_HEADER_PREFIXES = [
+  'akamai-',
+  'cdn-',
   'cf-',
   'fly-',
   'fastly-',
@@ -102,6 +123,8 @@ const SAME_ORIGIN_TECH_HEADER_PREFIXES = [
   'x-render-',
   'x-firebase-',
   'x-hcdn-',
+  'x-hs-',
+  'x-stripe-',
   'x-litespeed-',
   'x-datadome',
   'x-ghost-',
@@ -113,6 +136,14 @@ const SENSITIVE_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'pro
 const MAX_HEADER_VALUES_PER_NAME = 8
 
 let derivedFingerprintHeaders: { exact: Set<string>; prefixes: string[] } | null = null
+let memoizedFingerprintHosts: Set<string> | null = null
+
+function getFingerprintHostSet(): Set<string> {
+  if (!memoizedFingerprintHosts) {
+    memoizedFingerprintHosts = buildFingerprintHostSet(getFingerprints())
+  }
+  return memoizedFingerprintHosts
+}
 
 function getDerivedFingerprintHeaders(): { exact: Set<string>; prefixes: string[] } {
   if (derivedFingerprintHeaders) return derivedFingerprintHeaders
@@ -180,8 +211,22 @@ const SETTINGS_KEY = 'revert247_settings'
 const TAB_BUFFER_PREFIX = 'revert247_tab_buffer_'
 const TAB_RESULT_PREFIX = 'revert247_tab_result_'
 const AUTO_SCAN_CACHE_TTL_MS = 30_000
-const ASYNC_REFRESH_DEBOUNCE_MS = 1_200
+/**
+ * Bounded automatic rescan schedule per page load: at most 4 refreshes at +1.2 s, +4 s, +10 s,
+ * and +25 s after navigation, triggered only when new script/XHR/sub_frame/DOM hosts appear.
+ */
+const ASYNC_REFRESH_OFFSETS_MS = [1_200, 4_000, 10_000, 25_000] as const
+const MIN_ASYNC_REFRESH_DEBOUNCE_MS = 1_200
+const MAX_AUTO_RESCANS_PER_LOAD = ASYNC_REFRESH_OFFSETS_MS.length
 const WEB_ORIGINS = ['http://*/*', 'https://*/*']
+
+interface TabRefreshState {
+  url: string
+  navStartedAt: number
+  refreshCount: number
+  scannedHosts: Set<string>
+  timer?: ReturnType<typeof setTimeout>
+}
 
 interface SessionStorageArea {
   get(keys?: string | string[] | null): Promise<Record<string, unknown>>
@@ -202,8 +247,59 @@ interface SerializedTabNetworkBuffer {
 const tabBuffers = new Map<number, TabNetworkBuffer>()
 const tabResults = new Map<number, ScanResult>()
 const inFlightScans = new Map<number, Promise<TabScanPayload>>()
-const pendingAsyncRefreshTimers = new Map<number, ReturnType<typeof setTimeout>>()
-const refreshedUrlsByTab = new Map<number, string>()
+const tabRefreshStates = new Map<number, TabRefreshState>()
+
+function cancelTabRefresh(tabId: number): void {
+  const state = tabRefreshStates.get(tabId)
+  if (!state) return
+  if (state.timer !== undefined) {
+    clearTimeout(state.timer)
+    state.timer = undefined
+  }
+  tabRefreshStates.delete(tabId)
+}
+
+function resetTabRefreshState(tabId: number, url: string): void {
+  cancelTabRefresh(tabId)
+  if (url) {
+    tabRefreshStates.set(tabId, {
+      url,
+      navStartedAt: Date.now(),
+      refreshCount: 0,
+      scannedHosts: new Set<string>(),
+    })
+  }
+}
+
+function cancelAllTabRefreshes(): void {
+  for (const state of tabRefreshStates.values()) {
+    if (state.timer !== undefined) {
+      clearTimeout(state.timer)
+      state.timer = undefined
+    }
+  }
+  tabRefreshStates.clear()
+}
+
+function recordScannedHosts(tabId: number, url: string, urls: Iterable<string>): void {
+  let state = tabRefreshStates.get(tabId)
+  if (!state || state.url !== url) {
+    if (state?.timer !== undefined) clearTimeout(state.timer)
+    state = {
+      url,
+      navStartedAt: Date.now(),
+      refreshCount: 0,
+      scannedHosts: new Set<string>(),
+    }
+    tabRefreshStates.set(tabId, state)
+  }
+  const pageHost = extractHostname(url)
+  if (pageHost) state.scannedHosts.add(pageHost)
+  for (const item of urls) {
+    const host = extractHostname(item)
+    if (host) state.scannedHosts.add(host)
+  }
+}
 
 function getSessionStorage(): SessionStorageArea | null {
   const storage = browser.storage as unknown as
@@ -247,13 +343,15 @@ function serializeBuffer(buf: TabNetworkBuffer): SerializedTabNetworkBuffer {
       techHeadersOnly[name] = values
     }
   }
+  const trimUrl = (u: string) =>
+    u.length > MAX_PERSISTED_URL_CHARS ? u.slice(0, MAX_PERSISTED_URL_CHARS) : u
   return {
     url: buf.url,
     headers: techHeadersOnly,
     cookies: cookieNamesOnly,
-    requests: [...buf.requests],
-    scripts: [...buf.scripts],
-    stylesheets: [...buf.stylesheets],
+    requests: [...buf.requests].slice(0, MAX_BUFFERED_URLS).map(trimUrl),
+    scripts: [...buf.scripts].slice(0, MAX_BUFFERED_URLS).map(trimUrl),
+    stylesheets: [...buf.stylesheets].slice(0, MAX_BUFFERED_URLS).map(trimUrl),
     updatedAt: buf.updatedAt,
   }
 }
@@ -341,12 +439,7 @@ async function deleteTabResult(tabId: number): Promise<void> {
 }
 
 async function deleteTabState(tabId: number): Promise<void> {
-  const timer = pendingAsyncRefreshTimers.get(tabId)
-  if (timer !== undefined) {
-    clearTimeout(timer)
-    pendingAsyncRefreshTimers.delete(tabId)
-  }
-  refreshedUrlsByTab.delete(tabId)
+  cancelTabRefresh(tabId)
   tabBuffers.delete(tabId)
   tabResults.delete(tabId)
   const session = getSessionStorage()
@@ -417,6 +510,13 @@ async function saveSettings(patch: Partial<ExtensionSettings>): Promise<Extensio
     theme: nextTheme,
   }
   rememberCustomHeaders(cachedSettings)
+  if (patch.ignoredHosts) {
+    for (const [tabId, state] of tabRefreshStates.entries()) {
+      if (isHostIgnored(state.url, cachedSettings.ignoredHosts)) {
+        cancelTabRefresh(tabId)
+      }
+    }
+  }
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
     revert247_theme: nextTheme,
@@ -448,6 +548,7 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
   if (details.tabId < 0) return
 
   if (details.type === 'main_frame') {
+    resetTabRefreshState(details.tabId, details.url)
     const fresh = {
       url: details.url,
       headers: {} as Record<string, string[]>,
@@ -468,6 +569,57 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
     }
     tabBuffers.set(details.tabId, fresh)
     void persistTabBuffer(details.tabId, fresh)
+    return
+  }
+
+  if (details.type === 'sub_frame') {
+    const existing = tabBuffers.get(details.tabId) ?? getOrCreateBuffer(details.tabId)
+    const priorityHosts = getFingerprintHostSet()
+    let mutated =
+      addPrioritizedUrl(existing.requests, details.url, MAX_BUFFERED_URLS, priorityHosts) ||
+      addPrioritizedUrl(existing.scripts, details.url, MAX_BUFFERED_URLS, priorityHosts)
+
+    let sameOriginFrame = false
+    if (existing.url) {
+      try {
+        sameOriginFrame = new URL(details.url).origin === new URL(existing.url).origin
+      } catch {
+        sameOriginFrame = false
+      }
+    }
+
+    for (const h of details.responseHeaders ?? []) {
+      const name = h.name.toLowerCase()
+      const value = h.value ?? ''
+      if (name === 'content-security-policy') {
+        for (const cspUrl of extractSubFrameCspUrls(value, details.url)) {
+          if (addPrioritizedUrl(existing.requests, cspUrl, MAX_BUFFERED_URLS, priorityHosts)) {
+            mutated = true
+          }
+          if (addPrioritizedUrl(existing.scripts, cspUrl, MAX_BUFFERED_URLS, priorityHosts)) {
+            mutated = true
+          }
+        }
+      } else if (sameOriginFrame && name === 'set-cookie') {
+        parseSetCookieHeader(value, existing.cookies)
+        mutated = true
+      } else if (sameOriginFrame && isSameOriginTechHeader(name)) {
+        const current = existing.headers[name]
+        if (!current) {
+          existing.headers[name] = [value]
+          mutated = true
+        } else if (!current.includes(value) && current.length < MAX_HEADER_VALUES_PER_NAME) {
+          current.push(value)
+          mutated = true
+        }
+      }
+    }
+
+    if (mutated) {
+      existing.updatedAt = Date.now()
+      void persistTabBuffer(details.tabId, existing)
+    }
+    scheduleBoundedRefresh(details.tabId, [details.url])
     return
   }
 
@@ -517,44 +669,83 @@ function recordCompletedRequest(
   buf: TabNetworkBuffer,
   details: browser.WebRequest.OnCompletedDetailsType,
 ): void {
-  if (buf.requests.size < MAX_BUFFERED_URLS) {
-    buf.requests.add(details.url)
-  }
-  if (details.type === 'script' && buf.scripts.size < MAX_BUFFERED_URLS) {
-    buf.scripts.add(details.url)
-  } else if (details.type === 'stylesheet' && buf.stylesheets.size < MAX_BUFFERED_URLS) {
-    buf.stylesheets.add(details.url)
+  const priorityHosts = getFingerprintHostSet()
+  addPrioritizedUrl(buf.requests, details.url, MAX_BUFFERED_URLS, priorityHosts)
+  if (details.type === 'script' || details.type === 'sub_frame') {
+    addPrioritizedUrl(buf.scripts, details.url, MAX_BUFFERED_URLS, priorityHosts)
+  } else if (details.type === 'stylesheet') {
+    addPrioritizedUrl(buf.stylesheets, details.url, MAX_BUFFERED_URLS, priorityHosts)
   }
   buf.updatedAt = Date.now()
 }
 
-function scheduleAsyncBadgeRefresh(tabId: number, requestType: string): void {
-  if (requestType !== 'script' && requestType !== 'xmlhttprequest' && requestType !== 'sub_frame') {
+function scheduleBoundedRefresh(tabId: number, urls: readonly string[]): void {
+  if (tabId < 0 || urls.length === 0) return
+
+  const existingResult = tabResults.get(tabId)
+  if (!existingResult || !isScannableUrl(existingResult.url)) return
+
+  if (cachedSettings && isHostIgnored(existingResult.url, cachedSettings.ignoredHosts)) {
+    cancelTabRefresh(tabId)
     return
   }
-  const existingResult = tabResults.get(tabId)
-  if (!existingResult || !existingResult.url) return
-  if (refreshedUrlsByTab.get(tabId) === existingResult.url) return
 
-  const prev = pendingAsyncRefreshTimers.get(tabId)
-  if (prev !== undefined) clearTimeout(prev)
+  let state = tabRefreshStates.get(tabId)
+  if (!state || state.url !== existingResult.url) {
+    if (state?.timer !== undefined) clearTimeout(state.timer)
+    state = {
+      url: existingResult.url,
+      navStartedAt: Date.now(),
+      refreshCount: 0,
+      scannedHosts: new Set<string>(),
+    }
+    tabRefreshStates.set(tabId, state)
+  }
 
-  const targetUrl = existingResult.url
-  const timer = setTimeout(() => {
-    pendingAsyncRefreshTimers.delete(tabId)
-    refreshedUrlsByTab.set(tabId, targetUrl)
+  if (state.refreshCount >= MAX_AUTO_RESCANS_PER_LOAD) return
+
+  // Only refresh when at least one new host appeared since the previous scan
+  let hasNewHost = false
+  for (const item of urls) {
+    const host = extractHostname(item)
+    if (host && !state.scannedHosts.has(host)) {
+      hasNewHost = true
+      break
+    }
+  }
+  if (!hasNewHost) return
+  if (state.timer !== undefined) return
+
+  const targetOffset =
+    ASYNC_REFRESH_OFFSETS_MS[state.refreshCount] ??
+    ASYNC_REFRESH_OFFSETS_MS[ASYNC_REFRESH_OFFSETS_MS.length - 1]
+  const elapsed = Math.max(0, Date.now() - state.navStartedAt)
+  const delayMs = Math.max(MIN_ASYNC_REFRESH_DEBOUNCE_MS, targetOffset - elapsed)
+  const targetUrl = state.url
+
+  state.timer = setTimeout(() => {
+    const current = tabRefreshStates.get(tabId)
+    if (!current || current.url !== targetUrl) return
+    current.timer = undefined
+    if (current.refreshCount >= MAX_AUTO_RESCANS_PER_LOAD) return
+    if (cachedSettings && isHostIgnored(targetUrl, cachedSettings.ignoredHosts)) {
+      cancelTabRefresh(tabId)
+      return
+    }
+    current.refreshCount += 1
     void autoScanTab(tabId, true)
-  }, ASYNC_REFRESH_DEBOUNCE_MS)
-  pendingAsyncRefreshTimers.set(tabId, timer)
+  }, delayMs)
 }
 
 const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) => {
   if (details.tabId < 0) return
+  const shouldRefresh =
+    details.type === 'script' || details.type === 'xmlhttprequest' || details.type === 'sub_frame'
   const existing = tabBuffers.get(details.tabId)
   if (existing) {
     recordCompletedRequest(existing, details)
     void persistTabBuffer(details.tabId, existing)
-    scheduleAsyncBadgeRefresh(details.tabId, details.type)
+    if (shouldRefresh) scheduleBoundedRefresh(details.tabId, [details.url])
     return
   }
 
@@ -562,7 +753,7 @@ const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) 
     const restored = (await loadTabBuffer(details.tabId)) ?? getOrCreateBuffer(details.tabId)
     recordCompletedRequest(restored, details)
     await persistTabBuffer(details.tabId, restored)
-    scheduleAsyncBadgeRefresh(details.tabId, details.type)
+    if (shouldRefresh) scheduleBoundedRefresh(details.tabId, [details.url])
   })()
 }
 
@@ -606,6 +797,7 @@ function registerWebRequestObservers(): void {
 }
 
 function unregisterWebRequestObservers(): void {
+  cancelAllTabRefreshes()
   if (!webRequestRegistered) return
   try {
     browser.webRequest?.onHeadersReceived?.removeListener(onHeadersReceived)
@@ -710,6 +902,7 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
   }
 
   if (isHostIgnored(url, settings.ignoredHosts)) {
+    cancelTabRefresh(tabId)
     await updateBadge(tabId, null)
     return { status: 'ignored' }
   }
@@ -757,6 +950,11 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
       enabledCategories: settings.enabledCategories,
     })
 
+    recordScannedHosts(tabId, url, [
+      ...(merged.scripts ?? []),
+      ...(merged.stylesheets ?? []),
+      ...(merged.requests ?? []),
+    ])
     await persistTabResult(tabId, result)
     await updateBadge(tabId, result.technologies.length)
     return { status: 'ok', result }
@@ -774,6 +972,11 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
         customFingerprints: settings.customFingerprints,
         enabledCategories: settings.enabledCategories,
       })
+      recordScannedHosts(tabId, url, [
+        ...(merged.scripts ?? []),
+        ...(merged.stylesheets ?? []),
+        ...(merged.requests ?? []),
+      ])
       await persistTabResult(tabId, result)
       await updateBadge(tabId, result.technologies.length)
       return { status: 'ok', result }
@@ -847,12 +1050,7 @@ browser.permissions?.onRemoved?.addListener(() => {
 
 browser.tabs?.onUpdated?.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'loading' && changeInfo.url) {
-    const timer = pendingAsyncRefreshTimers.get(tabId)
-    if (timer !== undefined) {
-      clearTimeout(timer)
-      pendingAsyncRefreshTimers.delete(tabId)
-    }
-    refreshedUrlsByTab.delete(tabId)
+    resetTabRefreshState(tabId, changeInfo.url)
     void deleteTabResult(tabId)
     void updateBadge(tabId, null)
     return
@@ -944,7 +1142,42 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
       return (async () => {
         const settings = await loadSettings()
         if (!settings.autoRescanSpa) return { skipped: true }
+        resetTabRefreshState(tabId, msg.url)
         return scanTab(tabId, true)
+      })()
+    }
+
+    case 'REVERT247_DOM_RESOURCES_ADDED': {
+      const tabId = sender.tab?.id
+      if (tabId === undefined || !Array.isArray(msg.urls)) {
+        return Promise.resolve({ ok: false })
+      }
+      const validUrls = msg.urls
+        .filter((u): u is string => typeof u === 'string' && /^https?:\/\//i.test(u))
+        .slice(0, 50)
+      if (validUrls.length === 0) return Promise.resolve({ ok: true })
+      return (async () => {
+        const buf = (await loadTabBuffer(tabId)) ?? getOrCreateBuffer(tabId)
+        const priorityHosts = getFingerprintHostSet()
+        let mutated = false
+        for (const u of validUrls) {
+          if (addPrioritizedUrl(buf.requests, u, MAX_BUFFERED_URLS, priorityHosts)) {
+            mutated = true
+          }
+          if (/\.css(?:[?#]|$)/i.test(u)) {
+            if (addPrioritizedUrl(buf.stylesheets, u, MAX_BUFFERED_URLS, priorityHosts)) {
+              mutated = true
+            }
+          } else if (addPrioritizedUrl(buf.scripts, u, MAX_BUFFERED_URLS, priorityHosts)) {
+            mutated = true
+          }
+        }
+        if (mutated) {
+          buf.updatedAt = Date.now()
+          await persistTabBuffer(tabId, buf)
+        }
+        scheduleBoundedRefresh(tabId, validUrls)
+        return { ok: true }
       })()
     }
 

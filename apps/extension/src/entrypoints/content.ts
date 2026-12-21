@@ -8,6 +8,7 @@ import type {
   MainWorldMessage,
 } from '../types/messages.js'
 import { sanitizeMainWorldGlobals } from '../utils/mainWorldGlobals.js'
+import { addPrioritizedUrl, MAX_BUFFERED_URLS } from '../utils/urlBuffer.js'
 
 function parseDocumentCookies(cookieString: string): Record<string, string> {
   const out: Record<string, string> = {}
@@ -31,11 +32,14 @@ const MAX_HTML_HEAD_CHARS = 240_000
 const MAX_HTML_TAIL_CHARS = 80_000
 const MAX_INLINE_SCRIPT_CHARS = 56_000
 const MAX_CSS_CHARS = 180_000
-const MAX_RESOURCE_URLS = 800
+const MAX_RESOURCE_URLS = MAX_BUFFERED_URLS
 const MAX_DOM_MATCHES_PER_RULE = 20
 const MAX_SAMPLED_ELEMENTS = 250
 const MAIN_WORLD_TIMEOUT_MS = 400
 const SPA_DEBOUNCE_MS = 800
+const LATE_DOM_THROTTLE_MS = 500
+const LATE_DOM_OBSERVER_TTL_MS = 30_000
+const MAX_LATE_DOM_URLS_PER_BATCH = 50
 const SKIP_VISUAL_TAGS = new Set([
   'SCRIPT',
   'STYLE',
@@ -425,186 +429,201 @@ export async function collectPageSignals(queryLists?: {
   const domRules = queryLists?.domRules ?? {}
   const jsGlobals = await queryMainWorldGlobals(jsPaths)
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     runWhenIdle(() => {
-      const scripts = new Set<string>(
-        Array.from(document.querySelectorAll('script[src]'))
-          .map((el) => (el as HTMLScriptElement).src)
-          .filter(Boolean),
-      )
+      try {
+        const scripts = new Set<string>()
+        const stylesheets = new Set<string>()
+        const requests = new Set<string>()
 
-      const stylesheets = new Set<string>(
-        Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))
-          .map((el) => (el as HTMLLinkElement).href)
-          .filter(Boolean),
-      )
-
-      const requests = new Set<string>()
-      const resolveHttpUrl = (raw: string | null | undefined): string | null => {
-        if (!raw) return null
-        const trimmed = raw.trim()
-        if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return null
-        if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
-        if (trimmed.startsWith('//')) return `${window.location.protocol}${trimmed}`
-        if (trimmed.startsWith('/')) {
+        const resolveHttpUrl = (raw: unknown): string | null => {
+          if (typeof raw !== 'string') return null
+          const trimmed = raw.trim()
+          if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return null
+          if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
+          if (trimmed.startsWith('//')) return `${window.location.protocol}${trimmed}`
           try {
-            return new URL(trimmed, window.location.href).href
+            const parsed = new URL(trimmed, window.location.href)
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+              return parsed.href
+            }
           } catch {
             return null
           }
+          return null
         }
-        return null
-      }
 
-      const addRequest = (url: string | null | undefined) => {
-        if (requests.size >= MAX_RESOURCE_URLS) return
-        const resolved = resolveHttpUrl(url)
-        if (resolved) {
-          requests.add(resolved)
+        const addScript = (url: unknown) => {
+          const resolved = resolveHttpUrl(url)
+          if (resolved) addPrioritizedUrl(scripts, resolved, MAX_RESOURCE_URLS)
         }
-      }
 
-      const addSrcsetUrls = (srcset: string | null | undefined) => {
-        if (!srcset || requests.size >= MAX_RESOURCE_URLS) return
-        for (const candidate of srcset.split(',')) {
-          const urlToken = candidate.trim().split(/\s+/)[0]
-          if (urlToken) addRequest(urlToken)
-          if (requests.size >= MAX_RESOURCE_URLS) break
+        const addStylesheet = (url: unknown) => {
+          const resolved = resolveHttpUrl(url)
+          if (resolved) addPrioritizedUrl(stylesheets, resolved, MAX_RESOURCE_URLS)
         }
-      }
 
-      for (const iframe of Array.from(
-        document.querySelectorAll('iframe[src], iframe[data-src], embed[src], object[data]'),
-      )) {
-        addRequest(
-          iframe.getAttribute('src') ??
+        const addRequest = (url: unknown) => {
+          const resolved = resolveHttpUrl(url)
+          if (resolved) addPrioritizedUrl(requests, resolved, MAX_RESOURCE_URLS)
+        }
+
+        for (const el of Array.from(document.querySelectorAll('script[src]'))) {
+          addScript((el as HTMLScriptElement).src || el.getAttribute('src'))
+        }
+
+        for (const el of Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))) {
+          addStylesheet((el as HTMLLinkElement).href || el.getAttribute('href'))
+        }
+
+        const addSrcsetUrls = (srcset: string | null | undefined) => {
+          if (!srcset || requests.size >= MAX_RESOURCE_URLS) return
+          for (const candidate of srcset.split(',')) {
+            const urlToken = candidate.trim().split(/\s+/)[0]
+            if (urlToken) addRequest(urlToken)
+            if (requests.size >= MAX_RESOURCE_URLS) break
+          }
+        }
+
+        for (const iframe of Array.from(
+          document.querySelectorAll('iframe[src], iframe[data-src], embed[src], object[data]'),
+        )) {
+          const frameUrl =
+            iframe.getAttribute('src') ??
             iframe.getAttribute('data-src') ??
-            iframe.getAttribute('data'),
-        )
-      }
+            iframe.getAttribute('data')
+          addRequest(frameUrl)
+          addScript(frameUrl)
+        }
 
-      for (const link of Array.from(
-        document.querySelectorAll(
-          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel*="icon"][href], link[rel="manifest"][href]',
-        ),
-      )) {
-        addRequest((link as HTMLLinkElement).href)
-      }
+        for (const link of Array.from(
+          document.querySelectorAll(
+            'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel*="icon"][href], link[rel="manifest"][href]',
+          ),
+        )) {
+          addRequest(link.getAttribute('href') ?? (link as HTMLLinkElement).href)
+        }
 
-      for (const media of Array.from(
-        document.querySelectorAll(
-          'video[src], video[poster], video source[src], audio source[src], img[src], img[data-src], img[srcset], img[data-srcset], source[srcset]',
-        ),
-      )) {
-        const el = media as HTMLImageElement | HTMLSourceElement | HTMLVideoElement
-        if ('src' in el && el.src) addRequest(el.src)
-        addRequest(media.getAttribute('data-src'))
-        addRequest(media.getAttribute('poster'))
-        addSrcsetUrls(media.getAttribute('srcset'))
-        addSrcsetUrls(media.getAttribute('data-srcset'))
-      }
+        for (const media of Array.from(
+          document.querySelectorAll(
+            'video[src], video[poster], video source[src], audio source[src], img[src], img[data-src], img[srcset], img[data-srcset], source[srcset]',
+          ),
+        )) {
+          const el = media as HTMLImageElement | HTMLSourceElement | HTMLVideoElement
+          if ('src' in el && typeof el.src === 'string' && el.src) addRequest(el.src)
+          addRequest(media.getAttribute('data-src'))
+          addRequest(media.getAttribute('poster'))
+          addSrcsetUrls(media.getAttribute('srcset'))
+          addSrcsetUrls(media.getAttribute('data-srcset'))
+        }
 
-      for (const form of Array.from(document.querySelectorAll('form[action]'))) {
-        addRequest((form as HTMLFormElement).action)
-      }
+        for (const form of Array.from(document.querySelectorAll('form[action]'))) {
+          // Use getAttribute('action') to avoid DOM clobbering when a form contains <input name="action">
+          addRequest(form.getAttribute('action'))
+        }
 
-      try {
-        const perfEntries = performance.getEntriesByType('resource')
-        for (const entry of perfEntries) {
-          const res = entry as PerformanceResourceTiming
-          const name = res.name
-          if (!name) continue
-          addRequest(name)
-          if (res.initiatorType === 'script' && scripts.size < MAX_RESOURCE_URLS) {
-            scripts.add(name)
-          } else if (
-            (res.initiatorType === 'link' || res.initiatorType === 'css') &&
-            name.includes('.css') &&
-            stylesheets.size < MAX_RESOURCE_URLS
-          ) {
-            stylesheets.add(name)
+        try {
+          const perfEntries = performance.getEntriesByType('resource')
+          for (const entry of perfEntries) {
+            const res = entry as PerformanceResourceTiming
+            const name = res.name
+            if (!name) continue
+            addRequest(name)
+            if (res.initiatorType === 'script' || res.initiatorType === 'iframe') {
+              addScript(name)
+            } else if (
+              (res.initiatorType === 'link' || res.initiatorType === 'css') &&
+              name.includes('.css')
+            ) {
+              addStylesheet(name)
+            }
+          }
+        } catch {
+          // Ignore Performance API unavailability in restricted contexts
+        }
+
+        const rawHtml = document.documentElement?.outerHTML ?? ''
+        let html =
+          rawHtml.length <= MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS
+            ? rawHtml
+            : `${rawHtml.slice(0, MAX_HTML_HEAD_CHARS)}\n${rawHtml.slice(-MAX_HTML_TAIL_CHARS)}`
+
+        if (rawHtml.length > MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS) {
+          let inlineChars = 0
+          const inlineSnippets: string[] = []
+          if (document.body) {
+            const bodyAttrs = Array.from(document.body.attributes)
+              .slice(0, 12)
+              .map((a) => `${a.name}="${a.value.slice(0, 200)}"`)
+              .join(' ')
+            if (bodyAttrs) {
+              inlineSnippets.push(`<body ${bodyAttrs}>`)
+            }
+          }
+          const inlineScripts = Array.from(document.querySelectorAll('script:not([src])'))
+          // Prioritize framework hydration payloads and explicit id/class/JSON-LD scripts before generic blocks
+          const scriptPriority = (el: Element): number => {
+            const id = el.id
+            const type = el.getAttribute('type') ?? ''
+            if (
+              id === '__NEXT_DATA__' ||
+              id === '__NUXT_DATA__' ||
+              id === 'ng-state' ||
+              type === 'qwik/json' ||
+              el.hasAttribute('data-sveltekit-hydrated')
+            ) {
+              return 0
+            }
+            if (id || el.className || type.includes('json')) return 1
+            return 2
+          }
+          inlineScripts.sort((a, b) => scriptPriority(a) - scriptPriority(b))
+          for (const scriptEl of inlineScripts) {
+            if (inlineChars >= MAX_INLINE_SCRIPT_CHARS) break
+            const content = scriptEl.textContent?.trim() ?? ''
+            if (!content) continue
+            const idAttr = scriptEl.id ? ` id="${scriptEl.id}"` : ''
+            const classAttr =
+              typeof scriptEl.className === 'string' && scriptEl.className
+                ? ` class="${scriptEl.className}"`
+                : ''
+            const slice = content.slice(0, Math.min(4000, MAX_INLINE_SCRIPT_CHARS - inlineChars))
+            inlineSnippets.push(`<script${idAttr}${classAttr}>${slice}</script>`)
+            inlineChars += slice.length
+          }
+          if (inlineSnippets.length > 0) {
+            html = `${html}\n${inlineSnippets.join('\n')}`
           }
         }
-      } catch {
-        // Ignore Performance API unavailability in restricted contexts
-      }
 
-      const rawHtml = document.documentElement?.outerHTML ?? ''
-      let html =
-        rawHtml.length <= MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS
-          ? rawHtml
-          : `${rawHtml.slice(0, MAX_HTML_HEAD_CHARS)}\n${rawHtml.slice(-MAX_HTML_TAIL_CHARS)}`
-
-      if (rawHtml.length > MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS) {
-        let inlineChars = 0
-        const inlineSnippets: string[] = []
-        if (document.body) {
-          const bodyAttrs = Array.from(document.body.attributes)
-            .slice(0, 12)
-            .map((a) => `${a.name}="${a.value.slice(0, 200)}"`)
-            .join(' ')
-          if (bodyAttrs) {
-            inlineSnippets.push(`<body ${bodyAttrs}>`)
+        const fontFaces = collectFontFaceInfo()
+        for (const face of fontFaces) {
+          for (const srcUrl of face.srcUrls) {
+            addRequest(srcUrl)
           }
         }
-        const inlineScripts = Array.from(document.querySelectorAll('script:not([src])'))
-        // Prioritize framework hydration payloads and explicit id/class/JSON-LD scripts before generic blocks
-        const scriptPriority = (el: Element): number => {
-          const id = el.id
-          const type = el.getAttribute('type') ?? ''
-          if (
-            id === '__NEXT_DATA__' ||
-            id === '__NUXT_DATA__' ||
-            id === 'ng-state' ||
-            type === 'qwik/json' ||
-            el.hasAttribute('data-sveltekit-hydrated')
-          ) {
-            return 0
-          }
-          if (id || el.className || type.includes('json')) return 1
-          return 2
-        }
-        inlineScripts.sort((a, b) => scriptPriority(a) - scriptPriority(b))
-        for (const scriptEl of inlineScripts) {
-          if (inlineChars >= MAX_INLINE_SCRIPT_CHARS) break
-          const content = scriptEl.textContent?.trim() ?? ''
-          if (!content) continue
-          const idAttr = scriptEl.id ? ` id="${scriptEl.id}"` : ''
-          const classAttr = scriptEl.className ? ` class="${String(scriptEl.className)}"` : ''
-          const slice = content.slice(0, Math.min(4000, MAX_INLINE_SCRIPT_CHARS - inlineChars))
-          inlineSnippets.push(`<script${idAttr}${classAttr}>${slice}</script>`)
-          inlineChars += slice.length
-        }
-        if (inlineSnippets.length > 0) {
-          html = `${html}\n${inlineSnippets.join('\n')}`
-        }
+
+        const { fontSamples, colorSamples } = collectVisualSamples()
+
+        resolve({
+          url: window.location.href,
+          title: document.title ?? '',
+          html,
+          cookies: parseDocumentCookies(document.cookie ?? ''),
+          scripts: [...scripts],
+          stylesheets: [...stylesheets],
+          requests: [...requests],
+          meta: collectMetaTags(),
+          dom: collectDomObservations(domSelectors, domRules),
+          js: jsGlobals,
+          css: collectCssSignals(),
+          fontSamples,
+          fontFaces,
+          colorSamples,
+        })
+      } catch (err) {
+        reject(err)
       }
-
-      const fontFaces = collectFontFaceInfo()
-      for (const face of fontFaces) {
-        for (const srcUrl of face.srcUrls) {
-          addRequest(srcUrl)
-        }
-      }
-
-      const { fontSamples, colorSamples } = collectVisualSamples()
-
-      resolve({
-        url: window.location.href,
-        title: document.title ?? '',
-        html,
-        cookies: parseDocumentCookies(document.cookie ?? ''),
-        scripts: [...scripts],
-        stylesheets: [...stylesheets],
-        requests: [...requests],
-        meta: collectMetaTags(),
-        dom: collectDomObservations(domSelectors, domRules),
-        js: jsGlobals,
-        css: collectCssSignals(),
-        fontSamples,
-        fontFaces,
-        colorSamples,
-      })
     })
   })
 }
@@ -645,12 +664,139 @@ function setupSpaObservers(): void {
   }
 }
 
+function extractResourceUrlFromElement(el: Element): string | null {
+  const tag = el.tagName
+  let raw: string | null = null
+  if (tag === 'SCRIPT' || tag === 'IFRAME') {
+    raw = el.getAttribute('src')
+  } else if (tag === 'LINK') {
+    const rel = (el.getAttribute('rel') ?? '').toLowerCase()
+    if (rel.split(/\s+/).includes('stylesheet')) {
+      raw = el.getAttribute('href')
+    }
+  }
+  if (!raw) return null
+  const trimmed = raw.trim()
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return null
+  try {
+    const parsed = new URL(trimmed, window.location.href)
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href
+    }
+  } catch {
+    return null
+  }
+  return null
+}
+
+/**
+ * Observes late `<script src>`, `<iframe src>`, and `<link rel="stylesheet">` DOM additions
+ * using a childList-only MutationObserver with a 500 ms trailing throttle and 30 s auto-disconnect.
+ */
+export function setupLateDomResourceObserver(options?: {
+  throttleMs?: number
+  ttlMs?: number
+  onBatch?: (urls: string[]) => void
+}): () => void {
+  const root = document.documentElement ?? document.body
+  if (!root || typeof MutationObserver !== 'function') {
+    return () => undefined
+  }
+
+  const throttleMs = options?.throttleMs ?? LATE_DOM_THROTTLE_MS
+  const ttlMs = options?.ttlMs ?? LATE_DOM_OBSERVER_TTL_MS
+  const notify =
+    options?.onBatch ??
+    ((urls: string[]) => {
+      void browser.runtime
+        .sendMessage({
+          type: 'REVERT247_DOM_RESOURCES_ADDED',
+          urls,
+        } satisfies ExtensionMessage)
+        .catch(() => undefined)
+    })
+
+  const seenUrls = new Set<string>()
+  const pendingUrls = new Set<string>()
+  let throttleTimer: number | undefined
+  let ttlTimer: number | undefined
+  let disconnected = false
+
+  const flush = () => {
+    if (throttleTimer !== undefined) {
+      window.clearTimeout(throttleTimer)
+      throttleTimer = undefined
+    }
+    if (pendingUrls.size === 0) return
+    const batch = [...pendingUrls].slice(0, MAX_LATE_DOM_URLS_PER_BATCH)
+    pendingUrls.clear()
+    notify(batch)
+  }
+
+  const scheduleFlush = () => {
+    if (throttleTimer !== undefined) {
+      window.clearTimeout(throttleTimer)
+    }
+    throttleTimer = window.setTimeout(flush, throttleMs)
+  }
+
+  const inspectElement = (el: Element) => {
+    const direct = extractResourceUrlFromElement(el)
+    if (direct && !seenUrls.has(direct)) {
+      seenUrls.add(direct)
+      pendingUrls.add(direct)
+    }
+    if (el.childElementCount > 0) {
+      const nested = el.querySelectorAll('script[src], iframe[src], link[rel~="stylesheet"][href]')
+      for (const child of Array.from(nested)) {
+        const url = extractResourceUrlFromElement(child)
+        if (url && !seenUrls.has(url)) {
+          seenUrls.add(url)
+          pendingUrls.add(url)
+        }
+      }
+    }
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    if (disconnected) return
+    const before = pendingUrls.size
+    for (const mutation of mutations) {
+      for (const node of Array.from(mutation.addedNodes)) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          inspectElement(node as Element)
+        }
+      }
+    }
+    if (pendingUrls.size > before) {
+      scheduleFlush()
+    }
+  })
+
+  observer.observe(root, { childList: true, subtree: true })
+
+  const disconnect = () => {
+    if (disconnected) return
+    disconnected = true
+    observer.disconnect()
+    if (ttlTimer !== undefined) {
+      window.clearTimeout(ttlTimer)
+      ttlTimer = undefined
+    }
+    flush()
+  }
+
+  ttlTimer = window.setTimeout(disconnect, ttlMs)
+  return disconnect
+}
+
 function bootstrapContentScript(): void {
   const win = window as ContentWindow
   if (win.__revert247ContentLoaded) return
   win.__revert247ContentLoaded = true
 
   setupSpaObservers()
+  setupLateDomResourceObserver()
 
   browser.runtime.onMessage.addListener((message: unknown) => {
     if (

@@ -49,6 +49,7 @@ export type ExtensionMessage =
       domRules?: Record<string, DomRuleQuery>
     }
   | { type: 'REVERT247_SPA_CHANGED'; url: string }
+  | { type: 'REVERT247_DOM_RESOURCES_ADDED'; urls: string[] }
   | { type: 'REVERT247_GET_SETTINGS' }
   | { type: 'REVERT247_SET_SETTINGS'; patch: Partial<ExtensionSettings> }
 
