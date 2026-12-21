@@ -59,7 +59,7 @@ export const useExtensionStore = defineStore('extension', {
       messageKey: 'popup.statusReady',
     } as ActiveTabSummary,
     pingOk: false,
-    extensionVersion: '1.1.0',
+    extensionVersion: '1.2.0',
   }),
 
   actions: {

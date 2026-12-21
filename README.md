@@ -210,9 +210,9 @@ You can install Revert247 either from a **GitHub Release `.zip` package** (faste
 
    | Browser             | Release Archive                | Target Folder       |
    | :------------------ | :----------------------------- | :------------------ |
-   | **Chrome / Brave**  | `revert247-chrome-v1.1.0.zip`  | `revert247-chrome`  |
-   | **Microsoft Edge**  | `revert247-edge-v1.1.0.zip`    | `revert247-edge`    |
-   | **Mozilla Firefox** | `revert247-firefox-v1.1.0.zip` | `revert247-firefox` |
+   | **Chrome / Brave**  | `revert247-chrome-v1.2.0.zip`  | `revert247-chrome`  |
+   | **Microsoft Edge**  | `revert247-edge-v1.2.0.zip`    | `revert247-edge`    |
+   | **Mozilla Firefox** | `revert247-firefox-v1.2.0.zip` | `revert247-firefox` |
 
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\revert247-chrome\` or `~/extensions/revert247-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.

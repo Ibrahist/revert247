@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Added
 
 - **6 new detection categories (52 → 58 categories, 868 → 975 signatures):** added **Livestreaming** (`livestreaming`, 18 signatures), **Segmentation** (`segmentation`, 17 signatures, including `Segment` and `Braze` moved from `analytics`/`marketing-automation` without duplication), **Widgets** (`widgets`, 17 signatures), **Photo Galleries** (`photo-galleries`, 18 signatures), **SEO** (`seo`, 18 signatures, including `Yoast SEO`, `Rank Math`, and `All in One SEO` moved from `wordpress-plugins` with version/REST signals, plus 4 replacement WordPress plugins), and **WordPress Themes** (`wordpress-themes`, 20 themes with exact slug and `?ver=` extraction). Added 16 bundled `react-icons` (`487` total) and 79 WCAG-checked monograms (`348` total) for 100% brand logo coverage, registered all 6 categories in `POST_V1_CATEGORIES` for automatic enablement on upgrade, and added lossless build-time fingerprint compaction keeping `background.js` well under the 250 KB budget (`202.7 KB`).
@@ -54,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Responsive & lazy asset URL extraction (`img[srcset]`, `source[srcset]`, `img[data-src]`, `img[data-srcset]`, `video[poster]`, `iframe[data-src]`, `embed[src]`, `object[data]`, `link[rel="manifest"]`, and `@font-face` `src` URLs), Navigation Timing `nextHopProtocol` (HTTP/3), prioritized inline `<script>` & `<body>` sampling on large pages, and 55+ same-origin XHR/fetch tech header prefixes.
   - Hardened multi-signal rules and false-positive elimination across all 51 categories (`Eleventy`, `Meilisearch`, `NitroPack`, `MantisBT`, `Apache Struts`, `Shopware`, `Vercel Speed Insights`, `Brightcove`, `Wt`, `Commanders Act`, `Hotjar`, `Tailwind CSS` vs `Bootstrap 5`, `Fastly`, `Go`, `Elixir`, `Jitsu`, `Snowplow`, `Ping Identity`, `Quantcast Choice`, `Fontisto`, `PlanetScale`).
 
-[Unreleased]: https://github.com/Ibrahist/Revert247/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Ibrahist/Revert247/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Ibrahist/Revert247/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Ibrahist/Revert247/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ibrahist/Revert247/releases/tag/v1.0.0

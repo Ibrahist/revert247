@@ -15,7 +15,7 @@ These instructions describe how to reproduce the exact Chrome, Brave, Edge, and 
 ```bash
 git clone https://github.com/Ibrahist/Revert247.git
 cd Revert247
-git checkout v1.1.0
+git checkout v1.2.0
 ```
 
 2. Install exact locked dependencies:
@@ -44,6 +44,6 @@ pnpm check:privacy
 ```
 
 5. Resulting artifacts:
-   - `dist/chrome/` & `dist/zips/revert247-chrome-v1.1.0.zip`
-   - `dist/edge/` & `dist/zips/revert247-edge-v1.1.0.zip`
-   - `dist/firefox/` & `dist/zips/revert247-firefox-v1.1.0.zip`
+   - `dist/chrome/` & `dist/zips/revert247-chrome-v1.2.0.zip`
+   - `dist/edge/` & `dist/zips/revert247-edge-v1.2.0.zip`
+   - `dist/firefox/` & `dist/zips/revert247-firefox-v1.2.0.zip`
