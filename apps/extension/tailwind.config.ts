@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
 export default {
-  darkMode: 'class',
   content: [
     './app.vue',
     './pages/**/*.vue',

@@ -11,7 +11,7 @@
   </div>
   <div
     v-else-if="isLandingRoute"
-    class="min-h-screen w-full overflow-x-clip bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white font-sans flex flex-col transition-colors duration-200"
+    class="min-h-screen w-full overflow-x-clip bg-white text-[#0B2E83] font-sans flex flex-col"
   >
     <NuxtPage />
   </div>
@@ -56,5 +56,8 @@ onMounted(async () => {
     await router.replace('/popup')
   }
   await store.hydrate()
+  if (!inExtension && typeof document !== 'undefined') {
+    document.documentElement.classList.remove('dark')
+  }
 })
 </script>

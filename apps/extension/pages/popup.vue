@@ -361,9 +361,8 @@
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div v-if="activeHostname" class="flex flex-wrap items-center justify-between gap-2">
               <button
-                v-if="activeHostname"
                 type="button"
                 :aria-pressed="!isSiteDisabled"
                 class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors inline-flex items-center gap-1.5"
@@ -376,20 +375,6 @@
               >
                 <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
                 <span>{{ isSiteDisabled ? t('popup.siteDisabled') : t('popup.siteEnabled') }}</span>
-              </button>
-
-              <button
-                type="button"
-                :aria-label="t('popup.toggleTheme')"
-                class="wnx-ext-control px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary transition-colors inline-flex items-center gap-1.5"
-                @click="store.toggleTheme()"
-              >
-                <ReactIcon
-                  :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
-                  :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
-                  class="w-3.5 h-3.5"
-                />
-                <span>{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
               </button>
             </div>
           </section>

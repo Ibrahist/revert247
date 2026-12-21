@@ -1,16 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div
-    class="min-h-screen w-full overflow-x-clip flex flex-col bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white transition-colors duration-200"
-  >
+  <div class="min-h-screen w-full overflow-x-clip flex flex-col bg-white text-[#0B2E83]">
     <AppNavbar />
 
     <!-- =================================================================== -->
     <!-- 1. CRISP FLAT WHITE HERO + SOLID BLUE INTERACTIVE WORKBENCH         -->
     <!-- =================================================================== -->
-    <section
-      class="w-full bg-white dark:bg-[#0B1120] border-b-2 border-[#1447C9]/15 dark:border-white/10"
-    >
+    <section class="w-full bg-white border-b-2 border-[#1447C9]/15">
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-16 pb-12 sm:pb-20">
         <!-- Centered Editorial Hero Copy -->
         <div class="max-w-3xl mx-auto text-center flex flex-col items-center">
@@ -27,24 +23,21 @@
           </div>
 
           <h1
-            class="text-3xl sm:text-5xl lg:text-[66px] font-bold tracking-[-0.035em] leading-[1.08] sm:leading-[1.06] text-[#0B2E83] dark:text-white text-balance"
+            class="text-3xl sm:text-5xl lg:text-[66px] font-bold tracking-[-0.035em] leading-[1.08] sm:leading-[1.06] text-[#0B2E83] text-balance"
           >
             See what powers
             <span
-              class="block text-[#1447C9] dark:text-[#60A5FA] underline decoration-[#FACC15] decoration-4 sm:decoration-[6px] underline-offset-[6px] sm:underline-offset-[10px] pb-1.5 sm:pb-2"
+              class="block text-[#1447C9] underline decoration-[#FACC15] decoration-4 sm:decoration-[6px] underline-offset-[6px] sm:underline-offset-[10px] pb-1.5 sm:pb-2"
             >
               every website.
             </span>
           </h1>
 
-          <p
-            class="mt-4 sm:mt-6 text-sm sm:text-lg text-[#0B2E83]/80 dark:text-slate-300 leading-relaxed max-w-2xl"
-          >
+          <p class="mt-4 sm:mt-6 text-sm sm:text-lg text-[#0B2E83]/80 leading-relaxed max-w-2xl">
             Revert247 is a free, open-source web technology profiler for
-            <strong class="text-[#0B2E83] dark:text-white font-bold"
-              >Chrome, Brave, Edge, and Firefox</strong
-            >. Automatically detect frameworks, servers, fonts, and CIELAB color palettes — entirely
-            on your device with zero telemetry.
+            <strong class="text-[#0B2E83] font-bold">Chrome, Brave, Edge, and Firefox</strong>.
+            Automatically detect frameworks, servers, fonts, and CIELAB color palettes — entirely on
+            your device with zero telemetry.
           </p>
 
           <!-- Sharp Flat CTA Row (compact side-by-side on mobile & desktop) -->
@@ -61,7 +54,7 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white dark:bg-[#111827] hover:bg-[#1447C9] text-[#1447C9] dark:text-white hover:text-white border-2 border-[#1447C9] dark:border-[#60A5FA] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
             >
               <ReactIcon name="LuHeart" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Donate</span>
@@ -70,12 +63,12 @@
 
           <!-- Supported Browsers Strip (all 4 browser icons stay on one row) -->
           <div
-            class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#0B2E83] dark:text-white max-w-full"
+            class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#0B2E83] max-w-full"
           >
-            <span class="text-[#0B2E83]/65 dark:text-slate-400 shrink-0">Works natively on:</span>
+            <span class="text-[#0B2E83]/65 shrink-0">Works natively on:</span>
             <div class="flex flex-nowrap items-center justify-center gap-1 sm:gap-2">
               <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white dark:bg-[#111827] border border-[#1447C9]/20 dark:border-white/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon
                   name="SiGooglechrome"
@@ -85,19 +78,19 @@
                 <span>Chrome</span>
               </span>
               <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white dark:bg-[#111827] border border-[#1447C9]/20 dark:border-white/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon name="SiBrave" color="#FB542B" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>Brave</span>
               </span>
               <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white dark:bg-[#111827] border border-[#1447C9]/20 dark:border-white/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon name="FaEdge" color="#0078D7" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>Edge</span>
               </span>
               <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white dark:bg-[#111827] border border-[#1447C9]/20 dark:border-white/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon
                   name="SiFirefoxbrowser"
@@ -685,7 +678,7 @@
     <!-- =================================================================== -->
     <section
       id="capabilities"
-      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white border-b-2 border-[#1447C9]/15 dark:border-white/10"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83] border-b-2 border-[#1447C9]/15"
     >
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
         <div
@@ -700,15 +693,13 @@
               Precision Capabilities
             </span>
             <h2
-              class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] sm:leading-[1.08] text-[#0B2E83] dark:text-white"
+              class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] sm:leading-[1.08] text-[#0B2E83]"
             >
               Built like a developer tool.
-              <span class="text-[#1447C9] dark:text-[#60A5FA]">Polished for everyday speed.</span>
+              <span class="text-[#1447C9]">Polished for everyday speed.</span>
             </h2>
           </div>
-          <p
-            class="text-xs sm:text-base text-[#0B2E83]/80 dark:text-slate-300 max-w-md leading-relaxed"
-          >
+          <p class="text-xs sm:text-base text-[#0B2E83]/80 max-w-md leading-relaxed">
             Every layer of Revert247 runs locally inside your browser — combining deep multi-signal
             inspection with instant visual reporting.
           </p>
@@ -718,7 +709,7 @@
           <!-- Card 1 (WHITE): Interactive 8-Layer Signal Engine -->
           <article
             data-reveal
-            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1447C9] dark:border-[#3B82F6]/60 p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
+            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9] p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6"
           >
             <div>
               <div class="flex items-center justify-between gap-3">
@@ -727,16 +718,12 @@
                 >
                   8-Layer Signal Engine
                 </span>
-                <ReactIcon name="LuCpu" class="w-5 h-5 text-[#1447C9] dark:text-[#60A5FA]" />
+                <ReactIcon name="LuCpu" class="w-5 h-5 text-[#1447C9]" />
               </div>
-              <h3
-                class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B2E83] dark:text-white mt-3 sm:mt-4"
-              >
+              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#0B2E83] mt-3 sm:mt-4">
                 Deterministic Multi-Signal Fingerprinting
               </h3>
-              <p
-                class="text-xs sm:text-sm text-[#0B2E83]/80 dark:text-slate-300 mt-2 leading-relaxed"
-              >
+              <p class="text-xs sm:text-sm text-[#0B2E83]/80 mt-2 leading-relaxed">
                 Select any signal layer below to inspect how Revert247 verifies frameworks, servers,
                 and SaaS platforms with minimal false positives.
               </p>
@@ -757,25 +744,21 @@
                 :class="
                   activeSignalIdx === idx
                     ? 'bg-[#1447C9] text-white border-[#1447C9]'
-                    : 'bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-slate-200 border-[#1447C9]/25 dark:border-white/20 hover:border-[#1447C9] dark:hover:border-[#FACC15]'
+                    : 'bg-white text-[#0B2E83] border-[#1447C9]/25 hover:border-[#1447C9]'
                 "
                 @click="activeSignalIdx = idx"
               >
                 <ReactIcon
                   :name="layer.icon"
                   class="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                  :class="
-                    activeSignalIdx === idx
-                      ? 'text-[#FACC15]'
-                      : 'text-[#1447C9] dark:text-[#60A5FA]'
-                  "
+                  :class="activeSignalIdx === idx ? 'text-[#FACC15]' : 'text-[#1447C9]'"
                 />
                 <span>{{ layer.label }}</span>
               </button>
             </div>
 
             <div
-              class="rounded-2xl bg-white dark:bg-[#0B1120] border-2 border-[#1447C9]/25 dark:border-white/15 border-l-4 border-l-[#FACC15] p-4 flex items-start gap-3"
+              class="rounded-2xl bg-white border-2 border-[#1447C9]/25 border-l-4 border-l-[#FACC15] p-4 flex items-start gap-3"
             >
               <span
                 class="w-9 h-9 rounded-xl bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0"
@@ -783,10 +766,10 @@
                 <ReactIcon :name="activeSignal.icon" class="w-4 h-4" />
               </span>
               <div class="min-w-0">
-                <p class="text-xs font-bold text-[#0B2E83] dark:text-white">
+                <p class="text-xs font-bold text-[#0B2E83]">
                   {{ activeSignal.label }}
                 </p>
-                <p class="text-xs text-[#0B2E83]/80 dark:text-slate-300 mt-1 leading-relaxed">
+                <p class="text-xs text-[#0B2E83]/80 mt-1 leading-relaxed">
                   {{ activeSignal.detail }}
                 </p>
               </div>
@@ -992,7 +975,7 @@
     <!-- =================================================================== -->
     <section
       id="languages-stacks"
-      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83]"
     >
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-20">
         <div
@@ -1001,14 +984,12 @@
         >
           <div>
             <span
-              class="text-xs font-bold uppercase tracking-widest text-[#1447C9] dark:text-[#60A5FA] inline-flex items-center gap-1.5"
+              class="text-xs font-bold uppercase tracking-widest text-[#1447C9] inline-flex items-center gap-1.5"
             >
               <ReactIcon name="LuTerminal" class="w-3.5 h-3.5" />
               Instant Recognition
             </span>
-            <h2
-              class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83] dark:text-white mt-2"
-            >
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83] mt-2">
               Every major language &amp; full-stack architecture
             </h2>
           </div>
@@ -1017,7 +998,7 @@
           <div
             role="tablist"
             aria-label="Languages and tech stacks"
-            class="w-full sm:w-auto inline-flex p-1 rounded-full bg-white dark:bg-[#111827] border-2 border-[#1447C9] self-start md:self-auto"
+            class="w-full sm:w-auto inline-flex p-1 rounded-full bg-white border-2 border-[#1447C9] self-start md:self-auto"
           >
             <button
               type="button"
@@ -1027,7 +1008,7 @@
               :class="
                 showcaseTab === 'languages'
                   ? 'bg-[#1447C9] text-white'
-                  : 'text-[#0B2E83] dark:text-slate-200 hover:text-[#1447C9] dark:hover:text-[#FACC15]'
+                  : 'text-[#0B2E83] hover:text-[#1447C9]'
               "
               @click="showcaseTab = 'languages'"
             >
@@ -1048,7 +1029,7 @@
               :class="
                 showcaseTab === 'stacks'
                   ? 'bg-[#1447C9] text-white'
-                  : 'text-[#0B2E83] dark:text-slate-200 hover:text-[#1447C9] dark:hover:text-[#FACC15]'
+                  : 'text-[#0B2E83] hover:text-[#1447C9]'
               "
               @click="showcaseTab = 'stacks'"
             >
@@ -1068,7 +1049,7 @@
             v-for="item in activeShowcaseItems"
             :key="item.name"
             type="button"
-            class="group rounded-xl sm:rounded-2xl bg-white dark:bg-[#111827] hover:bg-[#FACC15] dark:hover:bg-[#FACC15] border-2 border-[#1447C9]/20 dark:border-white/15 hover:border-[#0B2E83] p-2.5 sm:p-3.5 transition-colors flex items-center gap-2 sm:gap-3 text-left min-w-0"
+            class="group rounded-xl sm:rounded-2xl bg-white hover:bg-[#FACC15] border-2 border-[#1447C9]/20 hover:border-[#0B2E83] p-2.5 sm:p-3.5 transition-colors flex items-center gap-2 sm:gap-3 text-left min-w-0"
             @click="
               inspectTechnology(
                 item.name,
@@ -1087,12 +1068,9 @@
               />
             </span>
             <div class="min-w-0">
+              <span class="block text-xs font-bold text-[#0B2E83] truncate">{{ item.name }}</span>
               <span
-                class="block text-xs font-bold text-[#0B2E83] dark:text-white group-hover:text-[#0B2E83] truncate"
-                >{{ item.name }}</span
-              >
-              <span
-                class="block text-[10px] font-bold font-mono-version text-[#1447C9] dark:text-[#60A5FA] group-hover:text-[#0B2E83] mt-0.5"
+                class="block text-[10px] font-bold font-mono-version text-[#1447C9] group-hover:text-[#0B2E83] mt-0.5"
               >
                 Inspect &rarr;
               </span>
@@ -1321,20 +1299,18 @@
     <!-- =================================================================== -->
     <section
       id="privacy"
-      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white border-b-2 border-[#1447C9]/15 dark:border-white/10"
+      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83] border-b-2 border-[#1447C9]/15"
     >
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
         <!-- 3-Step Local Architecture Strip -->
         <div data-reveal class="mb-10 sm:mb-14">
           <span
-            class="text-xs font-bold uppercase tracking-widest text-[#1447C9] dark:text-[#60A5FA] inline-flex items-center gap-1.5"
+            class="text-xs font-bold uppercase tracking-widest text-[#1447C9] inline-flex items-center gap-1.5"
           >
             <ReactIcon name="LuNetwork" class="w-3.5 h-3.5" />
             Local-First Architecture
           </span>
-          <h2
-            class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83] dark:text-white"
-          >
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83]">
             Three local stages — never touching a remote server
           </h2>
 
@@ -1344,7 +1320,7 @@
               :key="step.num"
               data-reveal
               :data-reveal-delay="idx"
-              class="min-w-0 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1447C9]/25 dark:border-white/15 p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
+              class="min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9]/25 p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
             >
               <div class="flex items-center justify-between">
                 <span
@@ -1359,12 +1335,10 @@
                 </span>
               </div>
               <div>
-                <h3 class="text-base sm:text-lg font-bold text-[#0B2E83] dark:text-white">
+                <h3 class="text-base sm:text-lg font-bold text-[#0B2E83]">
                   {{ step.title }}
                 </h3>
-                <p
-                  class="text-xs sm:text-sm text-[#0B2E83]/80 dark:text-slate-300 mt-1.5 sm:mt-2 leading-relaxed"
-                >
+                <p class="text-xs sm:text-sm text-[#0B2E83]/80 mt-1.5 sm:mt-2 leading-relaxed">
                   {{ step.description }}
                 </p>
               </div>
@@ -1375,7 +1349,7 @@
         <!-- Privacy Commitments + Permissions Table -->
         <div
           id="architecture"
-          class="pt-8 sm:pt-12 border-t-2 border-[#1447C9]/15 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start"
+          class="pt-8 sm:pt-12 border-t-2 border-[#1447C9]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start"
         >
           <div data-reveal class="lg:col-span-5 min-w-0">
             <span
@@ -1384,18 +1358,17 @@
               <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5" />
               Privacy &amp; Least Privilege
             </span>
-            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B2E83] dark:text-white">
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-[#0B2E83]">
               Auditable permissions, zero tracking
             </h2>
-            <p class="mt-3 text-sm text-[#0B2E83]/80 dark:text-slate-300 leading-relaxed">
+            <p class="mt-3 text-sm text-[#0B2E83]/80 leading-relaxed">
               Every font, icon, and fingerprint signature ships inside the extension package under a
-              strict Manifest V3 CSP (<code
-                class="font-mono-version font-bold text-[#1447C9] dark:text-[#60A5FA]"
+              strict Manifest V3 CSP (<code class="font-mono-version font-bold text-[#1447C9]"
                 >script-src 'self'</code
               >). Optional same-origin deep probes stay disabled unless you explicitly enable them.
             </p>
 
-            <ul class="mt-6 space-y-3 text-sm font-semibold text-[#0B2E83] dark:text-slate-200">
+            <ul class="mt-6 space-y-3 text-sm font-semibold text-[#0B2E83]">
               <li class="flex items-start gap-2.5">
                 <span
                   class="w-5 h-5 rounded-full bg-[#1447C9] text-[#FACC15] flex items-center justify-center shrink-0 mt-0.5"
@@ -1439,10 +1412,10 @@
           <div
             data-reveal
             data-reveal-delay="1"
-            class="lg:col-span-7 min-w-0 rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1447C9] dark:border-[#3B82F6]/60 overflow-hidden"
+            class="lg:col-span-7 min-w-0 rounded-3xl bg-white border-2 border-[#1447C9] overflow-hidden"
           >
             <!-- Stacked Permission Cards on Mobile (< sm) -->
-            <div class="sm:hidden divide-y divide-[#1447C9]/15 dark:divide-white/10">
+            <div class="sm:hidden divide-y divide-[#1447C9]/15">
               <div
                 class="bg-[#1447C9] text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider"
               >
@@ -1450,9 +1423,7 @@
               </div>
               <article v-for="perm in permissionsList" :key="perm.name" class="p-4 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3
-                    class="text-xs font-mono-version font-bold text-[#1447C9] dark:text-[#60A5FA] break-all"
-                  >
+                  <h3 class="text-xs font-mono-version font-bold text-[#1447C9] break-all">
                     {{ perm.name }}
                   </h3>
                   <span
@@ -1461,7 +1432,7 @@
                     {{ perm.scope }}
                   </span>
                 </div>
-                <p class="text-xs text-[#0B2E83] dark:text-slate-200 leading-relaxed">
+                <p class="text-xs text-[#0B2E83] leading-relaxed">
                   {{ perm.purpose }}
                 </p>
               </article>
@@ -1477,24 +1448,22 @@
                     <th scope="col" class="py-3.5 px-5 font-bold">Scope</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#1447C9]/15 dark:divide-white/10">
+                <tbody class="divide-y divide-[#1447C9]/15">
                   <tr
                     v-for="perm in permissionsList"
                     :key="perm.name"
-                    class="hover:bg-[#FACC15]/15 dark:hover:bg-white/5 transition-colors"
+                    class="hover:bg-[#FACC15]/15 transition-colors"
                   >
                     <td
-                      class="py-3.5 px-5 font-mono-version font-bold text-[#1447C9] dark:text-[#60A5FA] whitespace-nowrap align-top"
+                      class="py-3.5 px-5 font-mono-version font-bold text-[#1447C9] whitespace-nowrap align-top"
                     >
                       {{ perm.name }}
                     </td>
-                    <td
-                      class="py-3.5 px-5 text-[#0B2E83] dark:text-slate-200 leading-relaxed align-top"
-                    >
+                    <td class="py-3.5 px-5 text-[#0B2E83] leading-relaxed align-top">
                       {{ perm.purpose }}
                     </td>
                     <td
-                      class="py-3.5 px-5 font-semibold text-[#0B2E83]/75 dark:text-slate-400 whitespace-nowrap align-top"
+                      class="py-3.5 px-5 font-semibold text-[#0B2E83]/75 whitespace-nowrap align-top"
                     >
                       {{ perm.scope }}
                     </td>
@@ -1510,10 +1479,7 @@
     <!-- =================================================================== -->
     <!-- 7. INTERACTIVE CROSS-BROWSER INSTALL HUB (PURE WHITE + SOLID BLUE)  -->
     <!-- =================================================================== -->
-    <section
-      id="install"
-      class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white dark:bg-[#0B1120] text-[#0B2E83] dark:text-white"
-    >
+    <section id="install" class="scroll-mt-16 sm:scroll-mt-20 w-full bg-white text-[#0B2E83]">
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-12 sm:py-24">
         <div
           data-reveal
@@ -1526,12 +1492,10 @@
               <ReactIcon name="LuBoxes" class="w-3.5 h-3.5 text-[#FACC15]" />
               Cross-Browser Setup
             </span>
-            <h2
-              class="mt-3 sm:mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83] dark:text-white"
-            >
+            <h2 class="mt-3 sm:mt-4 text-2xl sm:text-4xl font-bold tracking-tight text-[#0B2E83]">
               Install Revert247 in under 60 seconds
             </h2>
-            <p class="mt-2 text-xs sm:text-sm text-[#0B2E83]/80 dark:text-slate-300 max-w-xl">
+            <p class="mt-2 text-xs sm:text-sm text-[#0B2E83]/80 max-w-xl">
               Choose your browser below to download the matching Manifest V3 release package or
               build directly from source.
             </p>
@@ -1565,7 +1529,7 @@
             :class="
               activeBrowserId === browserItem.id
                 ? 'bg-[#1447C9] text-white border-[#1447C9]'
-                : 'bg-white dark:bg-[#111827] text-[#0B2E83] dark:text-white border-[#1447C9]/25 dark:border-white/15 hover:border-[#1447C9] dark:hover:border-[#FACC15]'
+                : 'bg-white text-[#0B2E83] border-[#1447C9]/25 hover:border-[#1447C9]'
             "
             @click="activeBrowserId = browserItem.id"
           >
@@ -1582,11 +1546,7 @@
               <p class="text-xs sm:text-sm font-bold truncate">{{ browserItem.name }}</p>
               <p
                 class="text-[10px] sm:text-[11px] font-semibold truncate"
-                :class="
-                  activeBrowserId === browserItem.id
-                    ? 'text-[#FACC15]'
-                    : 'text-[#1447C9] dark:text-[#60A5FA]'
-                "
+                :class="activeBrowserId === browserItem.id ? 'text-[#FACC15]' : 'text-[#1447C9]'"
               >
                 {{ browserItem.subtitle }}
               </p>
@@ -1598,10 +1558,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
           <!-- Selected Browser Guide (White) -->
           <div
-            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1447C9] dark:border-[#3B82F6]/60 p-4 sm:p-8"
+            class="lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9] p-4 sm:p-8"
           >
             <div
-              class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-5 sm:mb-6 border-b-2 border-[#1447C9]/15 dark:border-white/10"
+              class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-5 sm:mb-6 border-b-2 border-[#1447C9]/15"
             >
               <div class="flex items-center gap-2.5 sm:gap-3">
                 <span
@@ -1614,12 +1574,10 @@
                   />
                 </span>
                 <div>
-                  <h3 class="text-base sm:text-xl font-bold text-[#0B2E83] dark:text-white">
+                  <h3 class="text-base sm:text-xl font-bold text-[#0B2E83]">
                     {{ activeBrowser.name }}
                   </h3>
-                  <p
-                    class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9] dark:text-[#60A5FA]"
-                  >
+                  <p class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9]">
                     {{ activeBrowser.archive }}
                   </p>
                 </div>
@@ -1638,16 +1596,16 @@
 
             <!-- Copyable Extensions URL Bar -->
             <div
-              class="rounded-2xl bg-white dark:bg-[#0B1120] border-2 border-[#1447C9]/25 dark:border-white/15 px-3 sm:px-4 py-2.5 sm:py-3 mb-5 sm:mb-6 flex items-center justify-between gap-2.5 sm:gap-3"
+              class="rounded-2xl bg-white border-2 border-[#1447C9]/25 px-3 sm:px-4 py-2.5 sm:py-3 mb-5 sm:mb-6 flex items-center justify-between gap-2.5 sm:gap-3"
             >
               <div class="min-w-0">
                 <span
-                  class="block text-[10px] font-bold uppercase tracking-wider text-[#0B2E83]/65 dark:text-slate-400"
+                  class="block text-[10px] font-bold uppercase tracking-wider text-[#0B2E83]/65"
                 >
                   Extensions Page URL
                 </span>
                 <code
-                  class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9] dark:text-[#60A5FA] break-all"
+                  class="text-[11px] sm:text-xs font-bold font-mono-version text-[#1447C9] break-all"
                 >
                   {{ activeBrowser.extensionsUrl }}
                 </code>
@@ -1670,7 +1628,7 @@
               <li
                 v-for="(stepText, sIdx) in activeBrowser.steps"
                 :key="stepText"
-                class="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#0B2E83] dark:text-slate-200"
+                class="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#0B2E83]"
               >
                 <span
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#1447C9] text-[#FACC15] font-mono-version text-[11px] sm:text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
@@ -1745,7 +1703,7 @@
     <!-- =================================================================== -->
     <!-- 8. BOLD FLAT YELLOW FINAL CTA BANNER (ZERO GRADIENTS)               -->
     <!-- =================================================================== -->
-    <section class="w-full bg-white dark:bg-[#0B1120] pb-12 sm:pb-20">
+    <section class="w-full bg-white pb-12 sm:pb-20">
       <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div
           data-reveal
@@ -1813,14 +1771,12 @@ import {
   type CategoryId,
   type TechnologyFingerprint,
 } from '@revert247/fingerprints'
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'
 import { getCategoryReactIcon, getTechnologyReactIcon } from '~/src/utils/icons'
 import { REACT_ICONS, type ReactIconName } from '~/src/utils/reactIconsData'
-import { useExtensionStore } from '~/stores/extension'
 
-const store = useExtensionStore()
 const { t } = useI18n()
 useScrollReveal()
 
@@ -2048,13 +2004,7 @@ const heroPresets: HeroPreset[] = [
 
 const activePresetIndex = ref(0)
 const activePreset = computed(() => heroPresets[activePresetIndex.value] ?? heroPresets[0]!)
-const previewTheme = ref<'light' | 'dark'>(store.theme)
-watch(
-  () => store.theme,
-  (mode) => {
-    previewTheme.value = mode
-  },
-)
+const previewTheme = ref<'light' | 'dark'>('light')
 const previewSitePaused = ref(false)
 const heroColorFormat = ref<'HEX' | 'RGB' | 'HSL'>('HEX')
 const copiedHeroColor = ref('')

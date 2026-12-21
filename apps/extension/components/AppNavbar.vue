@@ -3,9 +3,7 @@
   <header
     class="sticky top-0 z-50 w-full transition-colors duration-200"
     :class="
-      isLanding
-        ? 'bg-white dark:bg-[#0B1120] border-b-2 border-[#1447C9]/15 dark:border-white/15'
-        : 'bg-wnx-bg border-b border-wnx-border'
+      isLanding ? 'bg-white border-b-2 border-[#1447C9]/15' : 'bg-wnx-bg border-b border-wnx-border'
     "
   >
     <div
@@ -25,7 +23,7 @@
             class="text-sm sm:text-lg font-bold tracking-tight leading-none transition-colors"
             :class="
               isLanding
-                ? 'text-[#0B2E83] dark:text-white group-hover:text-[#1447C9] dark:group-hover:text-[#FACC15]'
+                ? 'text-[#0B2E83] group-hover:text-[#1447C9]'
                 : 'text-wnx-text group-hover:text-[#1447C9]'
             "
           >
@@ -54,7 +52,7 @@
           :class="
             activeSection === sec.id
               ? 'bg-[#1447C9] text-white'
-              : 'text-[#0B2E83] dark:text-white/90 hover:bg-[#1447C9]/10 dark:hover:bg-white/10 hover:text-[#1447C9] dark:hover:text-[#FACC15]'
+              : 'text-[#0B2E83] hover:bg-[#1447C9]/10 hover:text-[#1447C9]'
           "
           @click="goToSection(sec.id)"
         >
@@ -63,7 +61,7 @@
 
         <NuxtLink
           to="/privacy"
-          class="min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap inline-flex items-center text-[#0B2E83] dark:text-white/90 hover:bg-[#1447C9]/10 dark:hover:bg-white/10 hover:text-[#1447C9] dark:hover:text-[#FACC15]"
+          class="min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap inline-flex items-center text-[#0B2E83] hover:bg-[#1447C9]/10 hover:text-[#1447C9]"
         >
           {{ t('nav.privacy') }}
         </NuxtLink>
@@ -96,30 +94,11 @@
         <NuxtLink
           v-if="isLanding"
           to="/options"
-          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] dark:text-white/90 hover:text-[#1447C9] dark:hover:text-[#FACC15] hover:bg-[#1447C9]/10 dark:hover:bg-white/10 transition-colors"
+          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#0B2E83] hover:text-[#1447C9] hover:bg-[#1447C9]/10 transition-colors"
         >
-          <ReactIcon
-            name="LuSlidersHorizontal"
-            class="w-3.5 h-3.5 text-[#1447C9] dark:text-[#FACC15]"
-          />
+          <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
           <span>{{ t('nav.options') }}</span>
         </NuxtLink>
-
-        <button
-          v-if="isLanding"
-          type="button"
-          :aria-label="t('popup.toggleTheme')"
-          :title="t('popup.toggleTheme')"
-          class="inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:h-9 sm:px-3 rounded-full text-xs font-bold border-2 transition-colors bg-white dark:bg-[#111827] border-[#1447C9]/25 dark:border-white/20 hover:border-[#1447C9] dark:hover:border-[#FACC15] text-[#0B2E83] dark:text-white"
-          @click="store.toggleTheme()"
-        >
-          <ReactIcon
-            :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
-            :color="store.theme === 'dark' ? '#FACC15' : '#1447C9'"
-            class="w-3.5 h-3.5"
-          />
-          <span class="hidden sm:inline">{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
-        </button>
 
         <a
           href="https://github.com/Ibrahist/Revert247"
@@ -129,7 +108,7 @@
           class="hidden sm:inline-flex h-9 px-3 rounded-full text-xs font-bold transition-colors items-center gap-1.5 border-2"
           :class="
             isLanding
-              ? 'bg-white dark:bg-[#111827] border-[#1447C9]/25 dark:border-white/20 hover:border-[#1447C9] dark:hover:border-[#FACC15] text-[#0B2E83] dark:text-white'
+              ? 'bg-white border-[#1447C9]/25 hover:border-[#1447C9] text-[#0B2E83]'
               : 'bg-wnx-surface border-wnx-border hover:border-[#1447C9] text-wnx-text'
           "
         >
@@ -156,7 +135,7 @@
             isLanding
               ? mobileMenuOpen
                 ? 'bg-[#1447C9] border-[#1447C9] text-white'
-                : 'bg-white dark:bg-[#111827] border-[#1447C9]/25 dark:border-white/20 text-[#0B2E83] dark:text-white hover:border-[#1447C9]'
+                : 'bg-white border-[#1447C9]/25 text-[#0B2E83] hover:border-[#1447C9]'
               : mobileMenuOpen
                 ? 'bg-[#1447C9] border-[#1447C9] text-white'
                 : 'bg-wnx-surface border-wnx-border text-wnx-text',
@@ -204,7 +183,7 @@
       class="border-t-2 px-4 py-3 space-y-2"
       :class="[
         isLanding
-          ? 'lg:hidden bg-white dark:bg-[#0B1120] border-[#1447C9]/15 dark:border-white/15'
+          ? 'lg:hidden bg-white border-[#1447C9]/15'
           : 'sm:hidden bg-wnx-bg border-wnx-border',
       ]"
     >
@@ -218,7 +197,7 @@
             :class="
               activeSection === sec.id
                 ? 'bg-[#1447C9] text-white'
-                : 'text-[#0B2E83] dark:text-white hover:bg-[#1447C9]/10 dark:hover:bg-white/10'
+                : 'text-[#0B2E83] hover:bg-[#1447C9]/10'
             "
             @click="goToSection(sec.id)"
           >
@@ -226,37 +205,27 @@
             <ReactIcon
               name="LuArrowRight"
               class="w-3.5 h-3.5"
-              :class="
-                activeSection === sec.id ? 'text-[#FACC15]' : 'text-[#1447C9] dark:text-[#FACC15]'
-              "
+              :class="activeSection === sec.id ? 'text-[#FACC15]' : 'text-[#1447C9]'"
             />
           </button>
         </nav>
 
-        <div
-          class="pt-2 border-t border-[#1447C9]/15 dark:border-white/15 flex flex-wrap items-center gap-2"
-        >
+        <div class="pt-2 border-t border-[#1447C9]/15 flex flex-wrap items-center gap-2">
           <NuxtLink
             to="/options"
-            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 dark:border-white/20 text-[#0B2E83] dark:text-white hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
             @click="mobileMenuOpen = false"
           >
-            <ReactIcon
-              name="LuSlidersHorizontal"
-              class="w-3.5 h-3.5 text-[#1447C9] dark:text-[#FACC15]"
-            />
+            <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5 text-[#1447C9]" />
             <span>{{ t('nav.options') }}</span>
           </NuxtLink>
 
           <NuxtLink
             to="/privacy"
-            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 dark:border-white/20 text-[#0B2E83] dark:text-white hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
             @click="mobileMenuOpen = false"
           >
-            <ReactIcon
-              name="LuShieldCheck"
-              class="w-3.5 h-3.5 text-[#1447C9] dark:text-[#FACC15]"
-            />
+            <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-[#1447C9]" />
             <span>{{ t('nav.privacy') }}</span>
           </NuxtLink>
 
@@ -264,7 +233,7 @@
             href="https://github.com/Ibrahist/Revert247"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 dark:border-white/20 text-[#0B2E83] dark:text-white hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-bold text-center border-2 border-[#1447C9]/20 text-[#0B2E83] hover:border-[#1447C9] inline-flex items-center justify-center gap-1.5"
             @click="mobileMenuOpen = false"
           >
             <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
