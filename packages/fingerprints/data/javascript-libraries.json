@@ -48,7 +48,7 @@
       "js": {
         "THREE.REVISION": "^(\\d+)$\\;version:r\\1"
       },
-      "scripts": ["/three(?:\\.module)?(?:\\.min)?\\.js"]
+      "scripts": ["/three(?:\\.module)?(?:\\.min)?(?:\\.@[a-zA-Z0-9_-]+)?\\.js"]
     },
     {
       "name": "Axios",

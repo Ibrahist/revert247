@@ -29,7 +29,7 @@
       ],
       "html": [
         "class=\"[^\"]*\\b(?:sm|md|lg|xl|2xl):(?:flex|grid|px-|py-|text-|bg-|grid-cols-|col-span-)",
-        "class=\"[^\"]*\\b(?:rounded-(?:xl|2xl|3xl|full)|tracking-tight|backdrop-blur-|space-[xy]-\\d|ring-offset-)"
+        "class=\"[^\"]*\\b(?:backdrop-blur-|space-[xy]-\\d|ring-offset-)"
       ]
     },
     {
@@ -142,7 +142,7 @@
       "implies": ["Tailwind CSS"],
       "scripts": ["daisyui"],
       "dom": {
-        "[data-theme] .btn, .drawer-toggle": {
+        ".drawer-toggle": {
           "exists": ""
         }
       }

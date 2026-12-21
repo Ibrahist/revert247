@@ -719,4 +719,122 @@ describe('Detection engine', () => {
     })
     expect(plainBlog.grouped['message-boards']).toEqual([])
   })
+
+  it('detects infrastructure, servers, OS, frameworks, and self-hosted vendors via independent second signals', () => {
+    const infra = detectTechnologies({
+      url: 'https://edge.example.com/',
+      headers: {
+        server: ['gunicorn/22.0.0', 'Varnish'],
+        via: ['1.1 Caddy', '1.1 wfe0.jinx.FreeBSD.org', '1.1 edge (Varnish/7.5)'],
+        'server-timing': ['cfCacheStatus;desc="HIT"', 'cfEdge;dur=4,cfWorker;dur=12'],
+        'x-timer': 'S1797845571.560476,VS0,VE2',
+        'x-served': 'Nginx-Proxito-Sendfile',
+        'x-amz-version-id': 'abc123',
+        'akamai-cache-status': 'Hit from child',
+        'x-lsadc-cache': 'hit',
+        'x-dc': 'gcp-europe-west1',
+      },
+      cookies: {
+        TiPMix: '',
+        'connect.sid': '',
+        _rails_session: '',
+        ajs_anonymous_id: '',
+        _vercel_jwt: '',
+      },
+    })
+    const names = infra.technologies.map((t) => t.name)
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'Gunicorn',
+        'Varnish',
+        'Caddy',
+        'Go',
+        'FreeBSD',
+        'Cloudflare Cache',
+        'Cloudflare Workers',
+        'Fastly',
+        'Nginx',
+        'Amazon S3',
+        'Akamai Cache',
+        'LiteSpeed Cache',
+        'Google Cloud Platform',
+        'Azure App Service',
+        'Express',
+        'Ruby on Rails',
+        'Segment',
+        'Vercel',
+      ]),
+    )
+    expect(infra.technologies.find((t) => t.name === 'Varnish')?.version).toBe('7.5')
+    expect(infra.technologies.find((t) => t.name === 'Gunicorn')?.version).toBe('22.0.0')
+
+    // Tolerant Server matching with suffixes (Apache/2.4.58 (Ubuntu), istio-envoy, OpenLiteSpeed)
+    const servers = detectTechnologies({
+      url: 'https://srv.example.com/',
+      headers: {
+        server: ['Apache/2.4.58 (Ubuntu)', 'istio-envoy/1.31.0', 'OpenLiteSpeed/1.8.2'],
+      },
+    })
+    expect(servers.technologies.find((t) => t.name === 'Apache HTTP Server')?.version).toBe(
+      '2.4.58',
+    )
+    expect(servers.technologies.map((t) => t.name)).toContain('Ubuntu')
+    expect(servers.technologies.find((t) => t.name === 'Envoy')?.version).toBe('1.31.0')
+    expect(servers.technologies.find((t) => t.name === 'LiteSpeed')?.version).toBe('1.8.2')
+
+    // Self-hosted / proxied vendors & Remix/MkDocs/Stripe/Zendesk
+    const vendors = detectTechnologies({
+      url: 'https://app.example.com/',
+      headers: { 'x-stripe-proxy-response': 'upstream' },
+      html: '<head><link data-remix-managed-head="true" /><script>_paq.push(["trackPageView"]); window.intercomSettings = {}; drift.load("abc");</script></head>',
+      scripts: [
+        'https://www.zndsk.com/hub.html',
+        'https://app.example.com/assets/three.module.@abc.js',
+      ],
+      stylesheets: ['https://app.example.com/assets/_mkdocstrings.css'],
+      js: { plausible: true },
+    })
+    const vNames = vendors.technologies.map((t) => t.name)
+    expect(vNames).toEqual(
+      expect.arrayContaining([
+        'Stripe',
+        'Remix',
+        'Matomo',
+        'Intercom',
+        'Drift',
+        'Zendesk',
+        'Three.js',
+        'MkDocs',
+        'Plausible',
+      ]),
+    )
+  })
+
+  it('prevents false positives on generic markers, third-party proxies, prose links, and devtool globals', () => {
+    const clean = detectTechnologies({
+      url: 'https://clean.example.com/',
+      headers: {
+        'x-turbo-charged-by': 'LiteSpeed',
+      },
+      html: '<main class="tracking-tight"><a href="https://news.blogspot.com/post">Blog</a><a href="https://bugs.example.org/show_bug.cgi?id=1">Bug</a></main>',
+      requests: [
+        'https://res.cloudinary.com/demo/image/fetch/https://blog.example.com/wp-content/uploads/hero.png',
+      ],
+      dom: [{ selector: '[data-theme] .btn, .drawer-toggle', exists: true }],
+      js: {
+        CookieControl: true,
+        __REDUX_DEVTOOLS_EXTENSION__: true,
+      },
+    })
+    const names = clean.technologies.map((t) => t.name)
+    expect(names).toContain('LiteSpeed')
+    expect(names).not.toContain('WordPress')
+    expect(names).not.toContain('WordPress Stack')
+    expect(names).not.toContain('Namecheap Hosting')
+    expect(names).not.toContain('Blogger')
+    expect(names).not.toContain('Bugzilla')
+    expect(names).not.toContain('daisyUI')
+    expect(names).not.toContain('Tailwind CSS')
+    expect(names).not.toContain('Civic Cookie Control')
+  })
 })

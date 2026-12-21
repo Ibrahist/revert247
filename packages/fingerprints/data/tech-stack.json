@@ -55,7 +55,11 @@
       "icon": "wordpress.svg",
       "html": ["/wp-content/themes/"],
       "implies": ["WordPress", "PHP"],
-      "scripts": ["/wp-content/", "/wp-includes/"]
+      "scripts": [
+        "^https?://[^/]+(?:/[a-z]{2}(?:-[a-z]{2})?)?/wp-content/",
+        "/wp-content/(?:themes|plugins)/",
+        "/wp-includes/"
+      ]
     },
     {
       "name": "Shopify Storefront",

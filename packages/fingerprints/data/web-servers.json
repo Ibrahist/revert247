@@ -8,8 +8,9 @@
       "website": "https://openresty.org",
       "icon": "openresty.svg",
       "headers": {
-        "server": ["^openresty(?:/([\\d.]+))?\\;version:\\1"]
-      }
+        "server": ["\\bopenresty(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["<center>openresty(?:/([\\d.]+))?</center>\\;version:\\1"]
     },
     {
       "name": "Tengine",
@@ -17,8 +18,9 @@
       "website": "https://tengine.taobao.org",
       "icon": "tengine.svg",
       "headers": {
-        "server": ["^Tengine(?:/([\\d.]+))?\\;version:\\1"]
-      }
+        "server": ["\\bTengine(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["Powered by Tengine"]
     },
     {
       "name": "Traefik",
@@ -26,7 +28,7 @@
       "website": "https://traefik.io",
       "icon": "traefik.svg",
       "headers": {
-        "server": ["^Traefik"],
+        "server": ["\\bTraefik\\b"],
         "x-traefik-": ""
       },
       "implies": ["Go"]
@@ -37,8 +39,11 @@
       "website": "https://www.haproxy.org",
       "icon": "haproxy.svg",
       "headers": {
-        "server": ["^HAProxy"],
+        "server": ["\\bHAProxy\\b"],
         "x-haproxy-": ""
+      },
+      "cookies": {
+        "SERVERID": "\\;confidence:30"
       }
     },
     {
@@ -47,8 +52,12 @@
       "website": "https://tomcat.apache.org",
       "icon": "tomcat.svg",
       "headers": {
-        "server": ["Apache-Coyote", "Apache Tomcat(?:/([\\d.]+))?\\;version:\\1"]
+        "server": [
+          "Apache-Coyote(?:/([\\d.]+))?\\;version:\\1",
+          "Apache Tomcat(?:/([\\d.]+))?\\;version:\\1"
+        ]
       },
+      "html": ["<h3>Apache Tomcat(?:/([\\d.]+))?</h3>\\;version:\\1"],
       "implies": ["Java"]
     },
     {
@@ -57,7 +66,7 @@
       "website": "https://gunicorn.org",
       "icon": "gunicorn.svg",
       "headers": {
-        "server": ["^gunicorn(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bgunicorn(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Python"]
     },
@@ -67,7 +76,7 @@
       "website": "https://www.uvicorn.org",
       "icon": "uvicorn.svg",
       "headers": {
-        "server": ["^uvicorn$"]
+        "server": ["\\buvicorn(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Python"]
     },
@@ -77,7 +86,7 @@
       "website": "https://puma.io",
       "icon": "puma.svg",
       "headers": {
-        "server": ["^Puma"]
+        "server": ["\\bPuma(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Ruby"]
     },
@@ -88,7 +97,7 @@
       "icon": "passenger.svg",
       "headers": {
         "server": ["Phusion Passenger(?:/([\\d.]+))?\\;version:\\1"],
-        "x-powered-by": ["Phusion Passenger"]
+        "x-powered-by": ["Phusion Passenger(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Ruby"]
     },
@@ -98,8 +107,9 @@
       "website": "https://www.lighttpd.net",
       "icon": "lighttpd.svg",
       "headers": {
-        "server": ["^lighttpd(?:/([\\d.]+))?\\;version:\\1"]
-      }
+        "server": ["\\blighttpd(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["<address>lighttpd(?:/([\\d.]+))?</address>\\;version:\\1"]
     },
     {
       "name": "Eclipse Jetty",
@@ -107,8 +117,9 @@
       "website": "https://eclipse.dev/jetty/",
       "icon": "jetty.svg",
       "headers": {
-        "server": ["Jetty\\(([\\d.]+)\\)\\;version:\\1"]
+        "server": ["Jetty\\(([\\d.]+)\\)\\;version:\\1", "\\bJetty(?:/([\\d.]+))?\\;version:\\1"]
       },
+      "html": ["Powered by Jetty://"],
       "implies": ["Java"]
     },
     {
@@ -117,7 +128,7 @@
       "website": "https://cherokee-project.com",
       "icon": "cherokee.svg",
       "headers": {
-        "server": ["^Cherokee(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bCherokee(?:/([\\d.]+))?\\;version:\\1"]
       }
     },
     {
@@ -126,8 +137,10 @@
       "website": "https://varnish-cache.org",
       "icon": "varnish.svg",
       "headers": {
-        "via": ["varnish"],
-        "x-varnish": ""
+        "server": ["\\bVarnish(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["\\bvarnish(?:/([\\d.]+))?\\;version:\\1"],
+        "x-varnish": "",
+        "server-timing": ["cache;\\s*desc=\"hit-front\""]
       }
     },
     {
@@ -136,7 +149,7 @@
       "website": "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel",
       "icon": "kestrel.svg",
       "headers": {
-        "server": ["^Kestrel$"]
+        "server": ["\\bKestrel\\b"]
       },
       "implies": [".NET", "C#"]
     },
@@ -146,7 +159,7 @@
       "website": "https://unit.nginx.org",
       "icon": "nginx-unit.svg",
       "headers": {
-        "server": ["^Unit/([\\d.]+)\\;version:\\1"]
+        "server": ["\\bUnit/([\\d.]+)\\;version:\\1"]
       }
     },
     {
@@ -155,7 +168,7 @@
       "website": "https://ninenines.eu",
       "icon": "cowboy.svg",
       "headers": {
-        "server": ["^Cowboy(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bCowboy(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Erlang"]
     },
@@ -165,7 +178,7 @@
       "website": "https://www.tornadoweb.org",
       "icon": "tornado.svg",
       "headers": {
-        "server": ["^TornadoServer(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bTornadoServer(?:/([\\d.]+))?\\;version:\\1"]
       },
       "implies": ["Python"]
     },
@@ -185,7 +198,7 @@
       "website": "https://docs.pylonsproject.org/projects/waitress/",
       "icon": "waitress.svg",
       "headers": {
-        "server": ["^waitress$"]
+        "server": ["\\bwaitress\\b"]
       },
       "implies": ["Python"]
     },
@@ -195,8 +208,9 @@
       "website": "https://werkzeug.palletsprojects.com",
       "icon": "werkzeug.svg",
       "headers": {
-        "server": ["Werkzeug(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bWerkzeug(?:/([\\d.]+))?\\;version:\\1"]
       },
+      "html": ["Werkzeug Debugger"],
       "implies": ["Python"]
     }
   ]

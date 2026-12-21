@@ -9,8 +9,9 @@
       "icon": "ubuntu.svg",
       "headers": {
         "server": ["\\bUbuntu\\b"],
-        "x-powered-by": ["\\bUbuntu\\b", "Ubuntu"]
-      }
+        "x-powered-by": ["\\bUbuntu\\b"]
+      },
+      "html": ["<address>Apache/[\\d.]+ \\(Ubuntu\\)"]
     },
     {
       "name": "Debian",
@@ -19,8 +20,9 @@
       "icon": "debian.svg",
       "headers": {
         "server": ["\\bDebian\\b"],
-        "x-powered-by": ["\\bDebian\\b", "Debian"]
-      }
+        "x-powered-by": ["\\bDebian\\b"]
+      },
+      "html": ["<address>Apache/[\\d.]+ \\(Debian\\)"]
     },
     {
       "name": "CentOS",
@@ -30,7 +32,8 @@
       "headers": {
         "server": ["\\bCentOS\\b"],
         "x-powered-by": ["\\bCentOS\\b"]
-      }
+      },
+      "html": ["<address>Apache/[\\d.]+ \\(CentOS\\)"]
     },
     {
       "name": "Red Hat Enterprise Linux",
@@ -40,7 +43,8 @@
       "headers": {
         "server": ["Red Hat", "\\bRHEL\\b"],
         "x-powered-by": ["Red Hat", "\\bRHEL\\b"]
-      }
+      },
+      "html": ["<address>Apache/[\\d.]+ \\(Red Hat"]
     },
     {
       "name": "AlmaLinux",
@@ -93,7 +97,9 @@
       "website": "https://www.freebsd.org",
       "icon": "freebsd.svg",
       "headers": {
-        "server": ["\\bFreeBSD\\b"]
+        "server": ["\\bFreeBSD\\b"],
+        "via": ["\\bFreeBSD\\b"],
+        "x-powered-by": ["\\bFreeBSD\\b"]
       }
     },
     {
@@ -102,7 +108,8 @@
       "website": "https://www.openbsd.org",
       "icon": "openbsd.svg",
       "headers": {
-        "server": ["\\bOpenBSD\\b"]
+        "server": ["\\bOpenBSD\\b"],
+        "via": ["\\bOpenBSD\\b"]
       }
     },
     {
@@ -113,6 +120,9 @@
       "headers": {
         "server": ["\\bWin(?:32|64)\\b", "Microsoft-IIS", "Microsoft-HTTPAPI"],
         "x-powered-by": ["ASP\\.NET"]
+      },
+      "cookies": {
+        "ASP.NET_SessionId": ""
       }
     },
     {

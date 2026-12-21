@@ -56,7 +56,13 @@
       "meta": {
         "generator": ["^mkdocs-([\\d.]+)\\;version:\\1", "^MkDocs"]
       },
-      "html": ["mkdocs-material", "data-md-component=\"header\""],
+      "scripts": ["/assets/_mkdocstrings\\.css"],
+      "html": [
+        "mkdocs-material",
+        "data-md-component=\"header\"",
+        "Built with\\s+<a[^>]+mkdocs\\.org",
+        "var\\s+mkdocs_page_name\\s*="
+      ],
       "implies": ["Python"],
       "dom": {
         ".md-header, .md-main": {
@@ -85,7 +91,8 @@
       "icon": "zola.svg",
       "meta": {
         "generator": ["^Zola(?:\\s+([\\d.]+))?\\;version:\\1"]
-      }
+      },
+      "html": ["class=\"[^\"]*zola-anchor"]
     },
     {
       "name": "Nextra",
@@ -119,6 +126,7 @@
       "meta": {
         "generator": ["^Gridsome(?:\\s+v?([\\d.]+))?\\;version:\\1"]
       },
+      "html": ["id=\"app\"\\s+data-server-rendered=\"true\""],
       "implies": ["Vue.js"]
     },
     {
@@ -128,7 +136,8 @@
       "icon": "publii.svg",
       "meta": {
         "generator": ["^Publii"]
-      }
+      },
+      "html": ["publii-theme"]
     },
     {
       "name": "Lume",
@@ -137,7 +146,8 @@
       "icon": "lume.svg",
       "meta": {
         "generator": ["^Lume(?:\\s+v?([\\d.]+))?\\;version:\\1"]
-      }
+      },
+      "html": ["data-lume-"]
     },
     {
       "name": "Nikola",
@@ -147,6 +157,7 @@
       "meta": {
         "generator": ["^Nikola"]
       },
+      "html": ["Powered by <a[^>]+getnikola\\.com"],
       "implies": ["Python"]
     },
     {
@@ -156,7 +167,8 @@
       "icon": "antora.svg",
       "meta": {
         "generator": ["^Antora"]
-      }
+      },
+      "html": ["data-antora-", "class=\"[^\"]*nav-panel-explore"]
     },
     {
       "name": "GitBook",

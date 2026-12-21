@@ -12,8 +12,11 @@
         "x-vercel-cache": "",
         "server": ["^Vercel$"]
       },
+      "cookies": {
+        "_vercel_jwt": ""
+      },
       "url": ["\\.vercel\\.app$"],
-      "scripts": ["/_vercel/insights/", "/_vercel/speed-insights/"]
+      "scripts": ["/_vercel/insights/", "/_vercel/speed-insights/", "\\.vercel-storage\\.com/"]
     },
     {
       "name": "Netlify",
@@ -119,6 +122,9 @@
         "x-wpe-request-id": "",
         "x-cache": ["WP Engine"]
       },
+      "cookies": {
+        "wpe_country": ""
+      },
       "implies": ["WordPress"]
     },
     {
@@ -130,7 +136,8 @@
         "x-kinsta-cache": "",
         "ki-cache-type": "",
         "ki-edge": ""
-      }
+      },
+      "url": ["\\.kinsta\\.cloud$"]
     },
     {
       "name": "Platform.sh",

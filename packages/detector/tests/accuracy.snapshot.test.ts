@@ -40,53 +40,12 @@ const corpus = JSON.parse(readFileSync(corpusPath, 'utf-8')) as CorpusFile
  * Temporary baseline gaps recorded before signal/fingerprint/engine improvements.
  * Cleared as each fix lands so CI enforces zero regressions.
  */
-const KNOWN_BASELINE_MISSES: Record<string, string[]> = {
-  'acquia-com': ['Cloudflare Workers'],
-  'akamai-com': ['Akamai Cache'],
-  'atlassian-com': ['Segment'],
-  'calendly-com': ['Segment'],
-  'cloud-google-com': ['Google Cloud Platform'],
-  'cloudflare-com': ['Cloudflare Workers'],
-  'community-nodebb-org': ['Express'],
-  'developers-cloudflare-com': ['Cloudflare Workers'],
-  'dotnet-microsoft-com': ['Azure App Service'],
-  'freebsd-org': ['FreeBSD'],
-  'hubspot-com': ['Cloudflare Workers'],
-  'iis-net': ['Microsoft IIS'],
-  'intercom-com': ['Google Cloud Storage'],
-  'learn-microsoft-com': ['Akamai Cache'],
-  'litespeedtech-com': ['LiteSpeed Cache'],
-  'livechat-com': ['Akamai Cache'],
-  'mkdocs-org': ['MkDocs', 'Python'],
-  'oracle-com': ['Akamai Cache'],
-  'plausible-io': ['Caddy', 'Go'],
-  'pypi-org': ['Varnish'],
-  'remix-run': ['Remix', 'Three.js'],
-  'render-com': ['Amazon S3'],
-  'salesforce-com': ['Akamai Cache'],
-  'shopify-com': ['Google Cloud Platform'],
-  'sphinx-doc-org': ['Nginx'],
-  'stripe-com': ['Stripe'],
-  'theguardian-com': ['Fastly'],
-  'typeform-com': ['Segment'],
-  'wikipedia-org': ['Varnish', 'Apache Traffic Server', 'PHP'],
-  'zendesk-com': ['Express', 'Zendesk'],
-}
+const KNOWN_BASELINE_MISSES: Record<string, string[]> = {}
 
 const KNOWN_BASELINE_FPS: Record<string, string[]> = {
   'acquia-com': ['Fastly', 'Fastly Cache'],
-  'bunny-net': ['Civic Cookie Control'],
-  'cloud-google-com': ['Blogger'],
-  'community-nodebb-org': ['Tailwind CSS'],
   'digitalocean-com': ['Django', 'Python'],
-  'dotnet-microsoft-com': ['daisyUI', 'Tailwind CSS'],
-  'elementor-com': ['Civic Cookie Control'],
   'fly-io': ['Laravel', 'PHP'],
-  'meta-discourse-org': ['Bugzilla', 'Perl'],
-  'postgresql-org': ['daisyUI', 'Tailwind CSS'],
-  'tidio-com': ['Civic Cookie Control'],
-  'ubuntu-com': ['WordPress', 'PHP', 'WordPress Stack'],
-  'wpbeginner-com': ['Namecheap Hosting'],
 }
 
 describe('Accuracy corpus snapshot regression suite', () => {

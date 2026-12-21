@@ -8,10 +8,12 @@
       "website": "https://www.cloudflare.com",
       "icon": "cloudflare.svg",
       "headers": {
-        "server": ["^cloudflare$"],
+        "server": ["^cloudflare(?:-nginx)?$"],
         "cf-ray": "",
         "cf-cache-status": "",
-        "cf-": ""
+        "cf-": "",
+        "server-timing": ["\\bcfEdge;dur=", "\\bcfCacheStatus;"],
+        "nel": ["\"cf-nel\""]
       },
       "cookies": {
         "__cf_bm": "",
@@ -29,7 +31,9 @@
         "x-served-by": ["cache-"],
         "fastly-restarts": "",
         "x-fastly-request-id": "",
-        "fastly-": ""
+        "x-fastly-cache-status": "",
+        "fastly-": "",
+        "x-timer": ["^S\\d+\\.\\d+,VS\\d+,VE\\d+"]
       },
       "scripts": ["\\.fastly\\.net/", "\\.fastlylb\\.net/"]
     },
@@ -42,7 +46,8 @@
         "server": ["^CloudFront$"],
         "x-amz-cf-id": "",
         "x-amz-cf-pop": "",
-        "via": ["CloudFront"]
+        "via": ["CloudFront"],
+        "x-cache": ["from cloudfront"]
       },
       "scripts": ["\\.cloudfront\\.net/"],
       "implies": ["Amazon Web Services"]
@@ -71,7 +76,13 @@
       "headers": {
         "server": ["AkamaiGHost"],
         "x-akamai-transformed": "",
-        "akamai-grn": ""
+        "akamai-grn": "",
+        "akamai-cache-status": "",
+        "akamai-request-bc": "",
+        "server-timing": ["\\bak_p;\\s*desc="]
+      },
+      "cookies": {
+        "AKA_A2": ""
       },
       "scripts": [
         "\\.akamaized\\.net/",
@@ -95,7 +106,8 @@
       "icon": "bunnycdn.svg",
       "headers": {
         "server": ["^BunnyCDN"],
-        "cdn-pullzone": ""
+        "cdn-pullzone": "",
+        "cdn-proxyver": ""
       },
       "scripts": ["\\.b-cdn\\.net/"]
     },
@@ -126,7 +138,8 @@
       "icon": "netlify.svg",
       "headers": {
         "server": ["^Netlify$"],
-        "x-nf-request-id": ""
+        "x-nf-request-id": "",
+        "cache-status": ["Netlify Edge"]
       },
       "scripts": ["\\.netlify\\.app/", "\\.netlify\\.com/"]
     },
@@ -140,7 +153,15 @@
         "x-vercel-id": "",
         "x-vercel-cache": ""
       },
-      "scripts": ["\\.vercel-insights\\.com/", "\\.vercel-scripts\\.com/", "/_vercel/"]
+      "cookies": {
+        "_vercel_jwt": ""
+      },
+      "scripts": [
+        "\\.vercel-insights\\.com/",
+        "\\.vercel-scripts\\.com/",
+        "\\.vercel-storage\\.com/",
+        "/_vercel/"
+      ]
     },
     {
       "name": "Imperva",
@@ -191,7 +212,7 @@
         "x-azure-ref": "",
         "x-msedge-ref": ""
       },
-      "scripts": ["\\.azureedge\\.net/", "\\.azurefd\\.net/"],
+      "scripts": ["\\.azureedge\\.net/", "\\.azurefd\\.net/", "\\.msecnd\\.net/"],
       "implies": ["Microsoft Azure"]
     }
   ]

@@ -10,11 +10,17 @@
       "meta": {
         "generator": ["^WordPress(?:\\s+([\\d.]+))?\\;version:\\1"]
       },
-      "html": ["/wp-content/", "/wp-includes/"],
-      "scripts": ["/wp-content/", "/wp-includes/"],
+      "html": ["/wp-content/(?:themes|plugins)/", "/wp-includes/"],
+      "scripts": [
+        "wp-includes/js/[^\"'\\s?]+\\?ver=([\\d.]+)\\;version:\\1",
+        "^https?://[^/]+(?:/[a-z]{2}(?:-[a-z]{2})?)?/wp-content/",
+        "/wp-content/(?:themes|plugins)/",
+        "/wp-includes/"
+      ],
       "headers": {
         "x-pingback": ["xmlrpc\\.php"],
-        "link": ["api\\.w\\.org"]
+        "link": ["api\\.w\\.org"],
+        "x-powered-by": ["WordPress VIP"]
       },
       "cookies": {
         "wordpress_logged_in_": "",
@@ -23,7 +29,7 @@
       "implies": ["PHP"],
       "css": ["--wp--preset--"],
       "dom": {
-        "link[href*=\"/wp-content/\"], img[src*=\"/wp-content/\"]": {
+        "link[href*=\"/wp-content/themes/\"], link[href*=\"/wp-content/plugins/\"], script[src*=\"/wp-includes/\"]": {
           "exists": ""
         }
       }

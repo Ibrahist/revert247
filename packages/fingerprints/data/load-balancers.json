@@ -7,6 +7,9 @@
       "categories": ["load-balancers"],
       "website": "https://www.cloudflare.com/application-services/products/load-balancing/",
       "icon": "cloudflare.svg",
+      "headers": {
+        "cf-lb-": ""
+      },
       "cookies": {
         "__cflb": ""
       },
@@ -17,6 +20,9 @@
       "categories": ["load-balancers"],
       "website": "https://aws.amazon.com/elasticloadbalancing/classic-load-balancer/",
       "icon": "aws.svg",
+      "headers": {
+        "server": ["^awselb/1\\.0"]
+      },
       "cookies": {
         "AWSELB": "",
         "AWSELBCORS": ""
@@ -28,6 +34,9 @@
       "categories": ["load-balancers"],
       "website": "https://azure.microsoft.com/products/application-gateway/",
       "icon": "azure.svg",
+      "headers": {
+        "x-appgw-trace-id": ""
+      },
       "cookies": {
         "ApplicationGatewayAffinity": "",
         "ApplicationGatewayAffinityCORS": ""

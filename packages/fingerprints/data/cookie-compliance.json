@@ -124,7 +124,7 @@
       },
       "html": ["id=\"ccc-module\"", "id=\"ccc-notify\""],
       "js": {
-        "CookieControl": ""
+        "CookieControl.load": ""
       }
     },
     {

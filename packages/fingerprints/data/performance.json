@@ -45,7 +45,8 @@
       "website": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
       "icon": "litespeed-cache.svg",
       "headers": {
-        "x-litespeed-cache": ""
+        "x-litespeed-cache": "",
+        "x-lsadc-cache": ""
       },
       "html": ["<!-- Page optimized by LiteSpeed Cache"],
       "implies": ["LiteSpeed"],

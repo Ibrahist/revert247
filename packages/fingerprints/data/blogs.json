@@ -10,7 +10,7 @@
       "meta": {
         "generator": ["^Blogger$"]
       },
-      "html": ["\\.blogspot\\.com/", "b:skin"],
+      "html": ["<b:skin", "blogger\\.com/static/v1/"],
       "url": ["\\.blogspot\\.com$"]
     },
     {

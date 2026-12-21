@@ -12,9 +12,15 @@
         "x-amz-id-2": "",
         "x-amz-cf-id": "",
         "x-amz-cf-pop": "",
+        "x-amz-version-id": "",
+        "x-amz-server-side-encryption": "",
         "x-amzn-requestid": "",
         "x-amzn-trace-id": "",
         "server": ["^AmazonS3$", "^awselb/"]
+      },
+      "cookies": {
+        "AWSALB": "",
+        "AWSALBCORS": ""
       },
       "scripts": ["\\.amazonaws\\.com/", "\\.cloudfront\\.net/"],
       "url": ["\\.amazonaws\\.com$", "\\.cloudfront\\.net$"]
@@ -30,7 +36,11 @@
         "x-msedge-ref": "",
         "x-ms-version": ""
       },
-      "scripts": ["\\.blob\\.core\\.windows\\.net/", "\\.azureedge\\.net/"],
+      "cookies": {
+        "ARRAffinity": "",
+        "TiPMix": ""
+      },
+      "scripts": ["\\.blob\\.core\\.windows\\.net/", "\\.azureedge\\.net/", "\\.azurefd\\.net/"],
       "url": ["\\.azurewebsites\\.net$", "\\.cloudapp\\.azure\\.com$"]
     },
     {
@@ -43,7 +53,9 @@
         "x-goog-generation": "",
         "x-goog-storage-class": "",
         "x-guploader-uploadid": "",
-        "server": ["^Google Frontend$"]
+        "x-dc": ["^gcp-"],
+        "via": ["1\\.1 google"],
+        "server": ["^Google Frontend$", "^ESF$"]
       },
       "scripts": ["storage\\.googleapis\\.com/"]
     },
@@ -66,7 +78,11 @@
       "headers": {
         "opc-request-id": "",
         "x-oracle-": ""
-      }
+      },
+      "cookies": {
+        "OCI-LB": ""
+      },
+      "scripts": ["\\.oraclecloud\\.com/"]
     },
     {
       "name": "IBM Cloud",
@@ -76,7 +92,8 @@
       "headers": {
         "x-global-transaction-id": "",
         "server": ["^IBM_HTTP_Server"]
-      }
+      },
+      "scripts": ["\\.bluemix\\.net/", "\\.cloud\\.ibm\\.com/"]
     },
     {
       "name": "Alibaba Cloud",

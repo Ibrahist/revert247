@@ -8,9 +8,11 @@
       "website": "https://www.squid-cache.org",
       "icon": "squid.svg",
       "headers": {
-        "server": ["^squid(?:/([\\d.]+))?\\;version:\\1"],
+        "server": ["\\bsquid(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["\\bsquid(?:/([\\d.]+))?\\;version:\\1"],
         "x-squid-error": ""
-      }
+      },
+      "html": ["Generated [^<]+ \\(squid(?:/([\\d.]+))?\\)\\;version:\\1"]
     },
     {
       "name": "Apache Traffic Server",
@@ -18,8 +20,10 @@
       "website": "https://trafficserver.apache.org",
       "icon": "ats.svg",
       "headers": {
-        "server": ["^ATS(?:/([\\d.]+))?\\;version:\\1"],
-        "via": ["ApacheTrafficServer"]
+        "server": ["\\bATS(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["ApacheTrafficServer", "\\bATS(?:/([\\d.]+))?\\;version:\\1"],
+        "x-cache": ["^cp\\d+\\s+(?:hit|miss|pass)\\;confidence:40"],
+        "x-cache-status": ["^(?:hit|miss|pass)-(?:front|local|int)$\\;confidence:40"]
       }
     },
     {
@@ -28,8 +32,10 @@
       "website": "https://konghq.com",
       "icon": "kong.svg",
       "headers": {
-        "server": ["^kong(?:/([\\d.]+))?\\;version:\\1"],
+        "server": ["\\bkong(?:/([\\d.]+))?\\;version:\\1"],
         "x-kong-proxy-latency": "",
+        "x-kong-upstream-latency": "",
+        "x-kong-request-id": "",
         "via": ["kong/"]
       }
     },
@@ -50,7 +56,8 @@
       "website": "https://www.bunkerweb.io",
       "icon": "bunkerweb.svg",
       "headers": {
-        "server": ["^BunkerWeb"]
+        "server": ["\\bBunkerWeb(?:/([\\d.]+))?\\;version:\\1"],
+        "x-bunkerweb-": ""
       },
       "implies": ["Nginx"]
     },
@@ -108,7 +115,8 @@
       "website": "https://github.com/cloudflare/pingora",
       "icon": "pingora.svg",
       "headers": {
-        "server": ["^Pingora"]
+        "server": ["\\bPingora(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["\\bPingora\\b"]
       },
       "implies": ["Rust"]
     },
@@ -143,7 +151,8 @@
       "website": "https://apisix.apache.org",
       "icon": "apisix.svg",
       "headers": {
-        "server": ["^APISIX(?:/([\\d.]+))?\\;version:\\1"]
+        "server": ["\\bAPISIX(?:/([\\d.]+))?\\;version:\\1"],
+        "x-apisix-": ""
       }
     },
     {

@@ -31,7 +31,8 @@
       "scripts": ["googletagmanager\\.com/gtm\\.js"],
       "html": ["googletagmanager\\.com/ns\\.html"],
       "js": {
-        "google_tag_manager": ""
+        "google_tag_manager": "",
+        "dataLayer": "\\;confidence:35"
       }
     },
     {
@@ -40,6 +41,7 @@
       "website": "https://plausible.io",
       "icon": "plausible.svg",
       "scripts": ["plausible\\.io/js/"],
+      "html": ["plausible\\.io/js/"],
       "js": {
         "plausible": ""
       },
@@ -55,6 +57,7 @@
       "website": "https://matomo.org",
       "icon": "matomo.svg",
       "scripts": ["/matomo\\.js", "/piwik\\.js", "matomo\\.php"],
+      "html": ["_paq\\.push\\("],
       "cookies": {
         "_pk_id.": "",
         "_pk_ses.": ""
@@ -112,6 +115,10 @@
       "website": "https://segment.com",
       "icon": "segment.svg",
       "scripts": ["cdn\\.segment\\.com/analytics\\.js", "api\\.segment\\.io/"],
+      "cookies": {
+        "ajs_anonymous_id": "",
+        "ajs_user_id": ""
+      },
       "js": {
         "analytics.identify": ""
       }

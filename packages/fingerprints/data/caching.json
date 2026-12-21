@@ -8,7 +8,12 @@
       "website": "https://developers.cloudflare.com/cache/",
       "icon": "cloudflare.svg",
       "headers": {
-        "cf-cache-status": ["^(?:HIT|MISS|EXPIRED|STALE|REVALIDATED|DYNAMIC|BYPASS)$"]
+        "cf-cache-status": [
+          "^(?:HIT|MISS|EXPIRED|STALE|REVALIDATED|DYNAMIC|BYPASS|UPDATING|NONE)$"
+        ],
+        "server-timing": [
+          "cfCacheStatus;\\s*desc=\"?(?:HIT|MISS|EXPIRED|STALE|REVALIDATED|DYNAMIC|BYPASS)"
+        ]
       },
       "implies": ["Cloudflare"]
     },
@@ -94,7 +99,7 @@
       "website": "https://aws.amazon.com/cloudfront/",
       "icon": "cloudfront.svg",
       "headers": {
-        "x-cache": ["(?:Hit|Miss|RefreshHit) from cloudfront"]
+        "x-cache": ["(?:Hit|Miss|RefreshHit|Error|LambdaGeneratedResponse) from cloudfront"]
       },
       "implies": ["Amazon CloudFront"]
     },
@@ -104,8 +109,10 @@
       "website": "https://www.fastly.com",
       "icon": "fastly.svg",
       "headers": {
-        "x-cache-hits": ["^\\d+"],
-        "x-served-by": ["cache-"]
+        "x-served-by": ["cache-"],
+        "x-fastly-cache-status": "",
+        "x-fastly-request-id": "\\;confidence:40",
+        "x-cache-hits": ["^\\d+\\;confidence:30"]
       },
       "implies": ["Fastly"]
     },
@@ -116,7 +123,13 @@
       "icon": "akamai.svg",
       "headers": {
         "x-cache": ["TCP_(?:HIT|MEM_HIT|MISS|REFRESH_HIT) from a"],
-        "x-akamai-cache": ""
+        "x-akamai-cache": "",
+        "akamai-cache-status": ["(?:Hit|Miss|NotCacheable|RefreshHit)"],
+        "server-timing": [
+          "cdn-cache;\\s*desc=(?:HIT|MISS)\\;confidence:40",
+          "ak_p;\\s*desc=\\;confidence:35"
+        ],
+        "x-akamai-transformed": "\\;confidence:35"
       },
       "implies": ["Akamai"]
     },
@@ -126,7 +139,7 @@
       "website": "https://azure.microsoft.com/products/frontdoor",
       "icon": "azure-cdn.svg",
       "headers": {
-        "x-cache": ["^CONFIG_NOCACHE$|^TCP_HIT$|^TCP_REMOTE_HIT$"]
+        "x-cache": ["^(?:CONFIG_NOCACHE|TCP_HIT|TCP_REMOTE_HIT|TCP_MISS|PRIVATE_NOSTORE)$"]
       },
       "implies": ["Azure Front Door"]
     },
@@ -137,7 +150,8 @@
       "icon": "pantheon.svg",
       "headers": {
         "x-pantheon-styx-hostname": "",
-        "x-styx-req-id": ""
+        "x-styx-req-id": "",
+        "surrogate-key": ["pantheon"]
       }
     },
     {
@@ -146,7 +160,9 @@
       "website": "https://kinsta.com",
       "icon": "kinsta.svg",
       "headers": {
-        "x-kinsta-cache": ["^(?:HIT|MISS|BYPASS)$"]
+        "x-kinsta-cache": ["^(?:HIT|MISS|BYPASS)$"],
+        "ki-cache-type": "",
+        "ki-edge": ""
       }
     },
     {
@@ -156,7 +172,9 @@
       "icon": "wpengine.svg",
       "headers": {
         "x-powered-by": ["WP Engine"],
-        "wpe-backend": ""
+        "wpe-backend": "",
+        "x-wpe-request-id": "",
+        "x-cache": ["WP Engine"]
       }
     },
     {
@@ -165,7 +183,7 @@
       "website": "https://vercel.com/docs/edge-network/caching",
       "icon": "vercel.svg",
       "headers": {
-        "x-vercel-cache": ["^(?:HIT|MISS|STALE|PRERENDER|REVALIDATED)$"]
+        "x-vercel-cache": ["^(?:HIT|MISS|STALE|PRERENDER|REVALIDATED|BYPASS)$"]
       },
       "implies": ["Vercel"]
     }

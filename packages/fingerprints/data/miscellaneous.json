@@ -8,8 +8,10 @@
       "website": "https://nginx.org",
       "icon": "nginx.svg",
       "headers": {
-        "server": ["^nginx(?:/([\\d.]+))?\\;version:\\1"]
-      }
+        "server": ["\\bnginx(?:/([\\d.]+))?\\;version:\\1"],
+        "x-served": ["\\bNginx\\b"]
+      },
+      "html": ["<center>nginx(?:/([\\d.]+))?</center>\\;version:\\1"]
     },
     {
       "name": "Apache HTTP Server",
@@ -17,8 +19,9 @@
       "website": "https://httpd.apache.org",
       "icon": "apache.svg",
       "headers": {
-        "server": ["^Apache(?:/([\\d.]+))?\\;version:\\1"]
-      }
+        "server": ["\\bApache(?:/([\\d.]+))?(?:\\s|$|\\()\\;version:\\1"]
+      },
+      "html": ["<address>Apache(?:/([\\d.]+))?\\s+Server\\;version:\\1"]
     },
     {
       "name": "LiteSpeed",
@@ -26,8 +29,10 @@
       "website": "https://www.litespeedtech.com",
       "icon": "litespeed.svg",
       "headers": {
-        "server": ["^LiteSpeed$"],
-        "x-litespeed-cache": ""
+        "server": ["\\b(?:Open)?LiteSpeed(?:/([\\d.]+))?\\;version:\\1"],
+        "x-litespeed-cache": "",
+        "x-lsadc-cache": "",
+        "x-turbo-charged-by": ["LiteSpeed"]
       }
     },
     {
@@ -36,7 +41,8 @@
       "website": "https://caddyserver.com",
       "icon": "caddy.svg",
       "headers": {
-        "server": ["^Caddy$"]
+        "server": ["\\bCaddy(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["\\bCaddy\\b"]
       },
       "implies": ["Go"]
     },
@@ -46,7 +52,9 @@
       "website": "https://www.iis.net",
       "icon": "iis.svg",
       "headers": {
-        "server": ["Microsoft-IIS/([\\d.]+)\\;version:\\1"]
+        "server": ["Microsoft-IIS(?:/([\\d.]+))?\\;version:\\1"],
+        "x-aspnet-version": ["^([\\d.]+)\\;confidence:40"],
+        "x-aspnetmvc-version": ["^([\\d.]+)\\;confidence:40"]
       }
     },
     {
@@ -55,7 +63,7 @@
       "website": "https://www.envoyproxy.io",
       "icon": "envoy.svg",
       "headers": {
-        "server": ["^envoy$"],
+        "server": ["(?:^|\\b|-)envoy(?:/([\\d.]+))?\\;version:\\1"],
         "x-envoy-upstream-service-time": ""
       }
     },
@@ -79,7 +87,11 @@
       "website": "https://expressjs.com",
       "icon": "express.svg",
       "headers": {
-        "x-powered-by": ["^Express$"]
+        "x-powered-by": ["\\bExpress\\b"]
+      },
+      "cookies": {
+        "connect.sid": "",
+        "express.sid": ""
       },
       "implies": ["Node.js"]
     },
@@ -103,6 +115,9 @@
       "meta": {
         "csrf-param": "^authenticity_token$"
       },
+      "cookies": {
+        "_rails_session": ""
+      },
       "headers": {
         "x-runtime": "\\;confidence:40"
       },
@@ -113,10 +128,14 @@
       "categories": ["miscellaneous", "payment-processors"],
       "website": "https://stripe.com",
       "icon": "stripe.svg",
+      "headers": {
+        "x-stripe-proxy-response": ""
+      },
       "scripts": [
         "js\\.stripe\\.com/v(\\d+)/\\;version:\\1",
         "js\\.stripe\\.com/",
-        "m\\.stripe\\.network/"
+        "m\\.stripe\\.network/",
+        "\\.stripecdn\\.com/"
       ],
       "cookies": {
         "__stripe_mid": "",

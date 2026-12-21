@@ -70,10 +70,13 @@
       "website": "https://nextjs.org",
       "icon": "nextjs.svg",
       "headers": {
-        "x-powered-by": ["^Next\\.js(?:\\s+([\\d.]+))?\\;version:\\1"],
+        "x-powered-by": ["\\bNext\\.js(?:\\s+([\\d.]+))?\\;version:\\1"],
         "x-nextjs-cache": "",
         "x-nextjs-prerender": "",
         "x-nextjs-stale-time": "",
+        "x-nextjs-deployment-id": "",
+        "x-nextjs-postponed": "",
+        "x-nextjs-matched-path": "",
         "x-matched-path": ""
       },
       "meta": {
@@ -184,7 +187,17 @@
         "__reactRouterManifest": ""
       },
       "scripts": ["/__manifest\\?version="],
-      "html": ["window\\.__remixContext", "window\\.__reactRouterContext"],
+      "html": [
+        "window\\.__remixContext",
+        "window\\.__reactRouterContext",
+        "data-remix-managed-head=",
+        "data-rmx-key="
+      ],
+      "dom": {
+        "[data-remix-managed-head]": {
+          "exists": ""
+        }
+      },
       "implies": ["React", "Node.js"]
     },
     {

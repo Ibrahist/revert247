@@ -7,6 +7,13 @@
       "categories": ["marketing-automation", "form-builders"],
       "website": "https://www.hubspot.com",
       "icon": "hubspot.svg",
+      "headers": {
+        "x-hs-portal-id": "",
+        "x-hs-hub-id": ""
+      },
+      "meta": {
+        "generator": ["^HubSpot$"]
+      },
       "scripts": [
         "js\\.hs-scripts\\.com/",
         "js\\.hsforms\\.net/",
@@ -97,7 +104,11 @@
       "categories": ["marketing-automation", "live-chat"],
       "website": "https://www.intercom.com",
       "icon": "intercom.svg",
+      "headers": {
+        "x-intercom-version": ""
+      },
       "scripts": ["widget\\.intercom\\.io/widget/"],
+      "html": ["window\\.intercomSettings"],
       "cookies": {
         "intercom-id-": "",
         "intercom-session-": ""
@@ -112,11 +123,13 @@
       "website": "https://www.salesloft.com/platform/drift",
       "icon": "drift.svg",
       "scripts": ["js\\.driftt\\.com/include/"],
+      "html": ["drift\\.load\\("],
       "cookies": {
         "driftt_aid": ""
       },
       "js": {
-        "drift.load": ""
+        "drift.load": "",
+        "drift.api": ""
       }
     },
     {
@@ -137,7 +150,12 @@
       "categories": ["marketing-automation", "live-chat"],
       "website": "https://www.zendesk.com",
       "icon": "zendesk.svg",
-      "scripts": ["static\\.zdassets\\.com/ekr/snippet\\.js"],
+      "scripts": [
+        "static\\.zdassets\\.com/ekr/snippet\\.js",
+        "static\\.zdassets\\.com/",
+        "zndsk\\.com/",
+        "web-assets\\.zendesk\\.com/"
+      ],
       "cookies": {
         "__zlcmid": ""
       },

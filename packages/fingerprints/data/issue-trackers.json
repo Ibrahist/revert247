@@ -60,7 +60,8 @@
         "Bugzilla_login": "",
         "Bugzilla_logincookie": ""
       },
-      "html": ["show_bug\\.cgi", "enter_bug\\.cgi", "bugzilla_body"],
+      "url": ["show_bug\\.cgi", "enter_bug\\.cgi"],
+      "html": ["id=\"bugzilla-body\"", "class=\"[^\"]*bz_bug", "bugzilla_body"],
       "implies": ["Perl"]
     },
     {

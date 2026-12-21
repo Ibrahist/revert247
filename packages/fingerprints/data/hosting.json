@@ -24,7 +24,8 @@
         "sg-optimizer-worker": "",
         "sg-optimizer-worker-status": "",
         "sg-captcha": ""
-      }
+      },
+      "url": ["\\.sg-host\\.com$"]
     },
     {
       "name": "Bluehost",
@@ -62,9 +63,9 @@
       "website": "https://www.namecheap.com",
       "icon": "namecheap.svg",
       "headers": {
-        "x-nc-": "",
-        "x-turbo-charged-by": ["LiteSpeed"]
-      }
+        "x-nc-": ""
+      },
+      "url": ["\\.namecheaphosting\\.com$"]
     },
     {
       "name": "OVHcloud",
@@ -104,7 +105,10 @@
       "headers": {
         "server": ["^AmazonS3$"],
         "x-amz-request-id": "",
-        "x-amz-id-2": ""
+        "x-amz-id-2": "",
+        "x-amz-version-id": "",
+        "x-amz-replication-status": "",
+        "x-amz-server-side-encryption": ""
       },
       "url": ["\\.s3[.-].*\\.amazonaws\\.com"],
       "scripts": ["\\.s3\\.amazonaws\\.com/", "\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com/"],
@@ -125,8 +129,10 @@
       "icon": "gcs.svg",
       "headers": {
         "server": ["^UploadServer$"],
-        "x-goog-": ""
+        "x-goog-": "",
+        "x-sanity-storage-adapter": ["^gcs"]
       },
+      "scripts": ["storage\\.googleapis\\.com/"],
       "url": ["storage\\.googleapis\\.com"],
       "implies": ["Google Cloud Platform"]
     },
@@ -140,7 +146,9 @@
       },
       "cookies": {
         "ARRAffinity": "",
-        "ARRAffinitySameSite": ""
+        "ARRAffinitySameSite": "",
+        "TiPMix": "",
+        "x-ms-routing-name": ""
       },
       "url": ["\\.azurewebsites\\.net$"],
       "implies": ["Microsoft Azure"]
@@ -162,7 +170,9 @@
       "website": "https://workers.cloudflare.com",
       "icon": "cloudflare-workers.svg",
       "headers": {
-        "cf-worker": ""
+        "cf-worker": "",
+        "server-timing": ["\\bcfWorker;dur="],
+        "x-hs-cfworker-meta": ""
       },
       "url": ["\\.workers\\.dev$"],
       "implies": ["Cloudflare"]

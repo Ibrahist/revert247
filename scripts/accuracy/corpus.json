@@ -727,11 +727,12 @@
         "CSS Custom Properties",
         "Content Security Policy",
         "HSTS",
+        "Tailwind CSS",
         "Windows Server",
         "jQuery",
         "lazysizes"
       ],
-      "forbidden": ["Tailwind CSS", "daisyUI"]
+      "forbidden": ["daisyUI"]
     },
     {
       "id": "elementor-com",

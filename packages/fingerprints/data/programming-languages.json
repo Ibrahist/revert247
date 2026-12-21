@@ -8,11 +8,12 @@
       "website": "https://www.php.net",
       "icon": "php.svg",
       "headers": {
-        "x-powered-by": ["^PHP(?:/([\\d.]+))?\\;version:\\1"],
-        "server": ["php/([\\d.]+)\\;version:\\1"]
+        "x-powered-by": ["\\bPHP(?:/([\\d.]+))?\\;version:\\1"],
+        "server": ["\\bphp/([\\d.]+)\\;version:\\1"]
       },
       "cookies": {
-        "PHPSESSID": ""
+        "PHPSESSID": "",
+        "PHP_ENGINE": ""
       },
       "url": ["\\.php(?:\\?|$)"]
     },
@@ -23,11 +24,11 @@
       "icon": "python.svg",
       "headers": {
         "server": ["Python/([\\d.]+)\\;version:\\1", "Werkzeug", "gunicorn", "uvicorn"],
-        "x-powered-by": ["Python"]
+        "x-powered-by": ["\\bPython(?:/([\\d.]+))?\\;version:\\1", "\\bDjango\\b", "\\bFlask\\b"]
       },
       "cookies": {
-        "csrftoken": "",
-        "sessionid": ""
+        "csrftoken": "\\;confidence:50",
+        "sessionid": "\\;confidence:30"
       }
     },
     {
@@ -39,6 +40,9 @@
         "server": ["Phusion Passenger", "Puma", "WEBrick"],
         "x-powered-by": ["Phusion Passenger"],
         "x-runtime": ["^0\\.\\d{6}$\\;confidence:40"]
+      },
+      "cookies": {
+        "_rails_session": ""
       }
     },
     {
@@ -78,12 +82,15 @@
       "icon": "nodejs.svg",
       "headers": {
         "x-powered-by": [
-          "^Express\\;confidence:80",
-          "^Node\\.js",
-          "^Express",
-          "^Next\\.js",
-          "^Nuxt"
+          "\\bNode\\.js(?:/([\\d.]+))?\\;version:\\1",
+          "\\bExpress\\b\\;confidence:80",
+          "\\bNext\\.js\\b",
+          "\\bNuxt\\b"
         ]
+      },
+      "cookies": {
+        "connect.sid": "",
+        "express.sid": ""
       }
     },
     {
