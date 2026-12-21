@@ -12,7 +12,7 @@
       },
       "html": ["/wp-content/(?:themes|plugins)/", "/wp-includes/"],
       "scripts": [
-        "wp-includes/js/[^\"'\\s?]+\\?ver=([\\d.]+)\\;version:\\1",
+        "wp-includes/js/(?!jquery/)[^\"'\\s?]+\\?ver=(\\d+\\.\\d+[\\d.]*)(?:&|$)\\;version:\\1",
         "^https?://[^/]+(?:/[a-z]{2}(?:-[a-z]{2})?)?/wp-content/",
         "/wp-content/(?:themes|plugins)/",
         "/wp-includes/"

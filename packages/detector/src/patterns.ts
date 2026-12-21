@@ -90,15 +90,9 @@ export function resolveVersion(
   return sanitizeVersion(resolved)
 }
 
-export function matchPattern(
-  rawPattern: string,
-  input: string,
-  defaultConfidence = 100,
-): PatternMatch {
-  const parsed = parsePattern(rawPattern, defaultConfidence)
-
+export function matchParsedPattern(parsed: ParsedPattern, input: string): PatternMatch {
   if (!parsed.regex) {
-    if (rawPattern.split('\\;')[0] === '') {
+    if (parsed.raw.split('\\;')[0] === '') {
       return { matched: true, confidence: parsed.confidence }
     }
     return { matched: false, confidence: 0 }
@@ -114,4 +108,12 @@ export function matchPattern(
     confidence: parsed.confidence,
     version: resolveVersion(parsed.versionTemplate, match),
   }
+}
+
+export function matchPattern(
+  rawPattern: string,
+  input: string,
+  defaultConfidence = 100,
+): PatternMatch {
+  return matchParsedPattern(parsePattern(rawPattern, defaultConfidence), input)
 }

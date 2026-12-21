@@ -837,4 +837,133 @@ describe('Detection engine', () => {
     expect(names).not.toContain('Tailwind CSS')
     expect(names).not.toContain('Civic Cookie Control')
   })
+
+  it('suppresses standalone weak signals and combines two independent weak signals into a confident match', () => {
+    const custom: TechnologyFingerprint[] = [
+      {
+        name: 'AcmeEdge',
+        categories: ['cdn'],
+        website: 'https://acme.example.com',
+        icon: 'acme.svg',
+        cookies: {
+          acme_sid: '\\;confidence:30',
+        },
+        headers: {
+          'x-acme-host': 'edge\\.acme\\.net\\;confidence:30',
+        },
+      },
+    ]
+
+    // Single weak cookie (30) alone must not fire
+    const cookieOnly = detectTechnologies(
+      { url: 'https://site.example.com/', cookies: { acme_sid: '' } },
+      { fingerprints: custom },
+    )
+    expect(cookieOnly.technologies).toEqual([])
+
+    // Single weak header (30) alone must not fire
+    const headerOnly = detectTechnologies(
+      { url: 'https://site.example.com/', headers: { 'x-acme-host': 'edge.acme.net' } },
+      { fingerprints: custom },
+    )
+    expect(headerOnly.technologies).toEqual([])
+
+    // Two independent weak signals (30 + 30) combine into a confident match
+    const combined = detectTechnologies(
+      {
+        url: 'https://site.example.com/',
+        cookies: { acme_sid: '' },
+        headers: { 'X-Acme-Host': 'edge.acme.net' },
+      },
+      { fingerprints: custom },
+    )
+    const acme = combined.technologies.find((t) => t.name === 'AcmeEdge')
+    expect(acme).toBeDefined()
+    expect(acme?.confidence).toBeGreaterThanOrEqual(50)
+
+    // Built-in weak signals alone must not fire on unrelated sites
+    const loneWeakBuiltins = detectTechnologies({
+      url: 'https://unrelated.example.com/',
+      headers: { 'x-cache-hits': '42', 'x-cache': 'cp1087 hit' },
+      meta: { 'csrf-token': 'abc123' },
+      cookies: { sessionid: '' },
+    })
+    const loneNames = loneWeakBuiltins.technologies.map((t) => t.name)
+    expect(loneNames).not.toContain('Fastly Cache')
+    expect(loneNames).not.toContain('Apache Traffic Server')
+    expect(loneNames).not.toContain('Laravel')
+    expect(loneNames).not.toContain('Django')
+    expect(loneNames).not.toContain('Python')
+
+    // Paired weak built-in signals combine cleanly
+    const pairedBuiltins = detectTechnologies({
+      url: 'https://paired.example.com/',
+      headers: {
+        'x-fastly-request-id': 'req-123',
+        'x-cache-hits': '5',
+        'x-cache': 'cp1087 hit',
+        'x-cache-status': 'hit-front',
+        'server-timing': ['cdn-cache; desc=HIT'],
+        'x-akamai-transformed': '9 1024 0 -',
+      },
+    })
+    const pairedNames = pairedBuiltins.technologies.map((t) => t.name)
+    expect(pairedNames).toContain('Fastly Cache')
+    expect(pairedNames).toContain('Apache Traffic Server')
+    expect(pairedNames).toContain('Akamai Cache')
+  })
+
+  it('extracts versions from Server, X-Powered-By, WordPress script URLs, meta generator, and repeated headers', () => {
+    const res = detectTechnologies({
+      url: 'https://blog.example.com/',
+      headers: {
+        Server: ['nginx', 'nginx/1.25.3'],
+        'X-Powered-By': ['PHP/8.3.12'],
+      },
+      meta: {
+        generator: ['Drupal 11.1.0'],
+      },
+      scripts: [
+        'https://blog.example.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1',
+        'https://blog.example.com/wp-includes/js/dist/hooks.min.js?ver=2810c76e705dd1a53b18',
+        'https://blog.example.com/wp-includes/js/wp-embed.min.js?ver=6.5',
+      ],
+    })
+
+    expect(res.technologies.find((t) => t.name === 'Nginx')?.version).toBe('1.25.3')
+    expect(res.technologies.find((t) => t.name === 'PHP')?.version).toBe('8.3.12')
+    expect(res.technologies.find((t) => t.name === 'Drupal')?.version).toBe('11.1.0')
+    expect(res.technologies.find((t) => t.name === 'WordPress')?.version).toBe('6.5')
+
+    // jQuery ?ver= alone must not be reported as the WordPress version
+    const jqueryOnly = detectTechnologies({
+      url: 'https://blog.example.com/',
+      scripts: ['https://blog.example.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1'],
+    })
+    const wp = jqueryOnly.technologies.find((t) => t.name === 'WordPress')
+    expect(wp).toBeDefined()
+    expect(wp?.version).toBeUndefined()
+  })
+
+  it('matches repeated multi-value headers and Set-Cookie entries per value with case-insensitive header keys', () => {
+    const res = detectTechnologies({
+      url: 'https://edge.example.com/',
+      headers: {
+        'SET-COOKIE': [
+          'session_nonce=123; Path=/; HttpOnly',
+          'PHPSESSID=secretval; Path=/; Secure',
+          '__cf_bm=tokenval; Path=/; HttpOnly',
+        ],
+        'X-CACHE': 'MISS',
+        'x-cache': ['BYPASS', 'Hit from cloudfront'],
+        VIA: ['1.1 edge-a', '1.1 varnish'],
+      },
+    })
+
+    const names = res.technologies.map((t) => t.name)
+    expect(names).toContain('PHP')
+    expect(names).toContain('Cloudflare')
+    expect(names).toContain('CloudFront Cache')
+    expect(names).toContain('Varnish')
+  })
 })

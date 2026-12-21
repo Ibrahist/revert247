@@ -42,11 +42,7 @@ const corpus = JSON.parse(readFileSync(corpusPath, 'utf-8')) as CorpusFile
  */
 const KNOWN_BASELINE_MISSES: Record<string, string[]> = {}
 
-const KNOWN_BASELINE_FPS: Record<string, string[]> = {
-  'acquia-com': ['Fastly', 'Fastly Cache'],
-  'digitalocean-com': ['Django', 'Python'],
-  'fly-io': ['Laravel', 'PHP'],
-}
+const KNOWN_BASELINE_FPS: Record<string, string[]> = {}
 
 describe('Accuracy corpus snapshot regression suite', () => {
   it('loads all corpus snapshots with privacy-safe signals (no cookie values or auth headers)', () => {

@@ -111,7 +111,7 @@
       "headers": {
         "x-served-by": ["cache-"],
         "x-fastly-cache-status": "",
-        "x-fastly-request-id": "\\;confidence:40",
+        "x-fastly-request-id": "\\;confidence:35",
         "x-cache-hits": ["^\\d+\\;confidence:30"]
       },
       "implies": ["Fastly"]
@@ -126,7 +126,7 @@
         "x-akamai-cache": "",
         "akamai-cache-status": ["(?:Hit|Miss|NotCacheable|RefreshHit)"],
         "server-timing": [
-          "cdn-cache;\\s*desc=(?:HIT|MISS)\\;confidence:40",
+          "cdn-cache;\\s*desc=(?:HIT|MISS)\\;confidence:35",
           "ak_p;\\s*desc=\\;confidence:35"
         ],
         "x-akamai-transformed": "\\;confidence:35"

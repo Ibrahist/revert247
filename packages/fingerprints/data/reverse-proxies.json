@@ -22,8 +22,8 @@
       "headers": {
         "server": ["\\bATS(?:/([\\d.]+))?\\;version:\\1"],
         "via": ["ApacheTrafficServer", "\\bATS(?:/([\\d.]+))?\\;version:\\1"],
-        "x-cache": ["^cp\\d+\\s+(?:hit|miss|pass)\\;confidence:40"],
-        "x-cache-status": ["^(?:hit|miss|pass)-(?:front|local|int)$\\;confidence:40"]
+        "x-cache": ["^cp\\d+\\s+(?:hit|miss|pass)\\;confidence:35"],
+        "x-cache-status": ["^(?:hit|miss|pass)-(?:front|local|int)$\\;confidence:35"]
       }
     },
     {

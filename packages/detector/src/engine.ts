@@ -9,7 +9,7 @@ import {
 } from '@revert247/fingerprints'
 import { clusterColors } from './colors.js'
 import { analyzeFonts } from './fonts.js'
-import { matchPattern, parsePattern } from './patterns.js'
+import { matchParsedPattern, parsePattern } from './patterns.js'
 import type {
   DetectedTechnology,
   DetectOptions,
@@ -34,11 +34,15 @@ const SIGNAL_BASE_WEIGHTS: Record<SignalKind, number> = {
 
 const VERSION_CONFIDENCE_BONUS = 10
 const SAME_SIGNAL_DAMPING = 0.35
+const MIN_DETECTION_CONFIDENCE = 40
+const WEAK_COMBINATION_MAX_CONFIDENCE = 85
 const IMPLIED_CONFIDENCE_FACTOR = 0.7
 const IMPLIED_MAX_CONFIDENCE = 85
 
 interface SignalHitAccumulator {
   complement: number
+  independentExplicitSum: number
+  independentExplicitCount: number
   matchedKinds: Set<SignalKind>
   versions: string[]
   signals: Set<string>
@@ -61,6 +65,7 @@ function recordMatch(
   hasExplicitConfidence = false,
 ): void {
   const alreadyMatchedKind = hit.matchedKinds.has(kind)
+  const isNewSignal = !hit.signals.has(signalLabel)
   let effectiveWeight = weight
   if (version && !hasExplicitConfidence) {
     effectiveWeight = Math.min(95, effectiveWeight + VERSION_CONFIDENCE_BONUS)
@@ -70,6 +75,10 @@ function recordMatch(
   }
   const p = Math.max(0, Math.min(1, effectiveWeight / 100))
   hit.complement *= 1 - p
+  if (hasExplicitConfidence && isNewSignal) {
+    hit.independentExplicitSum += effectiveWeight
+    hit.independentExplicitCount += 1
+  }
   hit.matchedKinds.add(kind)
   hit.signals.add(signalLabel)
   if (version) {
@@ -79,9 +88,14 @@ function recordMatch(
 
 function finalizeConfidence(hit: SignalHitAccumulator): number {
   if (hit.signals.size === 0) return 0
-  const raw = (1 - hit.complement) * 100
-  if (raw >= 99) return 100
-  return clampConfidence(raw)
+  const noisyOr = (1 - hit.complement) * 100
+  const combined =
+    hit.independentExplicitCount >= 2
+      ? Math.max(noisyOr, Math.min(WEAK_COMBINATION_MAX_CONFIDENCE, hit.independentExplicitSum))
+      : noisyOr
+  const score = combined >= 99 ? 100 : clampConfidence(combined)
+  if (score < MIN_DETECTION_CONFIDENCE) return 0
+  return score
 }
 
 function toArray(value: PatternOrArray | undefined): string[] {
@@ -101,15 +115,34 @@ function normalizeRecord(
   input: Record<string, string | string[]> | undefined,
 ): Map<string, string[]> {
   const map = new Map<string, string[]>()
-  if (!input) return map
+  if (!input || typeof input !== 'object') return map
 
   for (const [key, value] of Object.entries(input)) {
     const lowerKey = key.toLowerCase()
-    const values = Array.isArray(value) ? value : [value]
+    const rawValues = Array.isArray(value) ? value : [value]
+    const values = rawValues.filter((v): v is string => typeof v === 'string')
+    if (values.length === 0) continue
     const existing = map.get(lowerKey) ?? []
     map.set(lowerKey, [...existing, ...values])
   }
   return map
+}
+
+function mergeSetCookieNames(headers: Map<string, string[]>, cookies: Map<string, string[]>): void {
+  const setCookies = headers.get('set-cookie')
+  if (!setCookies || setCookies.length === 0) return
+
+  for (const rawHeader of setCookies) {
+    for (const line of rawHeader.split(/\r?\n/)) {
+      const firstSemi = line.indexOf(';')
+      const pair = firstSemi >= 0 ? line.slice(0, firstSemi) : line
+      const eq = pair.indexOf('=')
+      const cookieName = (eq >= 0 ? pair.slice(0, eq) : pair).trim().toLowerCase()
+      if (!cookieName || cookies.has(cookieName)) continue
+      // Extract cookie presence by name only; never store or inspect cookie values.
+      cookies.set(cookieName, [''])
+    }
+  }
 }
 
 function versionSpecificityScore(version: string): [number, number, number] {
@@ -144,12 +177,28 @@ function evaluatePatternList(
   const baseWeight = SIGNAL_BASE_WEIGHTS[kind]
   for (const raw of toArray(patterns)) {
     const parsed = parsePattern(raw, baseWeight)
+    let matchedConfidence: number | null = null
+    const matchedVersions: string[] = []
     for (const input of inputs) {
-      const res = matchPattern(raw, input, baseWeight)
-      if (res.matched) {
-        recordMatch(hit, kind, res.confidence, kind, res.version, parsed.hasExplicitConfidence)
-        break
+      const res = matchParsedPattern(parsed, input)
+      if (!res.matched) continue
+      if (matchedConfidence === null) {
+        matchedConfidence = res.confidence
       }
+      if (res.version) {
+        matchedVersions.push(res.version)
+      }
+      if (!parsed.versionTemplate) break
+    }
+    if (matchedConfidence !== null) {
+      recordMatch(
+        hit,
+        kind,
+        matchedConfidence,
+        kind,
+        pickBestVersion(matchedVersions),
+        parsed.hasExplicitConfidence,
+      )
     }
   }
 }
@@ -198,19 +247,28 @@ function evaluateMapPatterns(
     const patternList = Array.isArray(patterns) ? patterns : [patterns]
     for (const rawPattern of patternList) {
       const parsed = parsePattern(rawPattern, baseWeight)
+      let matchedConfidence: number | null = null
+      const matchedVersions: string[] = []
       for (const val of values) {
-        const res = matchPattern(rawPattern, val, baseWeight)
-        if (res.matched) {
-          recordMatch(
-            hit,
-            kind,
-            res.confidence,
-            `${kind}:${rawKey}`,
-            res.version,
-            parsed.hasExplicitConfidence,
-          )
-          break
+        const res = matchParsedPattern(parsed, val)
+        if (!res.matched) continue
+        if (matchedConfidence === null) {
+          matchedConfidence = res.confidence
         }
+        if (res.version) {
+          matchedVersions.push(res.version)
+        }
+        if (!parsed.versionTemplate) break
+      }
+      if (matchedConfidence !== null) {
+        recordMatch(
+          hit,
+          kind,
+          matchedConfidence,
+          `${kind}:${rawKey}`,
+          pickBestVersion(matchedVersions),
+          parsed.hasExplicitConfidence,
+        )
       }
     }
   }
@@ -234,7 +292,7 @@ function matchDomRule(rule: DomRule, observation: DomObservation, hit: SignalHit
 
   if (rule.text && observation.text !== undefined) {
     const parsed = parsePattern(rule.text, baseWeight)
-    const res = matchPattern(rule.text, observation.text, baseWeight)
+    const res = matchParsedPattern(parsed, observation.text)
     if (res.matched) {
       recordMatch(
         hit,
@@ -251,7 +309,7 @@ function matchDomRule(rule: DomRule, observation: DomObservation, hit: SignalHit
     const val = observation.attributes?.[attr]
     if (val === undefined) continue
     const parsed = parsePattern(rawPattern, baseWeight)
-    const res = matchPattern(rawPattern, val, baseWeight)
+    const res = matchParsedPattern(parsed, val)
     if (res.matched) {
       recordMatch(
         hit,
@@ -268,7 +326,7 @@ function matchDomRule(rule: DomRule, observation: DomObservation, hit: SignalHit
     const val = observation.properties?.[prop]
     if (val === undefined) continue
     const parsed = parsePattern(rawPattern, baseWeight)
-    const res = matchPattern(rawPattern, val, baseWeight)
+    const res = matchParsedPattern(parsed, val)
     if (res.matched) {
       recordMatch(
         hit,
@@ -320,6 +378,7 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
   const normalizedHeaders = normalizeRecord(signals.headers)
   const normalizedMeta = normalizeRecord(signals.meta)
   const normalizedCookies = normalizeRecord(signals.cookies)
+  mergeSetCookieNames(normalizedHeaders, normalizedCookies)
   const scriptAndRequestUrls = [
     ...(signals.scripts ?? []),
     ...(signals.stylesheets ?? []),
@@ -346,6 +405,8 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
   for (const tech of catalog) {
     const hit: SignalHitAccumulator = {
       complement: 1,
+      independentExplicitSum: 0,
+      independentExplicitCount: 0,
       matchedKinds: new Set<SignalKind>(),
       versions: [],
       signals: new Set<string>(),
@@ -397,7 +458,7 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
             parsed.hasExplicitConfidence,
           )
         } else {
-          const res = matchPattern(rawPattern, String(rawVal), jsBase)
+          const res = matchParsedPattern(parsed, String(rawVal))
           if (res.matched) {
             recordMatch(
               hit,

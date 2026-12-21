@@ -72,6 +72,10 @@
       "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://laravel.com",
       "icon": "laravel.svg",
+      "headers": {
+        "laravel-cloud-cache": "",
+        "x-powered-by": ["^Statamic$"]
+      },
       "cookies": {
         "laravel_session": "",
         "XSRF-TOKEN": "\\;confidence:40"
