@@ -4,7 +4,7 @@ This document tracks Revert247's measured detection recall, precision, and scan 
 
 ## Corpus & Methodology
 
-- **Corpus**: [`scripts/accuracy/corpus.json`](../scripts/accuracy/corpus.json) — **95** unblocked, publicly accessible websites spanning **50** of the 52 built-in detection categories, with **720** verified `expected` technology assertions (grounded in observed headers, cookies, scripts, meta tags, DOM, and JS globals), hand-audited `knownExtra` detections, and `forbidden` false-positive guards. Both baseline and post-fix live runs are scored against the exact same corpus definitions.
+- **Corpus**: [`scripts/accuracy/corpus.json`](../scripts/accuracy/corpus.json) — **95** unblocked, publicly accessible websites spanning **50** detection categories (measured against the 52-category catalog prior to adding the 6 newest categories, now 58 total), with **720** verified `expected` technology assertions (grounded in observed headers, cookies, scripts, meta tags, DOM, and JS globals), hand-audited `knownExtra` detections, and `forbidden` false-positive guards. Both baseline and post-fix live runs are scored against the exact same corpus definitions.
 - **Live harness**: [`scripts/accuracy/run.mjs`](../scripts/accuracy/run.mjs) loads `dist/chrome` in headed Chromium via Playwright, navigates each site, and captures:
   - **`t = 3 s`**: initial forced scan 3 seconds after `domcontentloaded`;
   - **`t = 20 s (auto)`**: automatic background detection state (`REVERT247_GET_TAB_RESULT`) after scrolling through the page over 20 seconds without user popup action;

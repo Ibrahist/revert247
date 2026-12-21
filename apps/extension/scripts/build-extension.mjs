@@ -15,6 +15,7 @@ import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import JSZip from 'jszip'
 import { build as viteBuild } from 'vite'
+import { compactFingerprintsPlugin } from './compact-fingerprints.mjs'
 import { createManifest } from './manifest.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -77,6 +78,7 @@ async function buildExtensionScripts(outScriptsDir) {
       configFile: false,
       root: extRoot,
       logLevel: 'warn',
+      plugins: item.name === 'background' ? [compactFingerprintsPlugin()] : [],
       build: {
         outDir: outScriptsDir,
         emptyOutDir: false,

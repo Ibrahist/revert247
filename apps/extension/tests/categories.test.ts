@@ -35,7 +35,7 @@ describe('sortCategoriesForDisplay', () => {
     ])
   })
 
-  it('orders all 52 categories with tech-stack first followed by A-Z labels', () => {
+  it('orders all 58 categories with tech-stack first followed by A-Z labels', () => {
     const sorted = sortCategoriesForDisplay(
       FINGERPRINT_CATEGORIES,
       (id) => id,
@@ -51,5 +51,11 @@ describe('sortCategoriesForDisplay', () => {
     expect(restLabels.indexOf('Message Boards')).toBe(
       restLabels.indexOf('Marketing Automation') + 1,
     )
+    expect(restLabels).toContain('Livestreaming')
+    expect(restLabels).toContain('Segmentation')
+    expect(restLabels).toContain('Widgets')
+    expect(restLabels).toContain('Photo Galleries')
+    expect(restLabels).toContain('SEO')
+    expect(restLabels).toContain('WordPress Themes')
   })
 })

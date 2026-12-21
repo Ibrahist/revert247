@@ -206,6 +206,12 @@ const POST_V1_CATEGORIES: readonly CategoryId[] = [
   'geolocation',
   'maps',
   'message-boards',
+  'livestreaming',
+  'segmentation',
+  'widgets',
+  'photo-galleries',
+  'seo',
+  'wordpress-themes',
 ]
 const SETTINGS_KEY = 'revert247_settings'
 const TAB_BUFFER_PREFIX = 'revert247_tab_buffer_'

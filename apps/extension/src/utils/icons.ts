@@ -74,6 +74,12 @@ export const CATEGORY_REACT_ICON: Record<CategoryId, ReactIconName> = {
   geolocation: 'LuLocateFixed',
   maps: 'LuMap',
   'message-boards': 'LuMessagesSquare',
+  livestreaming: 'LuRadio',
+  segmentation: 'LuUsers',
+  widgets: 'LuLayoutGrid',
+  'photo-galleries': 'LuImages',
+  seo: 'LuSearchCheck',
+  'wordpress-themes': 'LuPaintbrush',
   miscellaneous: 'LuCpu',
 }
 
@@ -129,6 +135,12 @@ export const CATEGORY_REACT_ICON_COLOR: Record<CategoryId, string> = {
   geolocation: '#059669',
   maps: '#2563EB',
   'message-boards': '#6D28D9',
+  livestreaming: '#DC2626',
+  segmentation: '#4338CA',
+  widgets: '#0369A1',
+  'photo-galleries': '#7C3AED',
+  seo: '#047857',
+  'wordpress-themes': '#1D4ED8',
   miscellaneous: '#64748B',
 }
 
@@ -141,7 +153,7 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/\bibm\b|carbon design tokens|instana/i, { icon: 'BrandIbm', color: '#0F62FE' }],
   [/\bazure\b/i, { icon: 'BrandAzure', color: '#0078D4' }],
   [/tencent/i, { icon: 'BrandTencent', color: '#00A4FF' }],
-  [/bing maps/i, { icon: 'DiBingSmall', color: '#008373' }],
+  [/\bbing\b/i, { icon: 'DiBingSmall', color: '#008373' }],
   [/yandex/i, { icon: 'FaYandex', color: '#FC3F1D' }],
   [/cloudflare workers|pingora/i, { icon: 'SiCloudflareworkers', color: '#F38020' }],
   [/cloudflare pages/i, { icon: 'SiCloudflarepages', color: '#F38020' }],
@@ -153,6 +165,24 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/vbulletin/i, { icon: 'SiVbulletin', color: '#184D66' }],
   [/nodebb/i, { icon: 'SiNodebb', color: '#1F4E78' }],
   [/\blemmy\b/i, { icon: 'SiLemmy', color: '#0F172A' }],
+
+  // Livestreaming, Widgets, Photo Galleries, SEO & WordPress Themes (Simple Icons)
+  [/\btwitch\b/i, { icon: 'SiTwitch', color: '#9146FF' }],
+  [/^kick$/i, { icon: 'SiKick', color: '#047857' }],
+  [/\bzoom\b/i, { icon: 'SiZoom', color: '#0B5CFF' }],
+  [/^agora$/i, { icon: 'SiAgora', color: '#099DFD' }],
+  [/\blivekit\b/i, { icon: 'SiLivekit', color: '#0F172A' }],
+  [/\bcalendly\b/i, { icon: 'SiCalendly', color: '#006BFF' }],
+  [/\btrustpilot\b/i, { icon: 'SiTrustpilot', color: '#00B67A' }],
+  [/\bdisqus\b/i, { icon: 'SiDisqus', color: '#2E9FFF' }],
+  [/google translate/i, { icon: 'SiGoogletranslate', color: '#4285F4' }],
+  [/google search console/i, { icon: 'SiGooglesearchconsole', color: '#458CF5' }],
+  [/\bflickr\b/i, { icon: 'SiFlickr', color: '#0063DC' }],
+  [/\bsmugmug\b/i, { icon: 'SiSmugmug', color: '#111827' }],
+  [/\bsemrush\b/i, { icon: 'SiSemrush', color: '#FF642D' }],
+  [/^astra$/i, { icon: 'SiAstra', color: '#5C2EDE' }],
+  [/^twenty twenty-/i, { icon: 'SiWordpress', color: '#21759B' }],
+  [/^storefront$/i, { icon: 'SiWoocommerce', color: '#96588A' }],
 
   // Programming languages & Web Frameworks
   [/\bflask\b/i, { icon: 'SiFlask', color: '#0F172A' }],
@@ -762,6 +792,12 @@ export const CATEGORY_ICON_CLASS: Record<CategoryId, string> = {
   geolocation: 'bi-geo-alt-fill',
   maps: 'bi-map-fill',
   'message-boards': 'bi-chat-square-text',
+  livestreaming: 'bi-broadcast',
+  segmentation: 'bi-people',
+  widgets: 'bi-grid-1x2',
+  'photo-galleries': 'bi-images',
+  seo: 'bi-graph-up-arrow',
+  'wordpress-themes': 'bi-palette',
   miscellaneous: 'bi-cpu-fill',
 }
 

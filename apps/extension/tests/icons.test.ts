@@ -22,8 +22,8 @@ function contrastRatioAgainstWhite(hex: string): number {
 }
 
 describe('React Icons & Brand Logo mapping', () => {
-  it('provides a valid react-icons definition for all 52 detection categories', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(52)
+  it('provides a valid react-icons definition for all 58 detection categories', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(58)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const iconName = getCategoryReactIcon(cat)
       const def = REACT_ICONS[iconName]
@@ -143,6 +143,26 @@ describe('React Icons & Brand Logo mapping', () => {
     )
     expect(getTechnologyReactIcon('XenForo', ['message-boards']).monogram).toBe('XF')
     expect(getTechnologyReactIcon('Flarum', ['message-boards']).monogram).toBe('Fl')
+    expect(getTechnologyReactIcon('Twitch Embed', ['livestreaming']).icon).toBe('SiTwitch')
+    expect(getTechnologyReactIcon('Agora', ['livestreaming']).icon).toBe('SiAgora')
+    expect(getTechnologyReactIcon('LiveKit', ['livestreaming']).icon).toBe('SiLivekit')
+    expect(getTechnologyReactIcon('Segment', ['segmentation']).icon).toBe('BrandSegment')
+    expect(getTechnologyReactIcon('Braze', ['segmentation']).icon).toBe('BrandBraze')
+    expect(getTechnologyReactIcon('Pendo', ['segmentation']).monogram).toBe('Pn')
+    expect(getTechnologyReactIcon('Calendly', ['widgets']).icon).toBe('SiCalendly')
+    expect(getTechnologyReactIcon('Trustpilot Widget', ['widgets']).icon).toBe('SiTrustpilot')
+    expect(getTechnologyReactIcon('Elfsight', ['widgets']).monogram).toBe('Ef')
+    expect(getTechnologyReactIcon('Flickr Embed', ['photo-galleries']).icon).toBe('SiFlickr')
+    expect(getTechnologyReactIcon('Fancybox', ['photo-galleries']).monogram).toBe('FB')
+    expect(getTechnologyReactIcon('PhotoSwipe', ['photo-galleries']).monogram).toBe('PS')
+    expect(getTechnologyReactIcon('Yoast SEO', ['seo', 'wordpress-plugins']).icon).toBe('SiYoast')
+    expect(getTechnologyReactIcon('Semrush', ['seo']).icon).toBe('SiSemrush')
+    expect(getTechnologyReactIcon('Google Search Console', ['seo']).icon).toBe(
+      'SiGooglesearchconsole',
+    )
+    expect(getTechnologyReactIcon('Astra', ['wordpress-themes']).icon).toBe('SiAstra')
+    expect(getTechnologyReactIcon('Hello Elementor', ['wordpress-themes']).icon).toBe('SiElementor')
+    expect(getTechnologyReactIcon('GeneratePress', ['wordpress-themes']).monogram).toBe('GP')
     expect(getTechnologyReactIcon('SurveyMonkey', ['surveys']).icon).toBe('SiSurveymonkey')
     expect(getTechnologyReactIcon('Qualtrics', ['surveys']).icon).toBe('SiQualtrics')
     expect(getTechnologyReactIcon('Google Maps', ['maps']).icon).toBe('SiGooglemaps')
@@ -182,7 +202,7 @@ describe('React Icons & Brand Logo mapping', () => {
     expect(unknownCdn.monogram).toBeUndefined()
   })
 
-  it('gives every single technology across all 52 detection categories a dedicated logo (zero missing logos)', () => {
+  it('gives every single technology across all 58 detection categories a dedicated logo (zero missing logos)', () => {
     const missing: string[] = []
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
@@ -201,7 +221,7 @@ describe('React Icons & Brand Logo mapping', () => {
 
   it('keeps custom emblem count in sync with docs and enforces WCAG AA (>= 4.5:1) contrast on all monogram badges', () => {
     expect(Object.keys(CUSTOM_BRAND_ICONS)).toHaveLength(73)
-    expect(Object.keys(BRAND_MONOGRAMS)).toHaveLength(269)
+    expect(Object.keys(BRAND_MONOGRAMS)).toHaveLength(348)
 
     const lowContrast: string[] = []
     for (const [name, [, hex]] of Object.entries(BRAND_MONOGRAMS)) {

@@ -101,6 +101,12 @@
     "geolocation": "Geolocation",
     "maps": "Maps",
     "message-boards": "Message Boards",
+    "livestreaming": "Livestreaming",
+    "segmentation": "Segmentation",
+    "widgets": "Widgets",
+    "photo-galleries": "Photo Galleries",
+    "seo": "SEO",
+    "wordpress-themes": "WordPress Themes",
     "miscellaneous": "Miscellaneous"
   },
   "fonts": {
@@ -206,7 +212,7 @@
     "controlsIntro": "You stay in full control of where and how Revert247 runs:",
     "control1": "Per-site Off toggle: click On/Off for this site in the popup to pause scanning for any hostname immediately.",
     "control2": "Ignore list: manage skipped hostnames and subdomains anytime in Revert247 Settings.",
-    "control3": "Category toggles: enable or disable any of the 52 detection categories locally.",
+    "control3": "Category toggles: enable or disable any of the 58 detection categories locally.",
     "control4": "Clear data: remove custom fingerprints or ignored hosts in Settings, or clear extension storage in your browser.",
     "control5": "Revoke host permission: revoke site access in Revert247 Settings or your browser's extension settings (immediately clears session buffers).",
     "control6": "Uninstall: removing the extension deletes all locally stored Revert247 preferences and session data.",

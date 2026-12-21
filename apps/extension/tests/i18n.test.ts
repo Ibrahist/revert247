@@ -4,13 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 
 describe('English UI messages', () => {
-  it('resolves all 52 category labels', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(52)
+  it('resolves all 58 category labels', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(58)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const val = translateKey(`categories.${cat}`)
       expect(val).not.toBe(`categories.${cat}`)
     }
     expect(translateKey('categories.message-boards')).toBe('Message Boards')
+    expect(translateKey('categories.livestreaming')).toBe('Livestreaming')
+    expect(translateKey('categories.segmentation')).toBe('Segmentation')
+    expect(translateKey('categories.widgets')).toBe('Widgets')
+    expect(translateKey('categories.photo-galleries')).toBe('Photo Galleries')
+    expect(translateKey('categories.seo')).toBe('SEO')
+    expect(translateKey('categories.wordpress-themes')).toBe('WordPress Themes')
   })
 
   it('interpolates parameters and falls back cleanly on missing keys', () => {

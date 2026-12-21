@@ -404,6 +404,21 @@ const ICONS_TO_EXTRACT = {
     'SiAiohttp',
     'SiCisco',
     'SiCloudflareworkers',
+    // Livestreaming, Segmentation, Widgets, Photo Galleries, SEO, WordPress Themes
+    'SiTwitch',
+    'SiKick',
+    'SiZoom',
+    'SiAgora',
+    'SiLivekit',
+    'SiCalendly',
+    'SiTrustpilot',
+    'SiDisqus',
+    'SiGoogletranslate',
+    'SiFlickr',
+    'SiSmugmug',
+    'SiSemrush',
+    'SiGooglesearchconsole',
+    'SiAstra',
   ],
   fa6: [
     'FaJava',
@@ -506,6 +521,8 @@ const ICONS_TO_EXTRACT = {
     'LuLocateFixed',
     'LuMap',
     'LuMessagesSquare',
+    'LuSearchCheck',
+    'LuPaintbrush',
   ],
 }
 

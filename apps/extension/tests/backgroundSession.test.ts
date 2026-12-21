@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
@@ -322,5 +323,33 @@ describe('background session persistence across service worker restarts', () => 
     expect(names).toEqual(expect.arrayContaining(['Cloudflare', 'Uvicorn', 'Symfony']))
     expect(names).not.toContain('Apache HTTP Server')
     expect(names).not.toContain('Cloudflare Pages')
+  })
+
+  it('auto-enables newly added categories (livestreaming, segmentation, widgets, photo-galleries, seo, wordpress-themes) on upgrade from saved settings', async () => {
+    const newCats = [
+      'livestreaming',
+      'segmentation',
+      'widgets',
+      'photo-galleries',
+      'seo',
+      'wordpress-themes',
+    ]
+    const previousSaved = FINGERPRINT_CATEGORIES.filter((c) => !newCats.includes(c))
+    state.storageLocal = {
+      revert247_settings: {
+        enabledCategories: previousSaved,
+        knownCategories: previousSaved,
+      },
+    }
+
+    await import('../src/entrypoints/background.js')
+    const loaded = (await state.onMessageListener!({ type: 'REVERT247_GET_SETTINGS' }, {})) as {
+      enabledCategories: string[]
+      knownCategories: string[]
+    }
+
+    expect(loaded.enabledCategories).toEqual(expect.arrayContaining(newCats))
+    expect(loaded.knownCategories).toEqual(expect.arrayContaining(newCats))
+    expect(loaded.enabledCategories).toHaveLength(58)
   })
 })
