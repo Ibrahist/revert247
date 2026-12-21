@@ -1,0 +1,276 @@
+{
+  "id": "debian-org",
+  "requestedUrl": "https://www.debian.org/",
+  "capturedAt": "2026-12-21T09:31:48.552Z",
+  "httpStatus": 200,
+  "totalRequestsObserved": 23,
+  "subFrameCount": 0,
+  "subFrameHeaders": [],
+  "signals": {
+    "url": "https://www.debian.org/",
+    "title": "Debian -- The Universal Operating System",
+    "html": "<html lang=\"en\"><head>\n  <meta charset=\"utf-8\">\n  <title>Debian -- The Universal Operating System </title>\n  <link rel=\"author\" href=\"mailto:webmaster@debian.org\">\n  <meta name=\"Description\" content=\"Debian is an operating system and a distribution of Free Software. It is maintained and updated through the work of many users who volunteer their time and effort.\">\n  <meta name=\"Generator\" content=\"WML 2.32.0\">\n  <meta name=\"Modified\" content=\"2026-12-10 19:28:40\">\n  <meta name=\"viewport\" content=\"width=device-width\">\n  <meta name=\"mobileoptimized\" content=\"300\">\n  <meta name=\"HandheldFriendly\" content=\"true\">\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Debian News\" href=\"News/news\">\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Debian Project News\" href=\"News/weekly/dwn\">\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Debian Security Advisories (titles only)\" href=\"security/dsa\">\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Debian Security Advisories (summaries)\" href=\"security/dsa-long\">\n<link href=\"./debhome.css\" rel=\"stylesheet\" type=\"text/css\">\n   <link href=\"./startpage.css\" rel=\"stylesheet\" type=\"text/css\">\n   <link href=\"./5img-carousel-slider.css\" rel=\"stylesheet\" type=\"text/css\">\n  <link href=\"./debian-en.css\" rel=\"stylesheet\" type=\"text/css\" media=\"all\">\n  <link rel=\"shortcut icon\" href=\"./favicon.ico\">\n  <meta name=\"Keywords\" content=\"debian, GNU, linux, unix, open source, free, DFSG\">\n<link rel=\"search\" type=\"application/opensearchdescription+xml\" title=\"Debian website search\" href=\"./search.en.xml\">\n</head>\n<body>\n<div id=\"header\">\n  <div id=\"upperheader\">\n    <div id=\"logo\">\n    <a href=\"./\" title=\"Debian Home\"><img src=\"./Pics/openlogo-50.png\" alt=\"Debian\" width=\"50\" height=\"61\"></a>\n    </div> <!-- end logo -->\n    <div id=\"searchbox\">\n      <form name=\"p\" method=\"get\" action=\"https://search.debian.org/cgi-bin/omega\">\n      <p>\n<input type=\"hidden\" name=\"DB\" value=\"en\">\n        <input name=\"P\" value=\"\" size=\"14\">\n        <input type=\"submit\" value=\"Search\">\n      </p>\n      </form>\n    </div>   <!-- end sitetools -->\n  </div> <!-- end upperheader -->\n  <!--UdmComment-->\n  <div id=\"navbar\">\n    <p class=\"hidecss\"><a href=\"#content\">Skip Quicknav</a></p>\n    <ul>\n      <!-- Link to Debian's own Social Media resources -->\n      <li><a href=\"https://bits.debian.org/\" title=\"Bits from Debian\">Blog</a></li>\n      <li><a href=\"https://micronews.debian.org\" title=\"Micronews from Debian\">Micronews</a></li>\n      <li><a href=\"https://planet.debian.org/\" title=\"The Planet of Debian\">Planet</a></li>\n      <li><a href=\"https://wiki.debian.org/\" title=\"The Debian Wiki\">Wiki</a></li>\n    </ul>\n  </div> <!-- end navbar -->\n  <p id=\"breadcrumbs\">&nbsp; </p>\n</div> <!-- end header -->\n<!--/UdmComment-->\n<section>\n<div id=\"splash\">\n  <h1>Debian</h1>\n</div>\n<!-- The first row of columns on the site. -->\n<div class=\"row\">\n  <div class=\"column column-left\">\n    <div style=\"text-align: center\">\n      <h1>The Community</h1>\n      <h2>Debian is a Community of People!</h2>\n<!-- The following div is containing the static image carousel.\n     Currently made of five images. -->\n<div class=\"wrapper\">\n  <input checked=\"\" type=\"radio\" name=\"slider\" id=\"slide1\">\n  <input type=\"radio\" name=\"slider\" id=\"slide2\">\n  <input type=\"radio\" name=\"slider\" id=\"slide3\">\n  <input type=\"radio\" name=\"slider\" id=\"slide4\">\n  <input type=\"radio\" name=\"slider\" id=\"slide5\">\n  <input type=\"radio\" name=\"slider\" id=\"slide6\">\n  <div class=\"slider-wrapper\">\n    <div class=\"inner\">\n     <article>\n      <div class=\"info top-left\">\n       <h3>DC26 Group Photo</h3>\n      </div>\n      <img src=\"Pics/debconf26_group_photo.jpg\" alt=\"DebConf26 Group Photo\" width=\"1024\" height=\"751\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>MiniDebConf Hamburg 2026</h3>\n      </div>\n      <img src=\"Pics/mini-dc26-hamburg.jpg\" alt=\"Group photo of the MiniDebConf Hamburg 2026\" width=\"933\" height=\"576\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>MiniDebConf Campinas 2026</h3>\n      </div>\n      <img src=\"Pics/mini-dc26-campinas.jpg\" alt=\"Group photo of the MiniDebConf Campinas 2026\" width=\"1024\" height=\"575\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>Screenshot Calamares Installer</h3>\n      </div>\n      <img src=\"Pics/calamares-installer.png\" alt=\"Screenshot from the Calamares installer\" width=\"1282\" height=\"777\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>Debian is like a Swiss Army Knife</h3>\n      </div>\n      <img src=\"Pics/debian-swiss-knife-hands-1024x576.jpg\" alt=\"Debian is like a Swiss Army Knife\" width=\"1024\" height=\"576\">\n     </article>\n     <article>\n      <div class=\"info top-left\">\n       <h3>People have fun with Debian</h3>\n      </div>\n      <img src=\"Pics/debian-funny-people-1024x576.jpg\" alt=\"Debian people at Debconf18 in Hsinchu really having fun\" width=\"1024\" height=\"576\">\n     </article>\n    </div>  <!-- .inner -->\n  </div>  <!-- .slider-wrapper -->\n  <div class=\"slider-prev-next-control\">\n   <label for=\"slide1\"></label>\n   <label for=\"slide2\"></label>\n   <label for=\"slide3\"></label>\n   <label for=\"slide4\"></label>\n   <label for=\"slide5\"></label>\n   <label for=\"slide6\"></label>\n  </div>  <!-- .slider-prev-next-control -->\n  <div class=\"slider-dot-control\">\n   <label for=\"slide1\"></label>\n   <label for=\"slide2\"></label>\n   <label for=\"slide3\"></label>\n   <label for=\"slide4\"></label>\n   <label for=\"slide5\"></label>\n   <label for=\"slide6\"></label>\n  </div>  <!-- .slider-dot-control -->\n </div>\n</div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/people\" aria-hidden=\"true\">\n          <img src=\"Pics/users.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/people\">People</a></h2>\n        <p>Who we are and what we do</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/philosophy\" aria-hidden=\"true\">\n          <img src=\"Pics/heartbeat.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/philosophy\">Our Philosophy</a></h2>\n        <p>Why we do it, and how we do it</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"devel/join/\" aria-hidden=\"true\">\n          <img src=\"Pics/user-plus.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"devel/join/\">Get Involved, Contribute</a></h2>\n        <p>How you can join us!</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/index#community\" aria-hidden=\"true\">\n          <img src=\"Pics/list.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/index#community\">More...</a></h2>\n        <p>Additional information about the Debian community</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"column column-right\">\n    <div style=\"text-align: center\">\n      <h1>The Operating System</h1>\n      <h2>Debian is a complete Free Operating System!</h2>\n      <div class=\"os-img-container\">\n        <img src=\"Pics/debian-logo-1024x576.png\" alt=\"Debian\" width=\"1024\" height=\"576\">\n        <a href=\"https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso\" class=\"os-dl-btn\">Download</a>\n        <a href=\"distrib\" class=\"os-other-download\">Other downloads</a>\n</div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/why_debian\" aria-hidden=\"true\">\n          <img src=\"Pics/trophy.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/why_debian\">Why Debian</a></h2>\n        <p>What makes Debian special</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"support\" aria-hidden=\"true\">\n          <img src=\"Pics/life-ring.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"support\">User Support</a></h2>\n        <p>Getting help and documentation</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"security/\" aria-hidden=\"true\">\n          <img src=\"Pics/security.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"security/\">Security Updates</a></h2>\n        <p>Debian Security Advisories (DSA)</p>\n      </div>\n    </div>\n    <div class=\"row\">\n      <div class=\"community column\">\n        <a href=\"intro/index#software\" aria-hidden=\"true\">\n          <img src=\"Pics/list.svg\" width=\"512\" alt=\"\">\n        </a>\n      </div>\n      <div class=\"styled-href-blue column-4-parts\">\n        <h2><a href=\"intro/index#software\">More...</a></h2>\n        <p>Further links to downloads and software</p>\n      </div>\n    </div>\n  </div>\n</div>\n<hr>\n<!-- An optional row highlighting events happening now, such as releases, point releases, debconf and minidebconfs, and elections (dpl, GRs...).\n <div class=\"row\">\n   <div class=\"column styled-href-blue column-left\">\n    <div style=\"align-items: center; display: flex;justify-content: center\">\n    <a href=\"https://ch2026.mini.debconf.org/\"><img src=\"Pics/minidebconf-badge.png\" height=\"170\" alt=\"\" width=\"133\"></a>\n       &nbsp;&nbsp;&nbsp;\n      <div style=\"text-align: center\">\n        <h2><a href=\"https://ch2026.mini.debconf.org/\">MiniDebConf Winterthur</a> is underway!</h2>\n        <p>The MiniDebConf Winterthur is being held in Switzerland</p>\n      </div>\n    </div>\n  </div>\n </div>\n-->\n<!-- The next row of columns on the site. -->\n<!-- The News will be selected by the press team. -->\n<div class=\"row\">\n  <div class=\"column styled-href-blue column-left\">\n    <div style=\"text-align: center\">\n      <h1>Project News</h1>\n      <h2>News and Announcements about Debian</h2>\n    </div>\n    <div class=\"project-news\"><time datetime=\"2026-11-21\" class=\"date-as-calendar position-em size1_25x\"><span class=\"day\">21</span><span class=\"month\">November</span><span class=\"year\">2026</span></time><div class=\"project-news-content\"><a href=\"News/2026/20261121\">Updated Debian 13: 13.8 released</a></div></div>\n<div class=\"project-news\"><time datetime=\"2026-08-31\" class=\"date-as-calendar position-em size1_25x\"><span class=\"day\">31</span><span class=\"month\">August</span><span class=\"year\">2026</span></time><div class=\"project-news-content\"><a href=\"News/2026/20260831\">Debian 11 Long Term Support reaches end-of-life</a></div></div>\n<div class=\"project-news\"><time datetime=\"2026-08-07\" class=\"date-as-calendar position-em size1_25x\"><span class=\"day\">07</span><span class=\"month\">August</span><span class=\"year\">2026</span></time><div class=\"project-news-content\"><a href=\"News/2026/20260807\">DebConf26 closes in Santa Fe and DebConf27 announced</a></div></div>\n<div class=\"project-news\"><time datetime=\"2026-07-12\" class=\"date-as-calendar position-em size1_25x\"><span class=\"day\">12</span><span class=\"month\">July</span><span class=\"year\">2026</span></time><div class=\"project-news-content\"><a href=\"News/2026/20260712\">Security support for Bookworm handed over to the LTS team</a></div></div>\n<div class=\"project-news\"><time datetime=\"2026-07-11\" class=\"date-as-calendar position-em size1_25x\"><span class=\"day\">11</span><span class=\"month\">July</span><span class=\"year\">2026</span></time><div class=\"project-news-content\"><a href=\"News/2026/2026071102\">Updated Debian 12: 12.15 released</a></div></div>\n    <!-- No more News entries behind this line! -->\n    <div class=\"project-news\">\n      <div class=\"end-of-list-arrow\"></div>\n      <div class=\"project-news-content project-news-content-end\">\n        <a href=\"News\">All the news</a>   \n\t<a class=\"rss_logo\" style=\"float: none\" href=\"News/news\">RSS</a>\n      </div>\n    </div>\n  </div>\n</div>\n<div class=\"clr\"></div>\n</section> <!-- end content -->\n<footer id=\"footer\">\n  <hr class=\"hidecss\">\n  <!--UdmComment-->\n<div id=\"pageLang\">\n<div id=\"langSelector\">\nThis page is also available in the following languages:\n<div id=\"langContainer\">\n<select onchange=\"location = this.value;\">\n<option value=\"\" disabled=\"\" selected=\"\">Select your language</option>\n <option value=\"index.ca.html\" title=\"Catalan\" lang=\"ca\">català</option>\n <option value=\"index.da.html\" title=\"Danish\" lang=\"da\">dansk</option>\n <option value=\"index.de.html\" title=\"German\" lang=\"de\">Deutsch</option>\n <option value=\"index.es.html\" title=\"Spanish\" lang=\"es\">español</option>\n <option value=\"index.fr.html\" title=\"French\" lang=\"fr\">français</option>\n <option value=\"index.gl.html\" title=\"Galician\" lang=\"gl\">Galego</option>\n <option value=\"index.id.html\" title=\"Indonesian\" lang=\"id\">Indonesia</option>\n <option value=\"index.it.html\" title=\"Italian\" lang=\"it\">Italiano</option>\n <option value=\"index.hu.html\" title=\"Hungarian\" lang=\"hu\">magyar</option>\n <option value=\"index.nl.html\" title=\"Dutch\" lang=\"nl\">Nederlands</option>\n <option value=\"index.nb.html\" title=\"Norwegian\" lang=\"nb\">norsk&nbsp;(bokmål)</option>\n <option value=\"index.pl.html\" title=\"Polish\" lang=\"pl\">polski</option>\n <option value=\"index.pt.html\" title=\"Portuguese\" lang=\"pt\">Português</option>\n <option value=\"index.fi.html\" title=\"Finnish\" lang=\"fi\">suomi</option>\n <option value=\"index.sv.html\" title=\"Swedish\" lang=\"sv\">svenska</option>\n <option value=\"index.vi.html\" title=\"Vietnamese\" lang=\"vi\">Tiếng Việt</option>\n <option value=\"index.tr.html\" title=\"Turkish\" lang=\"tr\">Türkçe</option>\n <option value=\"index.bg.html\" title=\"Bulgarian\" lang=\"bg\">Български (Bəlgarski)</option>\n <option value=\"index.ru.html\" title=\"Russian\" lang=\"ru\">Русский (Russkij)</option>\n <option value=\"index.uk.html\" title=\"Ukrainian\" lang=\"uk\">українська (ukrajins'ka)</option>\n <option value=\"index.ar.html\" title=\"Arabic\" lang=\"ar\">عربية (Arabiya)</option>\n <option value=\"index.zh-cn.html\" title=\"Chinese (China)\" lang=\"zh-CN\">中文(简)</option>\n <option value=\"index.zh-hk.html\" title=\"Chinese (Hong Kong)\" lang=\"zh-HK\">中文(HK)</option>\n <option value=\"index.zh-tw.html\" title=\"Chinese (Taiwan)\" lang=\"zh-TW\">中文(繁)</option>\n <option value=\"index.ko.html\" title=\"Korean\" lang=\"ko\">한국어 (Korean)</option>\n <option value=\"index.el.html\" title=\"Greek\" lang=\"el\">Ελληνικά (Ellinika)</option>\n <option value=\"index.fa.html\" title=\"Persian\" lang=\"fa\">فارسی (Farsi)</option>\n</select>\n</div>\nHow to set <a href=\"./intro/cn\">the default document language</a>\n</div></div><!--/UdmComment-->\n<hr>\n<!--UdmComment-->\n<div id=\"fineprint\">\n<!--UdmComment-->\n  <p>See our <a href=\"./contact\">contact page</a> to get in touch. Web site source code is <a href=\"https://salsa.debian.org/webmaster-team/webwml\">available</a>.</p>\n<p>\nLast Modified: Tue, Sep 1 19:24:14 UTC 2026\n \nLast Built: Thu, Dec 10 19:28:41 UTC 2026\n  <br>\n  Copyright © 1997-2026 <a href=\"https://www.spi-inc.org/\">SPI</a> and others; See <a href=\"./license\" rel=\"copyright\">license terms</a><br>\n  Debian is a registered <a href=\"./trademark\">trademark</a> of Software in the Public Interest, Inc.\n</p>\n<!--/UdmComment-->\n</div>\n<!--/UdmComment-->\n</footer> <!-- end footer -->\n\n\n</body></html>",
+    "headers": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "cache-control": [
+        "max-age=86400"
+      ],
+      "content-encoding": [
+        "gzip"
+      ],
+      "content-language": [
+        "en"
+      ],
+      "content-length": [
+        "4290"
+      ],
+      "content-location": [
+        "index.en.html"
+      ],
+      "content-type": [
+        "text/html"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 09:31:28 GMT"
+      ],
+      "etag": [
+        "\"3df7-6624c9546e7bb-gzip\""
+      ],
+      "expires": [
+        "Tue, 22 Dec 2026 09:31:28 GMT"
+      ],
+      "last-modified": [
+        "Thu, 10 Dec 2026 19:28:41 GMT"
+      ],
+      "permissions-policy": [
+        "interest-cohort=()"
+      ],
+      "referrer-policy": [
+        "strict-origin-when-cross-origin"
+      ],
+      "server": [
+        "Apache"
+      ],
+      "strict-transport-security": [
+        "max-age=15552000"
+      ],
+      "tcn": [
+        "choice"
+      ],
+      "vary": [
+        "negotiate,accept-language,Accept-Encoding,cookie"
+      ],
+      "x-clacks-overhead": [
+        "GNU Terry Pratchett"
+      ],
+      "x-content-type-options": [
+        "nosniff"
+      ],
+      "x-frame-options": [
+        "sameorigin"
+      ],
+      "x-xss-protection": [
+        "1"
+      ]
+    },
+    "cookies": {},
+    "scripts": [],
+    "stylesheets": [
+      "https://www.debian.org/debhome.css",
+      "https://www.debian.org/startpage.css",
+      "https://www.debian.org/5img-carousel-slider.css",
+      "https://www.debian.org/debian-en.css",
+      "https://www.debian.org/debian.css",
+      "https://www.debian.org/empty.css"
+    ],
+    "requests": [
+      "https://www.debian.org/",
+      "https://www.debian.org/debhome.css",
+      "https://www.debian.org/startpage.css",
+      "https://www.debian.org/5img-carousel-slider.css",
+      "https://www.debian.org/debian-en.css",
+      "https://www.debian.org/Pics/mini-dc26-hamburg.jpg",
+      "https://www.debian.org/Pics/mini-dc26-campinas.jpg",
+      "https://www.debian.org/Pics/calamares-installer.png",
+      "https://www.debian.org/Pics/debian-swiss-knife-hands-1024x576.jpg",
+      "https://www.debian.org/Pics/debian-funny-people-1024x576.jpg",
+      "https://www.debian.org/Pics/users.svg",
+      "https://www.debian.org/Pics/user-plus.svg",
+      "https://www.debian.org/Pics/list.svg",
+      "https://www.debian.org/Pics/debian-logo-1024x576.png",
+      "https://www.debian.org/Pics/trophy.svg",
+      "https://www.debian.org/Pics/life-ring.svg",
+      "https://www.debian.org/Pics/debconf26_group_photo.jpg",
+      "https://www.debian.org/Pics/openlogo-50.png",
+      "https://www.debian.org/Pics/security.svg",
+      "https://www.debian.org/debian.css",
+      "https://www.debian.org/Pics/heartbeat.svg",
+      "https://www.debian.org/empty.css",
+      "https://www.debian.org/Pics/ceratopsian-fg.svg",
+      "https://www.debian.org/favicon.ico",
+      "https://search.debian.org/cgi-bin/omega"
+    ],
+    "meta": {
+      "description": [
+        "Debian is an operating system and a distribution of Free Software. It is maintained and updated through the work of many users who volunteer their time and effort."
+      ],
+      "generator": [
+        "WML 2.32.0"
+      ],
+      "modified": [
+        "2026-12-10 19:28:40"
+      ],
+      "viewport": [
+        "width=device-width"
+      ],
+      "mobileoptimized": [
+        "300"
+      ],
+      "handheldfriendly": [
+        "true"
+      ],
+      "keywords": [
+        "debian, GNU, linux, unix, open source, free, DFSG"
+      ],
+      "x-navigation-protocol": [
+        "h2"
+      ]
+    },
+    "dom": [],
+    "js": {},
+    "css": [
+      "@import url(\"debian.css\");",
+      "@import url(\"https://www.debian.org/empty.css\");",
+      "#splash, #splash h1 { background-position: center top; background-repeat: no-repeat; text-align: center; overflow: hidden; }",
+      "#splash { background-color: rgb(38, 71, 91); background-size: cover; margin-top: 0px; margin-bottom: 1.5em; height: 120px; }",
+      "#splash h1 { background-image: url(\"Pics/ceratopsian-fg.svg\"); background-position-x: center; padding-top: 130px; display: block; margin: 0px; height: 0px; }",
+      "span.download { display: block; font-size: 0.75em; line-height: 2; background-color: green; margin-top: 10px; }",
+      "span.download a { color: rgb(255, 255, 255); font-weight: bold; text-decoration: none; border: 0.15em solid rgb(51, 153, 0); display: block; padding-left: 30px; padding-right: 1em; }",
+      "span.download a:hover { text-decoration: none; color: rgb(255, 255, 255); background-color: rgb(51, 153, 0); }",
+      "span.download a em { font-size: 0.75em; font-weight: normal; clear: right; color: rgb(51, 153, 0); line-height: 0.5em; font-style: normal; display: block; margin-bottom: 1em; }",
+      "span.download a:hover em { color: rgb(255, 255, 255); background-color: rgb(51, 153, 0); }",
+      "#announce { text-align: center; float: left; width: 41%; min-width: 260px; margin-bottom: 1.5em; }",
+      "#intro { padding-top: 0px; }",
+      "#intro p { margin-top: 0px; padding: 0px; }",
+      "#hometoc { list-style: none; margin: 0px 0px 2em; padding: 0px; width: 100%; font-size: 0.75em; overflow: hidden; line-height: 1.5em; border: 0px; }",
+      "#hometoc a { text-decoration: none; }",
+      "#hometoc a:hover { text-decoration: underline; }",
+      "ul#hometoc-cola a, ul#hometoc-colb a, ul#hometoc-colc a, ul#hometoc-cold a, ul#hometoc-cole a { padding-left: 5px; display: block; }",
+      "ul#hometoc-cola, ul#hometoc-colb, ul#hometoc-colc, ul#hometoc-cold, ul#hometoc-cole { float: left; width: 19.2%; min-width: 11em; min-height: 15em; margin: 0px 1% 0px 0px; padding: 0px; border-bottom: 1px dotted red; border-top-width: 1px; border-right-width: 1px; border-left-width: 1px; list-style: none; }",
+      "ul#hometoc-cole { width: 18.9%; margin-right: 0px; }",
+      "#hometoc-wrap { padding: 1em; border-top: 1px solid rgb(255, 255, 255); }",
+      "#hometoc a { margin: 0px; }",
+      "#hometoc ul { list-style: none; padding: 0px; }",
+      "#hometoc ul ul { padding: 0px; }",
+      "#hometoc li { text-indent: 0px; background-color: transparent; font-weight: bold; }",
+      "#hometoc li ul { margin: 0px; padding: 0px; }",
+      "#hometoc li li { margin: 0px 0px 0px 1em; text-indent: 0px; padding: 0px; font-weight: normal; border: 0px; background-image: none; background-color: transparent; }",
+      "#hometoc li li a::before { content: \"» \"; width: 1em; }",
+      "#hometoc li li a { text-indent: -1em; }",
+      "li.frontbutton { padding-top: 1.25em; text-align: left; display: block; width: 100%; border-top: 1px dotted grey; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; }",
+      ".infobar { margin: 0px 0px 2em; padding: 0px 0px 2em; line-height: 1em; font-size: 0.75em; border-bottom: 1px dotted grey; border-top-width: 1px; border-right-width: 1px; border-left-width: 1px; clear: both; }",
+      "@media only screen and (max-width: 38em) {\n  div#content { background-image: none; }\n  span.download { display: block; position: relative; left: 0px; right: 0px; margin: 0px; }\n}",
+      "html { font-size: 16px; }",
+      "h1 { font-size: 2.2em; }",
+      "hr { margin: 1em; }",
+      ".row { display: flex; flex-flow: wrap; width: 100%; }",
+      ".column { display: flex; flex-direction: column; flex: 1 1 0%; padding: 20px; border: 1px solid rgb(255, 255, 255); transition: 0.2s ease-in-out; width: 50%; }",
+      "@media only screen and (max-width: 768px) {\n  .column { flex-basis: 100%; }\n}",
+      ".column-left, .column-right { }",
+      ".column-2-parts { display: flex; flex-direction: column; flex: 2 1 0%; }",
+      ".column-3-parts { display: flex; flex-direction: column; flex: 3 1 0%; }",
+      ".column-4-parts { display: flex; flex-direction: column; flex: 4 1 0%; }",
+      ".community img { height: 60px; }",
+      "div .community { padding: 10px 0px; color: rgb(255, 255, 255); }",
+      ".column-2-parts > h2, .column-3-parts > h2, .column-4-parts > h2 { padding-top: 20px; }",
+      ".column-2-parts > p, .column-3-parts > p, .column-4-parts > p { margin-top: 10px; }",
+      ".community.column:focus img { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: 0px; }",
+      ".community.column:hover { border: 1px solid rgb(252, 252, 252); }",
+      ".column:hover { border: 1px solid rgb(226, 226, 226); background: rgb(252, 252, 252); }",
+      ".column h1 { text-transform: uppercase; text-align: center; letter-spacing: 0.08em; font-weight: bold; }",
+      ".column h2 { margin: 0.2em; }",
+      ".column img { object-fit: contain; max-width: 96%; max-height: 400px; padding: 10px 0px; }",
+      ".os-img-container { position: relative; width: 100%; }",
+      ".os-img-container img { max-width: 100%; height: auto; }",
+      ".os-dl-btn { width: 8em; text-decoration: none; }",
+      ".os-img-container .os-dl-btn { position: absolute; top: 82%; left: 50%; transform: translate(-50%, -50%); background-color: rgba(9, 9, 9, 0.753); color: rgb(255, 255, 255); font-size: 2.3em; padding: 10px 40px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; cursor: pointer; border-radius: 10px; text-decoration: none; }",
+      ".os-img-container .os-dl-btn:hover { background-color: rgb(0, 0, 0); color: rgb(255, 255, 255); }",
+      ".os-img-container .os-other-download { position: absolute; top: 95%; width: 100%; display: block; text-align: center; }",
+      ".styled-href-blue a, .project-news-content a, .styled-href-blue a:hover, .project-news-content a:hover { text-decoration: none; position: relative; color: rgb(51, 102, 255); }",
+      ".styled-href-blue a::after, .project-news-content a::after { content: \"\"; position: absolute; bottom: 0px; left: 0px; width: 0px; border-bottom: 2px solid; transition: 0.35s; }",
+      ".styled-href-blue a:focus::after, .styled-href-blue a:hover::after, .project-news-content a:focus::after, .project-news-content a:hover::after { width: 100%; }",
+      ".project-news { margin-left: 15%; padding: 20px; }",
+      ".project-news-content { padding-left: 110px; margin-top: -40px; font-size: 1.1em; }",
+      ".project-news-content-end { position: relative; top: 38px; margin-bottom: 25px; }",
+      ".end-of-list-arrow { width: 0px; height: 0px; transform: rotate(360deg); border-style: solid; border-width: 15px 0px 15px 26px; border-color: transparent transparent transparent rgb(153, 153, 153); position: relative; left: 3.5em; top: 24px; }",
+      ".date-as-calendar { font-variant: normal; font-style: normal; font-weight: normal; font-family: Helvetica, Arial, sans-serif; vertical-align: top; color: rgb(0, 0, 0); background: linear-gradient(to right bottom, rgb(255, 255, 255) 0%, rgb(238, 238, 238) 100%); border: 1px solid rgb(136, 136, 136); border-radius: 3px; overflow: hidden; box-shadow: rgb(0, 0, 0) 2px 2px 2px -2px; }",
+      ".date-as-calendar .day, .date-as-calendar .month, .date-as-calendar .year { text-align: center; line-height: 1; }",
+      ".date-as-calendar .month { font-family: Oswald, sans-serif; text-transform: uppercase; background: linear-gradient(to right bottom, rgb(182, 1, 9) 0%, rgb(170, 0, 0) 100%); color: rgb(255, 255, 255); }",
+      ".position-em.date-as-calendar { display: inline-block; position: relative; width: 4.4em; height: 2.6em; }",
+      ".position-em.date-as-calendar .day, .position-em.date-as-calendar .month, .position-em.date-as-calendar .year { display: block; position: absolute; left: 0px; right: 0px; width: 100%; height: 1em; }",
+      ".position-em.date-as-calendar .month { top: 0px; font-size: 0.6em; padding: 0.2em 0px; margin-top: -0.1em; line-height: 1.1em; }",
+      ".position-em.date-as-calendar .day { top: 0.6em; font-size: 1.2em; margin-top: 0.1em; }",
+      ".position-em.date-as-calendar .year { bottom: 0px; font-size: 0.6em; }",
+      ".date-as-calendar.size0_5x { font-size: 8px; }",
+      ".date-as-calendar.size0_75x { font-size: 12px; }",
+      ".date-as-calendar.size1x { font-size: 16px; }",
+      ".date-as-calendar.size1_25x { font-size: 20px; }",
+      ".date-as-calendar.size1_5x { font-size: 24px; }",
+      ".date-as-calendar.size1_75x { font-size: 28px; }",
+      ".date-as-calendar.size2x { font-size: 32px; }",
+      ".date-as-calendar.size3x { font-size: 48px; }",
+      "ol.why-debian { list-style-type: none; margin: 0px; font-size: 1.1em; padding-left: 15%; counter-reset: li-counter 0; }",
+      "ol.why-debian > li { position: relative; margin: 1.5em 0px 2.5em; padding: 1.3em; background-color: rgb(234, 234, 234); max-width: 75%; }",
+      "ol.why-debian > li::before { position: absolute; top: -0.5em; left: -0.8em; width: 1.8em; height: 1.2em; font-size: 2em; line-height: 1.2; font-weight: bold; text-align: center; color: rgb(255, 255, 255); background-color: rgb(168, 0, 48); transform: rotate(-15deg); z-index: 99; overflow: hidden; content: counter(li-counter); counter-increment: li-counter 1; }",
+      "@media screen and (min-width: 800px) {\n  .column { flex: 1 1 0%; }\n  .column-2-parts { flex: 2 1 0%; }\n  .column-3-parts { flex: 3 1 0%; }\n  .column-4-parts { flex: 4 1 0%; }\n}",
+      "@media (max-width: 1580px) {\n  html { font-size: 15px; }\n}",
+      "@media (max-width: 1250px) {\n  html { font-size: 14px; }\n}",
+      "@media (max-width: 980px) {\n  html { font-size: 13px; }\n}",
+      "@media (max-width: 800px) {\n  html { font-size: 12px; }\n}",
+      ".wrapper { max-width: 60em; position: relative; }",
+      ".wrapper input { display: none; }",
+      ".inner { width: 600%; line-height: 0; }",
+      ".inner article { width: 16.66%; float: left; position: relative; }",
+      ".inner article img { max-width: 95%; height: auto; }",
+      ".slider-prev-next-control { height: 50px; position: absolute; top: 50%; width: 100%; transform: translateY(-50%); }",
+      ".slider-prev-next-control label { display: none; width: 40px; height: 40px; border-radius: 50%; background: rgb(95, 95, 95); opacity: 0.7; }",
+      ".slider-prev-next-control label:hover { opacity: 1; }",
+      ".slider-dot-control { position: absolute; width: 100%; bottom: 15px; text-align: center; }",
+      ".slider-dot-control label { cursor: pointer; border-radius: 5px; display: inline-block; width: 10px; height: 10px; background: rgb(187, 187, 187); transition: 0.3s; }",
+      ".slider-dot-control label:hover { background: rgb(204, 204, 204); border-color: rgb(119, 119, 119); }",
+      ".info { position: absolute; font-style: italic; line-height: 20px; opacity: 0; color: rgb(0, 0, 0); background-color: gainsboro; border-radius: 5px; text-align: left; transition: 1000ms ease-out 600ms; }",
+      ".info h3 { color: rgb(0, 0, 0); margin: 0.4em; font-weight: normal; font-size: 0.9em; font-style: normal; }",
+      ".info.top-left { top: 20px; left: 55px; }",
+      ".info.top-right { top: 20px; right: 55px; }",
+      ".info.bottom-left { bottom: 20px; left: 55px; }",
+      ".info.bottom-right { bottom: 20px; right: 55px; }",
+      ".slider-wrapper { width: 100%; overflow: hidden; transform: translateZ(0px); transition: 500ms ease-out; }",
+      ".slider-wrapper .inner { transform: translateZ(0px); transition: 800ms cubic-bezier(0.77, 0, 0.175, 1); }",
+      "#slide1:checked ~ .slider-prev-next-control label:nth-child(2)::after, #slide2:checked ~ .slider-prev-next-control label:nth-child(3)::after, #slide3:checked ~ .slider-prev-next-control label:nth-child(4)::after, #slide4:checked ~ .slider-prev-next-control label:nth-child(5)::after, #slide5:checked ~ .slider-prev-next-control label:nth-child(6)::after, #slide6:checked ~ .slider-prev-next-control label:nth-child(1)::after, #slide2:checked ~ .slider-prev-next-control label:nth-child(1)::after, #slide3:checked ~ .slider-prev-next-control label:nth-child(2)::after, #slide4:checked ~ .slider-prev-next-control label:nth-child(3)::after, #slide5:checked ~ .slider-prev-next-control label:nth-child(4)::after, #slide6:checked ~ .slider-prev-next-control label:nth-child(5)::after, #slide1:checked ~ .slider-prev-next-control label:nth-child(6)::after { font-family: FontAwesome; font-style: normal; font-weight: normal; text-decoration: inherit; margin: 0px; line-height: 38px; font-size: 3em; display: block; color: rgb(255, 255, 255); }",
+      "#slide1:checked ~ .slider-prev-next-control label:nth-child(2)::after, #slide2:checked ~ .slider-prev-next-control label:nth-child(3)::after, #slide3:checked ~ .slider-prev-next-control label:nth-child(4)::after, #slide4:checked ~ .slider-prev-next-control label:nth-child(5)::after, #slide5:checked ~ .slider-prev-next-control label:nth-child(6)::after, #slide6:checked ~ .slider-prev-next-control label:nth-child(1)::after { content: \"›\"; padding-left: 1px; }",
+      "#slide1:checked ~ .slider-prev-next-control label:nth-child(2), #slide2:checked ~ .slider-prev-next-control label:nth-child(3), #slide3:checked ~ .slider-prev-next-control label:nth-child(4), #slide4:checked ~ .slider-prev-next-control label:nth-child(5), #slide5:checked ~ .slider-prev-next-control label:nth-child(6), #slide6:checked ~ .slider-prev-next-control label:nth-child(1) { display: block; float: right; margin-right: 8%; }",
+      "#slide2:checked ~ .slider-prev-next-control label:nth-child(1), #slide3:checked ~ .slider-prev-next-control label:nth-child(2), #slide4:checked ~ .slider-prev-next-control label:nth-child(3), #slide5:checked ~ .slider-prev-next-control label:nth-child(4), #slide6:checked ~ .slider-prev-next-control label:nth-child(5), #slide1:checked ~ .slider-prev-next-control label:nth-child(6) { display: block; float: left; margin-left: 8%; }",
+      "#slide2:checked ~ .slider-prev-next-control label:nth-child(1)::after, #slide3:checked ~ .slider-prev-next-control label:nth-child(2)::after, #slide4:checked ~ .slider-prev-next-control label:nth-child(3)::after, #slide5:checked ~ .slider-prev-next-control label:nth-child(4)::after, #slide6:checked ~ .slider-prev-next-control label:nth-child(5)::after, #slide1:checked ~ .slider-prev-next-control label:nth-child(6)::after { content: \"‹\"; padding-left: 1px; }",
+      "#slide1:checked ~ .slider-dot-control label:nth-child(1), #slide2:checked ~ .slider-dot-control label:nth-child(2), #slide3:checked ~ .slider-dot-control label:nth-child(3), #slide4:checked ~ .slider-dot-control label:nth-child(4), #slide5:checked ~ .slider-dot-control label:nth-child(5), #slide6:checked ~ .slider-dot-control label:nth-child(6) { background: rgb(51, 51, 51); }",
+      "#slide1:checked ~ .slider-wrapper article:nth-child(1) .info, #slide2:checked ~ .slider-wrapper article:nth-child(2) .info, #slide3:checked ~ .slider-wrapper article:nth-child(3) .info, #slide4:checked ~ .slider-wrapper article:nth-child(4) .info, #slide5:checked ~ .slider-wrapper article:nth-child(5) .info, #slide6:checked ~ .slider-wrapper article:nth-child(6) .info { opacity: 1; }",
+      "#slide1:checked ~ .slider-wrapper .inner { margin-left: 0px; }",
+      "#slide2:checked ~ .slider-wrapper .inner { margin-left: -100%; }",
+      "#slide3:checked ~ .slider-wrapper .inner { margin-left: -200%; }",
+      "#slide4:checked ~ .slider-wrapper .inner { margin-left: -300%; }",
+      "#slide5:checked ~ .slider-wrapper .inner { margin-left: -400%; }",
+      "#slide6:checked ~ .slider-wrapper .inner { margin-left: -500%; }",
+      "@media only screen and (max-width: 850px) and (min-width: 450px) {\n  .slider-wrapper { border-radius: 0px; }\n}",
+      "@media only screen and (max-width: 450px) {\n  .slider-wrapper { border-radius: 0px; }\n  .slider-wrapper .info { opacity: 0; }\n}",
+      "html[lang|=\"en\"] #serverselect { }",
+      "html[lang|=\"en\"] #maincol { }",
+      "html[lang|=\"en\"] #leftcol ul.cdmenu { width: 10em; }",
+      "q { font-style: italic; }",
+      "html[lang|=\"en\"] q::before { content: \"“\"; }",
+      "html[lang|=\"en\"] q::after { content: \"”\"; }",
+      "html[lang|=\"en\"] q q::before { content: \"‘\"; }",
+      "html[lang|=\"en\"] q q::after { content: \"’\"; }"
+    ]
+  }
+}

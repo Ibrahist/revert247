@@ -1,0 +1,777 @@
+{
+  "id": "bunny-net",
+  "requestedUrl": "https://bunny.net/",
+  "capturedAt": "2026-12-21T09:32:31.110Z",
+  "httpStatus": 200,
+  "totalRequestsObserved": 140,
+  "subFrameCount": 5,
+  "subFrameHeaders": [
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "headers": {
+        "server": [
+          "AmazonS3"
+        ],
+        "via": [
+          "1.1 5bc456263d2e827c37150c808cde6a80.cloudfront.net (CloudFront)"
+        ]
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "headers": {
+        "server": [
+          "AmazonS3"
+        ],
+        "via": [
+          "1.1 5bc456263d2e827c37150c808cde6a80.cloudfront.net (CloudFront)"
+        ]
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "headers": {
+        "server": [
+          "AmazonS3"
+        ],
+        "via": [
+          "1.1 5bc456263d2e827c37150c808cde6a80.cloudfront.net (CloudFront)"
+        ]
+      }
+    },
+    {
+      "url": "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "headers": {
+        "server": [
+          "AmazonS3"
+        ],
+        "via": [
+          "1.1 5bc456263d2e827c37150c808cde6a80.cloudfront.net (CloudFront)"
+        ]
+      }
+    },
+    {
+      "url": "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html",
+      "headers": {
+        "server": [
+          "AkamaiNetStorage"
+        ]
+      }
+    }
+  ],
+  "signals": {
+    "url": "https://bunny.net/",
+    "title": "bunny.net - The Global Edge Platform that truly Hops",
+    "html": "<html class=\"\" lang=\"en\" data-react-helmet=\"class,lang\"><head><meta charset=\"utf-8\"><meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"><script type=\"text/javascript\" charset=\"UTF-8\" async=\"\" src=\"https://consent.cookiebot.com/e9421fa8-4248-4ece-9653-478f108e7b73/cc.js?renew=false&amp;referer=bunny.net&amp;dnt=false&amp;init=false\"></script><script data-cookieconsent=\"ignore\">\n  window.dataLayer = window.dataLayer || [];\n  function gtag() {\n    dataLayer.push(arguments);\n  }\n  gtag(\"consent\", \"default\", {\n    ad_personalization: \"denied\",\n    ad_storage: \"denied\",\n    ad_user_data: \"denied\",\n    analytics_storage: \"denied\",\n    functionality_storage: \"denied\",\n    personalization_storage: \"denied\",\n    security_storage: \"granted\",\n    wait_for_update: 500,\n  });\n  gtag(\"set\", \"ads_data_redaction\", true);\n  gtag(\"set\", \"url_passthrough\", false);\n</script><script id=\"Cookiebot\" src=\"https://consent.cookiebot.com/uc.js\" data-cbid=\"e9421fa8-4248-4ece-9653-478f108e7b73\" data-blockingmode=\"manual\" type=\"text/javascript\"></script><style type=\"text/css\" id=\"CookieConsentStateDisplayStyles\">.cookieconsent-optin-preferences,.cookieconsent-optin-statistics,.cookieconsent-optin-marketing,.cookieconsent-optin{display:none;}.cookieconsent-optout-preferences,.cookieconsent-optout-statistics,.cookieconsent-optout-marketing,.cookieconsent-optout{display:block;display:initial;}</style><script type=\"text/javascript\" src=\"//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js\" async=\"\"></script><meta name=\"generator\" content=\"Gatsby 4.25.9\"><meta data-react-helmet=\"true\" name=\"seobility\" content=\"50711449fc8c5141e795e7c196baaada\"><meta data-react-helmet=\"true\" name=\"description\" content=\"Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale.\"><meta data-react-helmet=\"true\" name=\"author\" content=\"bunny.net\"><meta data-react-helmet=\"true\" property=\"og:url\" content=\"https://bunny.net/\"><meta data-react-helmet=\"true\" property=\"og:title\" content=\"bunny.net - The Global Edge Platform that truly Hops\"><meta data-react-helmet=\"true\" property=\"og:description\" content=\"Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale.\"><meta data-react-helmet=\"true\" property=\"og:site_name\" content=\"bunny.net\"><meta data-react-helmet=\"true\" property=\"og:image\" content=\"https://bunny.net/images24/Making-the-internet-hop-faster.jpg\"><meta data-react-helmet=\"true\" property=\"og:image:width\" content=\"1280\"><meta data-react-helmet=\"true\" property=\"og:image:height\" content=\"628\"><meta data-react-helmet=\"true\" property=\"og:type\" content=\"website\"><meta data-react-helmet=\"true\" property=\"article:tag\" content=\"bunny.net - The Global Edge Platform that truly Hops\"><meta data-react-helmet=\"true\" property=\"article:publisher\" content=\"https://www.facebook.com/bunnycdn\"><meta data-react-helmet=\"true\" name=\"twitter:url\" content=\"https://bunny.net/\"><meta data-react-helmet=\"true\" name=\"twitter:title\" content=\"bunny.net - The Global Edge Platform that truly Hops\"><meta data-react-helmet=\"true\" name=\"twitter:description\" content=\"Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale.\"><meta data-react-helmet=\"true\" name=\"twitter:site\" content=\"@bunnycdn\"><meta data-react-helmet=\"true\" name=\"twitter:card\" content=\"summary\"><link rel=\"stylesheet\" href=\"/styles.a28ad3c924a0ab5beaad.css\" data-identity=\"gatsby-global-css\"><title>bunny.net - The Global Edge Platform that truly Hops</title><link data-react-helmet=\"true\" rel=\"preload\" as=\"image\" href=\"/images/bunnynet-the-best-content-delivery-network-cdn.jpg\"><script data-react-helmet=\"true\" type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"bunny.net\",\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.9,\"reviewCount\":1200,\"bestRating\":5,\"worstRating\":1,\"sameAs\":\"https://www.trustpilot.com/review/bunny.net\"}}</script><style data-react-helmet=\"true\">\n              html {\n                max-width: 100vw;\n                min-height: 100%;\n                overflow-x: hidden;\n              }\n              body {\n                width: 100%;\n                height: 100%;\n              }\n            </style><link rel=\"icon\" href=\"/favicon-32x32.png?v=1ca91ab4134c7fdacfd5e433633a1572\" type=\"image/png\"><link rel=\"manifest\" href=\"/manifest.webmanifest\" crossorigin=\"anonymous\"><link rel=\"apple-touch-icon\" sizes=\"48x48\" href=\"/icons/icon-48x48.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"/icons/icon-72x72.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"96x96\" href=\"/icons/icon-96x96.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"/icons/icon-144x144.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"192x192\" href=\"/icons/icon-192x192.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"256x256\" href=\"/icons/icon-256x256.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"384x384\" href=\"/icons/icon-384x384.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><link rel=\"apple-touch-icon\" sizes=\"512x512\" href=\"/icons/icon-512x512.png?v=1ca91ab4134c7fdacfd5e433633a1572\"><style type=\"text/css\">.rfm-marquee-container {\n  overflow-x: hidden;\n  display: flex;\n  flex-direction: row;\n  position: relative;\n  width: var(--width);\n  transform: var(--transform);\n}\n.rfm-marquee-container:hover div {\n  animation-play-state: var(--pause-on-hover);\n}\n.rfm-marquee-container:active div {\n  animation-play-state: var(--pause-on-click);\n}\n\n.rfm-overlay {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n}\n.rfm-overlay::before, .rfm-overlay::after {\n  background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0));\n  content: \"\";\n  height: 100%;\n  position: absolute;\n  width: var(--gradient-width);\n  z-index: 2;\n  pointer-events: none;\n  touch-action: none;\n}\n.rfm-overlay::after {\n  right: 0;\n  top: 0;\n  transform: rotateZ(180deg);\n}\n.rfm-overlay::before {\n  left: 0;\n  top: 0;\n}\n\n.rfm-marquee {\n  flex: 0 0 auto;\n  min-width: var(--min-width);\n  z-index: 1;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  animation: scroll var(--duration) linear var(--delay) var(--iteration-count);\n  animation-play-state: var(--play);\n  animation-delay: var(--delay);\n  animation-direction: var(--direction);\n}\n@keyframes scroll {\n  0% {\n    transform: translateX(0%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n\n.rfm-initial-child-container {\n  flex: 0 0 auto;\n  display: flex;\n  min-width: auto;\n  flex-direction: row;\n  align-items: center;\n}\n\n.rfm-child {\n  transform: var(--transform);\n}</style></head><body class=\"page--new-landing bg-menu--dark-blue \" data-react-helmet=\"class\" style=\"padding-top: 0px;\"><div id=\"CybotCookiebotDialog\" name=\"CybotCookiebotDialog\" role=\"region\" aria-labelledby=\"CybotCookiebotDialogBodyContentTitle\" tabindex=\"-1\" lang=\"en\" dir=\"ltr\" data-nosnippet=\"\" ng-non-bindable=\"\" data-template=\"slideup\" class=\"CybotEdge CybotMultilevel CybotCookiebotDialogActive\" style=\"display: flex; font-size: 15px;\"><div class=\"CybotCookiebotDialogContentWrapper\"><div id=\"CybotCookiebotDialogHeader\"><div id=\"CybotCookiebotDialogHeaderLogosWrapper\"><div id=\"CybotCookiebotDialogPoweredbyLink\"><img id=\"CybotCookiebotDialogPoweredbyImage\" src=\"data:base64,REDACTED\nMyLDEuMzMsMS4zMywxLjMzLDAsMCwxLDEuMzItMS4zM1ptMTMuMjEtMy42OWE2LjY0LDYuNjQsMCwwLDEsMy45MS0xLjM2LDUuNzUsNS43NSwwLDAsMSw0LjM5LDEuOTQsNy4xLDcuMSwwLDAsMSwxLjM3LDUuOCw4Ljg3LDguODcsMCwwLDEtNiw3LjU1LDcuNzIsNy43MiwwLDAsMS0yLjA3LjI5LDQuNTEsNC41MSwwLDAsMS0zLjkxLTEuOTNsLS4xOCwxLjI4YS4yNi4yNiwwLDAsMS0uMjUuMjFINTJhLjIxLjIxLDAsMCwxLS4xNy0uMDcuMjMuMjMsMCwwLDEsMC0uMThsMS4wNy03LjM4aC00YTEuMTQsMS4xNCwwLDAsMS0xLjEzLTEuMTNoMEExLjE0LDEuMTQsMCwwLDEsNDguODIsMjNoOC42MmE1LjIsNS4yLDAsMCwwLTEuMTIsMi41NmMtLjMxLDIuMTUuNzYsNC4xNiwzLjA5LDQuMTZhNC43MSw0LjcxLDAsMCwwLDQuNDYtNC4ydjBjLjMtMi4xMS0uOTEtNC4xMS0zLjE1LTQuMTFINTAuODlhMS4xNCwxLjE0LDAsMCwxLTEuMTMtMS4xNGgwYTEuMTQsMS4xNCwwLDAsMSwxLjEzLTEuMTNoMi44NWwuODEtNS42NmEuMjYuMjYsMCwwLDEsLjI1LS4yMUg1OGEuMjQuMjQsMCwwLDEsLjE2LjA3LjIzLjIzLDAsMCwxLDAsLjE4bC0uODEsNS42MlpNNzcuMzksMzEuNjJhNS4yOSw1LjI5LDAsMCwxLTQuMTQsMS43NGMtMy45NCwwLTUtMi44OS00LjUxLTYuMzFMNzAsMTguNDRhLjI3LjI3LDAsMCwxLC4yNS0uMjJINzMuNGEuMjEuMjEsMCwwLDEsLjE2LjA4LjIxLjIxLDAsMCwxLDAsLjE3bC0xLjEyLDcuNzVjLS4yNiwxLjg0LDAsMy41LDIuMTUsMy40OXMzLTEuNDgsMy4zMy0zLjQybDEuMTMtNy44NWEuMjcuMjcsMCwwLDEsLjI1LS4yMmgzLjE3YS4yMS4yMSwwLDAsMSwuMTYuMDguMjEuMjEsMCwwLDEsMCwuMTdsLTIsMTQuMjRhLjI2LjI2LDAsMCwxLS4yNS4yMWgtM2EuMjEuMjEsMCwwLDEtLjE3LS4wNy4yMy4yMywwLDAsMS0uMDUtLjE4bC4xNS0xLjA1Wk04OC4yNSwxOS41MWE1LjM2LDUuMzYsMCwwLDEsNC4xMi0xLjczYzMuOTEsMCw1LDIuODgsNC40OCw2LjM0bC0xLjI0LDguNTlhLjI0LjI0LDAsMCwxLS4yNC4yMUg5Mi4yYS4xOS4xOSwwLDAsMS0uMTYtLjA3LjIuMiwwLDAsMS0uMDUtLjE4TDkzLjEsMjVjLjI2LTEuODEuMDctMy41My0yLjEyLTMuNTJzLTMsMS41MS0zLjMsMy40MmwtMS4xNCw3Ljg2YS4yNS4yNSwwLDAsMS0uMjQuMjFIODMuMTNhLjIyLjIyLDAsMCwxLS4xNy0uMDcuMjIuMjIsMCwwLDEsMC0uMThsMi0xNC4yM2EuMjYuMjYsMCwwLDEsLjI1LS4yMmgzYS4xOS4xOSwwLDAsMSwuMTYuMDguMTguMTgsMCwwLDEsLjA1LjE3bC0uMTUsMVptMTQuODksMGE1LjM2LDUuMzYsMCwwLDEsNC4xMi0xLjczYzMuOTEsMCw1LDIuODgsNC40OCw2LjM0bC0xLjI0LDguNTlhLjI1LjI1LDAsMCwxLS4yNC4yMWgtMy4xN2EuMTkuMTksMCwwLDEtLjE2LS4wNy4yLjIsMCwwLDEtLjA1LS4xOEwxMDgsMjVjLjI2LTEuODEuMDctMy41My0yLjEyLTMuNTJzLTMsMS41MS0zLjMxLDMuNDJsLTEuMTMsNy44NmEuMjUuMjUsMCwwLDEtLjI0LjIxSDk4YS4yMi4yMiwwLDAsMS0uMTctLjA3LjIyLjIyLDAsMCwxLDAtLjE4bDItMTQuMjNhLjI2LjI2LDAsMCwxLC4yNC0uMjJoM2EuMTkuMTksMCwwLDEsLjE2LjA4LjIxLjIxLDAsMCwxLC4wNS4xN2wtLjE1LDFabTEyLjQsMTIuNjItMy0xMy42MWEuMjEuMjEsMCwwLDEsMC0uMi4yNC4yNCwwLDAsMSwuMTktLjFoMy4zOGEuMjEuMjEsMCwwLDEsLjIxLjE3bDEuNzUsOC44MSw0LjI2LTguODNhLjI0LjI0LDAsMCwxLC4yMi0uMTVIMTI2YS4yLjIsMCwwLDEsLjE4LjExLjIyLjIyLDAsMCwxLDAsLjIyTDExNi40LDM3Ljc2YS4yNC4yNCwwLDAsMS0uMjIuMTRoLTMuMzlhLjE5LjE5LDAsMCwxLS4xOC0uMTEuMjIuMjIsMCwwLDEsMC0uMjJaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNMjEsNi44NWw5Ljg3LDUuMzZMMjEuNzUsMEE2LjgsNi44LDAsMCwwLDIxLDYuODVaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTYuNTQsMjYuNzNBMi4yNSwyLjI1LDAsMSwxLDE0LjI5LDI5LDIuMjUsMi4yNSwwLDAsMSwxNi41NCwyNi43M1oiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik05LjY3LDEuNzlsMjcuNjQsMTVhMS4zNCwxLjM0LDAsMCwxLDAsMi40MSwyMS40OSwyMS40OSwwLDAsMS02Ljc3LDIuNjRsLTUuNzUsMTEuOHMtMS44Miw0LjE0LTYuODMsMi41NWMyLjEtMi4xLDQuNjQtNCw0LjY0LTcuMjNhNi4wNyw2LjA3LDAsMCwwLTEyLjE0LDBjMCw0LjIyLDQuMTYsNiw2LjQ3LDguOTNhMy44LDMuOCwwLDAsMS0uMzMsNC43OWMtMi44Ny0yLjg0LTguNDItNy42My0xMC43LTEwLjc3YTkuMSw5LjEsMCwwLDEtMS45NS01LjU1LDEwLjQ1LDEwLjQ1LDAsMCwxLDcuMzgtOS40NiwxMi4wNSwxMi4wNSwwLDAsMSwzLjg4LS40N0ExMi41OCwxMi41OCwwLDAsMSwyMC40MSwxOGMyLjQ1LDEuNDQsMy42NCwxLjA2LDUuMzMtLjM2LDEtLjgyLDIuMDktMy40OS40LTQuMTFhMTIuMTQsMTIuMTQsMCwwLDAtMS42OS0uNDJjLTMuMTQtLjYxLTguNjMtMS4xOS0xMC42NS0yLjM0QzEwLjU5LDksOC40Myw1LjM1LDkuNjcsMS43OVoiLz48cGF0aCBjbGFzcz0iY2xzLTYiIGQ9Ik0yMi41NSwyOS4zNWgwWm0wLS4zNkMyMy44MywyMi4yNiwxNywxNS44NCwxMS43NiwxNi44bC4zNS0uMDhxLS40Mi4wOS0uODEuMjFhMTAuNDUsMTAuNDUsMCwwLDAtNy4zOCw5LjQ2LDkuMSw5LjEsMCwwLDAsMiw1LjU1YzIuMjgsMy4xNCw3LjgzLDcuOTMsMTAuNywxMC43N2EzLjgsMy44LDAsMCwwLC4zMy00Ljc5QzE0LjU5LDM1LDEwLjQzLDMzLjIxLDEwLjQzLDI5YTYuMDcsNi4wNywwLDAsMSwxMi4xNCwwWiIvPjxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTkuNjcsMS43OWwyMSwxMS40NGgwbC42LjMzYy41LjM5LDEsMS4xNy4zNSwyLjYxLTEsMi4xNS01LDQuMjMtOS42MSwyLjYsMS40NC40MiwyLjQyLS4wNiwzLjY4LTEuMTIsMS0uODIsMi4wOS0zLjQ5LjQtNC4xMWExMi4xNCwxMi4xNCwwLDAsMC0xLjY5LS40MmMtMy4xNC0uNjEtOC42My0xLjE5LTEwLjY1LTIuMzRDMTAuNTksOSw4LjQzLDUuMzUsOS42NywxLjc5WiIvPjxwYXRoIGNsYXNzPSJjbHMtOCIgZD0iTTkuNjcsMS43OWMyLjE3LDgsMTUuMzgsOC42NiwyMiwxMloiLz48cGF0aCBjbGFzcz0iY2xzLTkiIGQ9Ik0xNi45LDM3LjkyQzE0LjU5LDM1LDEwLjQzLDMzLjIxLDEwLjQzLDI5YTYuMDcsNi4wNywwLDAsMSw1LjMyLTZBOC43OCw4Ljc4LDAsMCwwLDcsMzEuNzVhOC41NCw4LjU0LDAsMCwwLC4xOCwxLjc2YzEuOTEsMi4xNiw0LjY3LDQuNzEsNyw2Ljg3LjkxLjg1LDEuNzUsMS42NSwyLjQ0LDIuMzNhNC4xOCw0LjE4LDAsMCwwLDEtMi4zN2gwQTMuNjYsMy42NiwwLDAsMCwxNi45LDM3LjkyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMTAiIGQ9Ik0yMi41MiwyOS43MWE1LjgxLDUuODEsMCwwLDAsLjA1LS43MkMyMy44MywyMi4yNiwxNywxNS44NCwxMS43NiwxNi44YTEyLjQ5LDEyLjQ5LDAsMCwxLDMuNDItLjM0YzYuODcuMjgsOC43OSw3LjYyLDcuMzQsMTMuMjVaIi8+PHBhdGggY2xhc3M9ImNscy0xMSIgZD0iTTIuMjYsMTQuODRoMGEyLjI3LDIuMjcsMCwwLDEsMi4yNiwyLjI3djIuMjZIMi4yNkEyLjI2LDIuMjYsMCwwLDEsMCwxNy4xMUgwQTIuMjcsMi4yNywwLDAsMSwyLjI2LDE0Ljg0WiIvPjwvZz48L2c+PC9zdmc+\" alt=\"bunny.net\" title=\"bunny.net\" class=\"block\"></a><ul class=\"menu-desktop\"><li class=\"\"><a href=\"/network\">Network</a></li><li class=\"\"><a href=\"/pricing\">Pricing</a></li><li class=\"has-submenu lvl-2  menu--products has-footer\"><a href=\"#\">Products <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\" style=\"height: 789px;\"><li class=\"submenu-title\">Products</li><li class=\"item-level-1  has-submenu is-active\"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-cdn-icon-modern.svg\" alt=\"CDN\" title=\"CDN\"></div><div class=\"item-wr\"><div class=\"mtitle\">CDN</div><p>Lightning-fast global CDN</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">CDN</li><li class=\"item-level-2   is-active\"><a href=\"/cdn/\"><div class=\"icon\"><img src=\"/images/global-network-cdn.svg\" alt=\"Bunny CDN\" title=\"Bunny CDN\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny CDN</div></div></a></li><li class=\"item-level-2   \"><a href=\"/cdn/features/\"><div class=\"icon\"><img src=\"/images/features.svg\" alt=\"CDN Features\" title=\"CDN Features\"></div><div class=\"item-wr\"><div class=\"mtitle\">CDN Features</div></div></a></li><li class=\"item-level-2   \"><a href=\"/cdn/load-balancer/\"><div class=\"icon\"><img src=\"/images/load-balancer.svg\" alt=\"Load Balancer\" title=\"Load Balancer\"></div><div class=\"item-wr\"><div class=\"mtitle\">Load Balancer</div></div></a></li><li class=\"item-level-2   \"><a href=\"/cdn/safehop/\"><div class=\"icon\"><img src=\"/images/safe-hop-bunny.svg\" alt=\"SafeHop™\" title=\"SafeHop™\"></div><div class=\"item-wr\"><div class=\"mtitle\">SafeHop™</div></div></a></li><li class=\"item-level-2   \"><a href=\"/cdn/perma-cache/\"><div class=\"icon\"><img src=\"/images/pc.svg\" alt=\"Perma-Cache\" title=\"Perma-Cache\"></div><div class=\"item-wr\"><div class=\"mtitle\">Perma-Cache</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/cdn\"><div class=\"icon\"><img src=\"/images/adjustable-pricing.svg\" alt=\"CDN Pricing\" title=\"CDN Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">CDN Pricing</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-stream-icon-orange.svg\" alt=\"Stream\" title=\"Stream\"></div><div class=\"item-wr\"><div class=\"mtitle\">Stream</div><p>A better way to deliver online videos</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Stream</li><li class=\"item-level-2   is-active\"><a href=\"/stream/\"><div class=\"icon\"><img src=\"/images/video-delivery.svg\" alt=\"Bunny Stream\" title=\"Bunny Stream\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Stream</div></div></a></li><li class=\"item-level-2   \"><a href=\"/stream/cdn-player/\"><div class=\"icon\"><img src=\"/images/video-player.svg\" alt=\"Media Player\" title=\"Media Player\"></div><div class=\"item-wr\"><div class=\"mtitle\">Media Player</div></div></a></li><li class=\"item-level-2   \"><a href=\"/stream/media-cage-video-content-protection/\"><div class=\"icon\"><img src=\"/images/media-cage.svg\" alt=\"Media Cage\" title=\"Media Cage\"></div><div class=\"item-wr\"><div class=\"mtitle\">Media Cage</div></div></a></li><li class=\"item-level-2   \"><a href=\"/stream/media-cage-enterprise-multi-drm-digital-rights-management/\"><div class=\"icon\"><img src=\"/images/enterprise-drm-mediacage.svg\" alt=\"Enterprise Multi-DRM\" title=\"Enterprise Multi-DRM\"></div><div class=\"item-wr\"><div class=\"mtitle\">Enterprise Multi-DRM</div></div></a></li><li class=\"item-level-2   \"><a href=\"/stream/premium-encoding/\"><div class=\"icon\"><img src=\"/most-reliable-cdn.svg\" alt=\"Premium Encoding\" title=\"Premium Encoding\"></div><div class=\"item-wr\"><div class=\"mtitle\">Premium Encoding</div></div></a></li><li class=\"item-level-2   \"><a href=\"/stream/transcribe-ai/\"><div class=\"icon\"><img src=\"/images/ai-automated-transcribed-subtitles.svg\" alt=\"Transcribe AI\" title=\"Transcribe AI\"></div><div class=\"item-wr\"><div class=\"mtitle\">Transcribe AI</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/stream/\"><div class=\"icon\"><img src=\"/images/adjustable-pricing.svg\" alt=\"Stream Pricing\" title=\"Stream Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Stream Pricing</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-storage-icon-orange.svg\" alt=\"Storage\" title=\"Storage\"></div><div class=\"item-wr\"><div class=\"mtitle\">Storage</div><p>The world's fastest cloud storage</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Storage</li><li class=\"item-level-2   is-active\"><a href=\"/storage/\"><div class=\"icon\"><img src=\"/images/edge-storage.svg\" alt=\"Bunny Storage\" title=\"Bunny Storage\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Storage</div></div></a></li><li class=\"item-level-2   \"><a href=\"/storage/ssd/\"><div class=\"icon\"><img src=\"/images/ssd-storage-bunny.svg\" alt=\"SSD Storage\" title=\"SSD Storage\"></div><div class=\"item-wr\"><div class=\"mtitle\">SSD Storage</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/storage/\"><div class=\"icon\"><img src=\"/images/adjustable-pricing.svg\" alt=\"Storage Pricing\" title=\"Storage Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Storage Pricing</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-optimizer-icon-orange.svg\" alt=\"Optimizer\" title=\"Optimizer\"></div><div class=\"item-wr\"><div class=\"mtitle\">Optimizer</div><p>Powerful image processing &amp; optimization</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Optimizer</li><li class=\"item-level-2   is-active\"><a href=\"/optimizer/\"><div class=\"icon\"><img src=\"/images/image-cdn.svg\" alt=\"Bunny Optimizer\" title=\"Bunny Optimizer\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Optimizer</div></div></a></li><li class=\"item-level-2   \"><a href=\"/optimizer/transform-api/\"><div class=\"icon\"><img src=\"/images/image-optimization.svg\" alt=\"Dynamic Image Processing\" title=\"Dynamic Image Processing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Dynamic Image Processing</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/optimizer/\"><div class=\"icon\"><img src=\"/images/adjustable-pricing.svg\" alt=\"Optimizer Pricing\" title=\"Optimizer Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Optimizer Pricing</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-dns-icon-orange.svg\" alt=\"DNS\" title=\"DNS\"></div><div class=\"item-wr\"><div class=\"mtitle\">DNS</div><p>Next-generation DNS routing</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">DNS</li><li class=\"item-level-2   is-active\"><a href=\"/dns/\"><div class=\"icon\"><img src=\"/images/bunny-scriptable-dns-line.svg\" alt=\"Bunny DNS\" title=\"Bunny DNS\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny DNS</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/dns/\"><div class=\"icon\"><img src=\"/images/adjustable-pricing.svg\" alt=\"DNS Pricing\" title=\"DNS Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">DNS Pricing</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/Magic-Containers-Icon.svg\" alt=\"Magic Containers\" title=\"Magic Containers\"></div><div class=\"item-wr\"><div class=\"mtitle\">Magic Containers</div><p>The best way to deploy globally</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Magic Containers</li><li class=\"item-level-2   is-active\"><a href=\"/magic-containers\"><div class=\"icon\"><img src=\"/images/Orange-Linear-Magic-Containers.svg\" alt=\"Bunny Magic Containers\" title=\"Bunny Magic Containers\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Magic Containers</div></div></a></li><li class=\"item-level-2   \"><a href=\"/docs/magic-containers\"><div class=\"icon\"><img src=\"/images/Orange-linear-icons/magic-containers-documentation-icon-light-orange.svg\" alt=\"Documentation\" title=\"Documentation\"></div><div class=\"item-wr\"><div class=\"mtitle\">Documentation</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/2025-Icons/Bunny-Database.webp\" alt=\"Database\" title=\"Database\"></div><div class=\"item-wr\"><div class=\"mtitle\">Database</div><p>Easily create SQLite-compatible databases</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Database</li><li class=\"item-level-2   is-active\"><a href=\"/database/\"><div class=\"icon\"><img src=\"/images/Bunny-Database-orange.svg\" alt=\"Bunny Database\" title=\"Bunny Database\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Database</div></div></a></li><li class=\"item-level-2   \"><a href=\"/docs/database\"><div class=\"icon\"><img src=\"/images/Orange-linear-icons/database-documentation-icon-orange.svg\" alt=\"Documentation\" title=\"Documentation\"></div><div class=\"item-wr\"><div class=\"mtitle\">Documentation</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/edge-scripting-menu-icon.svg\" alt=\"Edge Scripting\" title=\"Edge Scripting\"></div><div class=\"item-wr\"><div class=\"mtitle\">Edge Scripting</div><p>Deploy and run applications at the edge</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Edge Scripting</li><li class=\"item-level-2   is-active\"><a href=\"/edge-scripting/\"><div class=\"icon\"><img src=\"/edge-scripting-icon-light.svg\" alt=\"Bunny Edge Scripting\" title=\"Bunny Edge Scripting\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Edge Scripting</div></div></a></li><li class=\"item-level-2   \"><a href=\"/docs/scripting/pricing\"><div class=\"icon\"><img src=\"/images/Payment_Option.svg\" alt=\"Edge Scripting Pricing\" title=\"Edge Scripting Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Edge Scripting Pricing</div></div></a></li><li class=\"item-level-2   \"><a href=\"/docs/scripting\"><div class=\"icon\"><img src=\"/edge-scripting-documentation-icon-light.svg\" alt=\"Documentation\" title=\"Documentation\"></div><div class=\"item-wr\"><div class=\"mtitle\">Documentation</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/Bunny-Shield-Icon.svg\" alt=\"Shield\" title=\"Shield\"></div><div class=\"item-wr\"><div class=\"mtitle\">Shield</div><p>Security simplified</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Shield</li><li class=\"item-level-2   is-active\"><a href=\"/shield/\"><div class=\"icon\"><img src=\"/images/WAF-Icon.svg\" alt=\"Bunny Shield\" title=\"Bunny Shield\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Shield</div></div></a></li><li class=\"item-level-2   \"><a href=\"/pricing/#bunny-shield\"><div class=\"icon\"><img src=\"/images/Bunny-Shield-Payment-Icon.svg\" alt=\"Shield Pricing\" title=\"Shield Pricing\"></div><div class=\"item-wr\"><div class=\"mtitle\">Shield Pricing</div></div></a></li><li class=\"item-level-2   \"><a href=\"/docs/shield\"><div class=\"icon\"><img src=\"/images/Shield-Documentation-Icon.svg\" alt=\"Documentation\" title=\"Documentation\"></div><div class=\"item-wr\"><div class=\"mtitle\">Documentation</div></div></a></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/bunny-fonts-icon-orange.svg\" alt=\"Fonts\" title=\"Fonts\"></div><div class=\"item-wr\"><div class=\"mtitle\">Fonts</div><p>First privacy oriented fonts</p></div></a><ul class=\"menu-level-2\" style=\"height: 789px;\"><li class=\"submenu-title\">Fonts</li><li class=\"item-level-2   is-active\"><a href=\"/fonts/\"><div class=\"icon\"><img src=\"/images/bunny-fonts.svg\" alt=\"Bunny Fonts\" title=\"Bunny Fonts\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Fonts</div></div></a></li><li class=\"item-level-2   \"><a href=\"https://fonts.bunny.net/\"><div class=\"icon\"><img src=\"/images/api.svg\" alt=\"Fonts API\" title=\"Fonts API\"></div><div class=\"item-wr\"><div class=\"mtitle\">Fonts API</div></div></a></li></ul></li><li class=\"submenu-footer\"><div class=\"left\">Working on a bigger project?</div><div class=\"right\"><a href=\"/contact-sales/\">Get in touch with sales</a></div></li></ul></li><li class=\"has-submenu lvl-3  menu--solutions has-footer\"><a href=\"#\">Solutions <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\" style=\"height: 309px;\"><li class=\"submenu-title\">Solutions</li><li class=\"item-level-1  has-submenu is-active\"><a href=\"/stream\"><div class=\"icon\"><img src=\"/images/features.svg\" alt=\"By Need\" title=\"By Need\"></div><div class=\"item-wr\"><div class=\"mtitle\">By Need</div></div></a><ul class=\"menu-level-2\" style=\"height: 309px;\"><li class=\"submenu-title\">By Need</li><li class=\"item-level-2  has-submenu is-active\"><a href=\"#\"><div class=\"icon\"><img src=\"/images/video-delivery.svg\" alt=\"Video and Streaming\" title=\"Video and Streaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Video and Streaming</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Video and Streaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/video-delivery\"><div class=\"item-wr\"><div class=\"mtitle\">Video Delivery</div><p>Deliver the best video experience.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/stream/media-cage-video-content-protection\"><div class=\"item-wr\"><div class=\"mtitle\">Media Cage</div><p>Keep your videos secured and safe.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/stream/media-cage-enterprise-multi-drm-digital-rights-management/\"><div class=\"item-wr\"><div class=\"mtitle\">Enterprise Multi-DRM</div><p>Hollywood grade video protection. </p></div></a></li><li class=\"item-level-3  \"><a href=\"/stream/transcribe-ai/\"><div class=\"item-wr\"><div class=\"mtitle\">Transcribe AI</div><p>Generate captions with a single click</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/edge-storage.svg\" alt=\"Storage and Delivery\" title=\"Storage and Delivery\"></div><div class=\"item-wr\"><div class=\"mtitle\">Storage and Delivery</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Storage and Delivery</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/gaming-cdn\"><div class=\"item-wr\"><div class=\"mtitle\">Game Delivery</div><p>Best Gaming experience at any scale.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/software-distribution\"><div class=\"item-wr\"><div class=\"mtitle\">Software Distribution</div><p>Fastest storage for fastest downloads.</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/www.svg\" alt=\"Website Performance\" title=\"Website Performance\"></div><div class=\"item-wr\"><div class=\"mtitle\">Website Performance</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Website Performance</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/website-acceleration\"><div class=\"item-wr\"><div class=\"mtitle\">Website Acceleration</div><p>Supercharge your Website</p></div></a></li><li class=\"item-level-3  \"><a href=\"/cdn/perma-cache\"><div class=\"item-wr\"><div class=\"mtitle\">Permanent Caching</div><p>Permanently store files on the edge.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/optimizer/transform-api\"><div class=\"item-wr\"><div class=\"mtitle\">Dynamic Image Processing</div><p>Say goodbye to slow loading images</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/wordpress-cdn\"><div class=\"item-wr\"><div class=\"mtitle\">CDN for WordPress</div><p>#1 CDN for WordPress on the market</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/security.svg\" alt=\"Security and Protection\" title=\"Security and Protection\"></div><div class=\"item-wr\"><div class=\"mtitle\">Security and Protection</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Security and Protection</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/cdn-security\"><div class=\"item-wr\"><div class=\"mtitle\">CDN Security</div><p>No more downtimes ever again</p></div></a></li><li class=\"item-level-3  \"><a href=\"/network/ddos-protection\"><div class=\"item-wr\"><div class=\"mtitle\">DDoS Protection</div><p>DDoS Protection at the Network Edge</p></div></a></li></ul></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/by-industry.svg\" alt=\"By Industry\" title=\"By Industry\"></div><div class=\"item-wr\"><div class=\"mtitle\">By Industry</div></div></a><ul class=\"menu-level-2\" style=\"height: 309px;\"><li class=\"submenu-title\">By Industry</li><li class=\"item-level-2  has-submenu is-active\"><a href=\"#\"><div class=\"icon\"><img src=\"/images/pc.svg\" alt=\"Streaming\" title=\"Streaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Streaming</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Streaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/video-delivery/\"><div class=\"item-wr\"><div class=\"mtitle\">Video Delivery</div><p>Improve your video delivery.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/stream/transcribe-ai/\"><div class=\"item-wr\"><div class=\"mtitle\">Transcribe AI</div><p>Generate captions with a single click</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/ecommerce-bunny-net.svg\" alt=\"Ecommerce\" title=\"Ecommerce\"></div><div class=\"item-wr\"><div class=\"mtitle\">Ecommerce</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Ecommerce</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/website-acceleration/\"><div class=\"item-wr\"><div class=\"mtitle\">Website Acceleration</div><p>Supercharge your website</p></div></a></li><li class=\"item-level-3  \"><a href=\"/optimizer/transform-api/\"><div class=\"item-wr\"><div class=\"mtitle\">Image Optimization</div><p>Optimize and compress images</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/wordpress-cdn/\"><div class=\"item-wr\"><div class=\"mtitle\">CDN for WordPress</div><p>Improve your loading speeds</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/cdn-security/\"><div class=\"item-wr\"><div class=\"mtitle\">CDN Security</div><p>Take control of your security</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/pc.svg\" alt=\"Gaming\" title=\"Gaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Gaming</div></div></a><ul class=\"menu-level-3\" style=\"height: 309px;\"><li class=\"submenu-title\">Gaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/gaming-cdn/\"><div class=\"item-wr\"><div class=\"mtitle\">Gaming CDN</div><p>Deliver best Gaming experience</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/software-distribution/\"><div class=\"item-wr\"><div class=\"mtitle\">Software Distribution</div><p>Supercharge your global downloads</p></div></a></li></ul></li></ul></li><li class=\"submenu-footer\"><div class=\"left\">See how bunny.net helped other companies reach the next level.</div><div class=\"right\"><a href=\"/customers/\">Bunny case studies</a></div></li></ul></li><li class=\"has-submenu lvl-1  \"><a href=\"#\">Resources <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\" style=\"height: 529px;\"><li class=\"submenu-title\">Resources</li><li class=\"item-level-1   is-active\"><a href=\"/about/\"><div class=\"icon\"><img src=\"/images/bunny-passion.svg\" alt=\"About bunny.net\" title=\"About bunny.net\"></div><div class=\"item-wr\"><div class=\"mtitle\">About bunny.net</div><p>Learn more about our goals, values and mission</p></div></a></li><li class=\"item-level-1   \"><a href=\"/careers/\"><div class=\"icon\"><img src=\"/images/frame-1914.svg\" alt=\"Bunny Careers\" title=\"Bunny Careers\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Careers</div><p>Help us shape the future of the internet</p></div></a></li><li class=\"item-level-1   \"><a href=\"/blog/\"><div class=\"icon\"><img src=\"/images/check-list.svg\" alt=\"Bunny Blog\" title=\"Bunny Blog\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Blog</div><p>Keep up to date with our announcements</p></div></a></li><li class=\"item-level-1   \"><a href=\"/super-bunnies-cdn-support/\"><div class=\"icon\"><img src=\"/images/super-bunny.svg\" alt=\"Super Bunnies™\" title=\"Super Bunnies™\"></div><div class=\"item-wr\"><div class=\"mtitle\">Super Bunnies™</div><p>The best support in CDN business</p></div></a></li><li class=\"item-level-1   \"><a href=\"/academy/\"><div class=\"icon\"><img src=\"/images/learning-bunny.svg\" alt=\"Bunny Academy\" title=\"Bunny Academy\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Academy</div><p>Learn about networking, cyber security and how the internet works. </p></div></a></li><li class=\"item-level-1   \"><a href=\"/contact/\"><div class=\"icon\"><img src=\"/images/get-in-touch-with-us.svg\" alt=\"Contact Us\" title=\"Contact Us\"></div><div class=\"item-wr\"><div class=\"mtitle\">Contact Us</div><p>Get in touch with bunny.net team</p></div></a></li><li class=\"submenu-footer\"><div class=\"left\"></div><div class=\"right\"><a href=\"\"></a></div></li></ul></li><li class=\"cta-navbar-secondary\"><a href=\"https://dash.bunny.net/auth/login?pk_buttonlocation=menu\">Login</a></li><li class=\"cta-navbar-primary\"><a href=\"https://dash.bunny.net/auth/register?pk_buttonlocation=menu\">Get Started</a></li></ul><div id=\"menu-toggle\" class=\"menu-toggle \"><div class=\"menu-inner\"></div></div></nav></div></header><div class=\"nav-mobile-wr\"><ul class=\"menu-mobile\"><li class=\"\"><a href=\"/network\">Network</a></li><li class=\"\"><a href=\"/pricing\">Pricing</a></li><li class=\"has-submenu lvl-1  has-footer\"><a href=\"#\">Products <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\"><li class=\"submenu-title\">Products</li><li class=\"item-level-1   is-active\"><a href=\"/cdn/\"><div class=\"item-wr\"><div class=\"mtitle\">CDN</div><p>Lightning-fast global CDN</p></div></a></li><li class=\"item-level-1   \"><a href=\"/stream/\"><div class=\"item-wr\"><div class=\"mtitle\">Stream</div><p>A better way to deliver online videos</p></div></a></li><li class=\"item-level-1   \"><a href=\"/storage/\"><div class=\"item-wr\"><div class=\"mtitle\">Storage</div><p>The world's fastest cloud storage</p></div></a></li><li class=\"item-level-1   \"><a href=\"/edge-scripting/\"><div class=\"item-wr\"><div class=\"mtitle\">Edge Scripting</div><p>Deploy and run applications at the edge</p></div></a></li><li class=\"item-level-1   \"><a href=\"/database/\"><div class=\"item-wr\"><div class=\"mtitle\">Database</div><p>Easily create SQLite-compatible databases</p></div></a></li><li class=\"item-level-1   \"><a href=\"/magic-containers/\"><div class=\"item-wr\"><div class=\"mtitle\"> Magic Containers</div><p>The best way to deploy globally</p></div></a></li><li class=\"item-level-1   \"><a href=\"/shield/\"><div class=\"icon\"><img src=\"/images/Bunny-Shield-Icon.svg\" alt=\"Shield\" title=\"Shield\"></div><div class=\"item-wr\"><div class=\"mtitle\">Shield</div><p>Security simplified</p></div></a></li><li class=\"item-level-1   \"><a href=\"/optimizer/\"><div class=\"item-wr\"><div class=\"mtitle\">Optimizer</div><p>Powerful image processing &amp; optimization</p></div></a></li><li class=\"item-level-1   \"><a href=\"/dns/\"><div class=\"item-wr\"><div class=\"mtitle\">DNS</div><p>Next-generation DNS routing</p></div></a></li><li class=\"item-level-1   \"><a href=\"/fonts/\"><div class=\"item-wr\"><div class=\"mtitle\">Fonts</div><p>First privacy oriented fonts</p></div></a></li><li class=\"submenu-footer\"><div class=\"left\">Working on a bigger project?</div><div class=\"right\"><a href=\"/contact-sales/\">Get in touch with sales</a></div></li></ul></li><li class=\"has-submenu lvl-3  menu--solutions has-footer\"><a href=\"#\">Solutions <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\"><li class=\"submenu-title\">Solutions</li><li class=\"item-level-1  has-submenu is-active\"><a href=\"/stream\"><div class=\"icon\"><img src=\"/images/features.svg\" alt=\"By Need\" title=\"By Need\"></div><div class=\"item-wr\"><div class=\"mtitle\">By Need</div></div></a><ul class=\"menu-level-2\"><li class=\"submenu-title\">By Need</li><li class=\"item-level-2  has-submenu is-active\"><a href=\"#\"><div class=\"icon\"><img src=\"/images/video-delivery.svg\" alt=\"Video and Streaming\" title=\"Video and Streaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Video and Streaming</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Video and Streaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/video-delivery\"><div class=\"item-wr\"><div class=\"mtitle\">Video Delivery</div><p>Deliver the best video experience.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/stream/media-cage-video-content-protection\"><div class=\"item-wr\"><div class=\"mtitle\">Media Cage</div><p>Keep your videos secured and safe.</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/edge-storage.svg\" alt=\"Storage and Delivery\" title=\"Storage and Delivery\"></div><div class=\"item-wr\"><div class=\"mtitle\">Storage and Delivery</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Storage and Delivery</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/gaming-cdn\"><div class=\"item-wr\"><div class=\"mtitle\">Game Delivery</div><p>Best Gaming experience at any scale.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/software-distribution\"><div class=\"item-wr\"><div class=\"mtitle\">Software Distribution</div><p>Fastest storage for fastest downloads.</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/www.svg\" alt=\"Website Performance\" title=\"Website Performance\"></div><div class=\"item-wr\"><div class=\"mtitle\">Website Performance</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Website Performance</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/website-acceleration\"><div class=\"item-wr\"><div class=\"mtitle\">Website Acceleration</div><p>Supercharge your Website</p></div></a></li><li class=\"item-level-3  \"><a href=\"/cdn/perma-cache\"><div class=\"item-wr\"><div class=\"mtitle\">Permanent Caching</div><p>Permanently store files on the edge.</p></div></a></li><li class=\"item-level-3  \"><a href=\"/optimizer/transform-api\"><div class=\"item-wr\"><div class=\"mtitle\">Dynamic Image Processing</div><p>Say goodbye to slow loading images</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/wordpress-cdn\"><div class=\"item-wr\"><div class=\"mtitle\">CDN for WordPress</div><p>#1 CDN for WordPress on the market</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/security.svg\" alt=\"Security and Protection\" title=\"Security and Protection\"></div><div class=\"item-wr\"><div class=\"mtitle\">Security and Protection</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Security and Protection</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/cdn-security\"><div class=\"item-wr\"><div class=\"mtitle\">CDN Security</div><p>No more downtimes ever again</p></div></a></li><li class=\"item-level-3  \"><a href=\"/network/ddos-protection\"><div class=\"item-wr\"><div class=\"mtitle\">DDoS Protection</div><p>DDoS Protection at the Network Edge</p></div></a></li></ul></li></ul></li><li class=\"item-level-1  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/by-industry.svg\" alt=\"By Industry\" title=\"By Industry\"></div><div class=\"item-wr\"><div class=\"mtitle\">By Industry</div></div></a><ul class=\"menu-level-2\"><li class=\"submenu-title\">By Industry</li><li class=\"item-level-2  has-submenu is-active\"><a href=\"#\"><div class=\"icon\"><img src=\"/images/pc.svg\" alt=\"Streaming\" title=\"Streaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Streaming</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Streaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/video-delivery/\"><div class=\"item-wr\"><div class=\"mtitle\">Video Delivery</div><p>Improve your video delivery.</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/ecommerce-bunny-net.svg\" alt=\"Ecommerce\" title=\"Ecommerce\"></div><div class=\"item-wr\"><div class=\"mtitle\">Ecommerce</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Ecommerce</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/website-acceleration/\"><div class=\"item-wr\"><div class=\"mtitle\">Website Acceleration</div><p>Supercharge your website</p></div></a></li><li class=\"item-level-3  \"><a href=\"/optimizer/transform-api/\"><div class=\"item-wr\"><div class=\"mtitle\">Image Optimization</div><p>Optimize and compress images</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/wordpress-cdn/\"><div class=\"item-wr\"><div class=\"mtitle\">CDN for WordPress</div><p>Improve your loading speeds</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/cdn-security/\"><div class=\"item-wr\"><div class=\"mtitle\">CDN Security</div><p>Take control of your security</p></div></a></li></ul></li><li class=\"item-level-2  has-submenu \"><a href=\"#\"><div class=\"icon\"><img src=\"/images/pc.svg\" alt=\"Gaming\" title=\"Gaming\"></div><div class=\"item-wr\"><div class=\"mtitle\">Gaming</div></div></a><ul class=\"menu-level-3\"><li class=\"submenu-title\">Gaming</li><li class=\"item-level-3  is-active\"><a href=\"/solutions/gaming-cdn/\"><div class=\"item-wr\"><div class=\"mtitle\">Gaming CDN</div><p>Deliver best Gaming experience</p></div></a></li><li class=\"item-level-3  \"><a href=\"/solutions/software-distribution/\"><div class=\"item-wr\"><div class=\"mtitle\">Software Distribution</div><p>Supercharge your global downloads</p></div></a></li></ul></li></ul></li><li class=\"submenu-footer\"><div class=\"left\">See how bunny.net helped other companies reach the next level.</div><div class=\"right\"><a href=\"/customers/\">Bunny case studies</a></div></li></ul></li><li class=\"has-submenu lvl-1  \"><a href=\"#\">Resources <i class=\"fas fa-chevron-down\"></i></a><ul class=\"menu-level-1\"><li class=\"submenu-title\">Resources</li><li class=\"item-level-1   is-active\"><a href=\"/about/\"><div class=\"icon\"><img src=\"/images/bunny-passion.svg\" alt=\"About bunny.net\" title=\"About bunny.net\"></div><div class=\"item-wr\"><div class=\"mtitle\">About bunny.net</div><p>Learn more about our goals, values and mission</p></div></a></li><li class=\"item-level-1   \"><a href=\"/careers/\"><div class=\"icon\"><img src=\"/images/frame-1914.svg\" alt=\"Bunny Careers\" title=\"Bunny Careers\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Careers</div><p>Help us shape the future of the internet</p></div></a></li><li class=\"item-level-1   \"><a href=\"/blog/\"><div class=\"icon\"><img src=\"/images/check-list.svg\" alt=\"Bunny Blog\" title=\"Bunny Blog\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Blog</div><p>Keep up to date with our announcements</p></div></a></li><li class=\"item-level-1   \"><a href=\"/academy/\"><div class=\"icon\"><img src=\"/images/learning-bunny.svg\" alt=\"Bunny Academy\" title=\"Bunny Academy\"></div><div class=\"item-wr\"><div class=\"mtitle\">Bunny Academy</div><p>Easy way to learn how the internet works</p></div></a></li><li class=\"item-level-1   \"><a href=\"/super-bunnies-cdn-support/\"><div class=\"item-wr\"><div class=\"mtitle\">Super Bunnies™</div><p>The best support In the CDN business</p></div></a></li><li class=\"item-level-1   \"><a href=\"/contact\"><div class=\"icon\"><img src=\"/images/get-in-touch-with-us.svg\" alt=\"Contact Us\" title=\"Contact Us\"></div><div class=\"item-wr\"><div class=\"mtitle\">Contact Us</div><p>Get in touch with bunny.net team</p></div></a></li></ul></li><li class=\"cta-navbar-secondary\"><a href=\"https://dash.bunny.net/auth/login?pk_buttonlocation=menu\">Login</a></li><li class=\"cta-navbar-primary\"><a href=\"https://dash.bunny.net/auth/register?pk_buttonlocation=menu\">Get Started</a></li></ul></div><link rel=\"preconnect\" href=\"https://fonts.bunny.net\"><link href=\"https://fonts.bunny.net/css2?family=Rubik:wght@300;400;500;600;700&amp;display=swap\" rel=\"stylesheet\"><style> .section:first-child > .block.hero-block-landing {\n padding-top: 130px;\n}\n\n.hero-block-landing .intro {\n  font-size: 2.2rem;\n  line-height: 1.4;\n} .cdn-lp-cta-banner .content {\n  margin-right: 0px;\n  width: 100%;\n}\n\n.homepage-landing-products .card-image {\nmax-height: 600px;\n}</style><svg width=\"0\" height=\"0\" viewBox=\"0 0 1 1\" xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\"></svg><main class=\"main\"><section class=\"section-wrapper bg-gradient-light-blue reverse-gradient\"><section class=\"section bg--solid--dark-blue layout--content pb-none border-rounded-strong\"><section class=\"block block__hero hero-block-landing bg-fullwidth text-left has-image hero-block-landing\"><div class=\"container\"><div class=\"row\"><div class=\"hero-col col-lg-6\"><h2 class=\"is-desktop\">The global edge platform that <br>truly hops</h2><h2 class=\"is-mobile\">The global edge platform that truly hops</h2><p class=\"intro\">Give your users speed they'll love, security they'll trust, and reliability they'll remember. bunny.net brings together CDN, security, and compute into a single lightning-fast platform, designed to give you the edge. Literally.</p><div class=\"cta-wr \"><div class=\"cta-wr \" style=\"text-align: left;\"><a class=\"cta cta-primary\" href=\"https://dash.bunny.net/auth/register?pk_buttonlocation=hero&amp;pk_buttonurl=homepage\">Try FREE for 14 Days</a></div><p class=\"cta-subtext\">No credit card required. Complete setup in 2 minutes.</p></div></div></div><img src=\"/images/bunnynet-the-best-content-delivery-network-cdn.jpg\" alt=\"bunnynet Content Delivery Network Bunny CDN\" title=\"bunnynet Content Delivery Network Bunny CDN\" class=\"hero-cover-image is-desktop\"></div></section><div class=\"block__rating block__rating--labeled block\"><div class=\"block-rating__ratings\" style=\"justify-content: center;\"><div class=\"trustpilot-widget\" data-locale=\"en-US\" data-template-id=\"5419b732fbfb950b10de65e5\" data-businessunit-id=\"60ae96c09f902b0001b4569c\" data-style-height=\"24px\" data-style-width=\"100%\" data-token=\"5db9c78b-d326-49cd-833f-4ff46d856fb1\" data-theme=\"dark\" style=\"position: relative;\"><iframe title=\"Customer reviews powered by Trustpilot\" loading=\"auto\" src=\"https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&amp;businessunitId=60ae96c09f902b0001b4569c#locale=en-US&amp;styleHeight=24px&amp;styleWidth=100%25&amp;token=5db9c78b-d326-49cd-833f-4ff46d856fb1&amp;theme=dark\" style=\"position: relative; height: 24px; width: 100%; border-style: none; display: block; overflow: hidden;\"></iframe></div><a href=\"https://www.g2.com/products/bunnycdn/reviews\" class=\"block-rating block-rating--orange\" target=\"_blank\" rel=\"noopener noreferrer\"><div class=\"block-rating__logo\"><img src=\"/images/g2-circle-icon.svg\" alt=\"G2 ALT text\" title=\"G2 Title text\"></div><div class=\"block-rating__info\"><div class=\"block-rating__rating\"><span>4.8</span><i class=\"fa fa-star\"></i></div><div class=\"block-rating__platform\">on G2</div></div></a></div><p class=\"block-rating__title\">Join 1,500,000+ websites already powered by bunny.net</p></div><div class=\"section-shadow layout--content\"></div></section></section><section class=\"section bg--solid--light-blue layout--full pt-none pb-none\"><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 5rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 5rem;\"></div></div><div class=\"rfm-marquee-container carousel-logo\" style=\"--pause-on-hover: running; --pause-on-click: running; --width: 100%; --transform: none;\"><div class=\"rfm-marquee\" style=\"--play: running; --direction: reverse; --duration: 94.49322916666667s; --delay: 0s; --iteration-count: infinite; --min-width: auto;\"><div class=\"rfm-initial-child-container\"><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/AppSumo-logo-grey.svg\" alt=\"AppSumo logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Hyundai-logo-grey.svg\" alt=\"Hyundai logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/NZXT-logo-grey.svg\" alt=\"NZXT logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Nitropack-logo-grey.svg\" alt=\"NitroPack logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Padlet-Logo-Gre.svg\" alt=\"Padlet logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Samsungfood-logo-grey.svg\" alt=\"Samsung Food logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Shortpixel-logo-grey.svg\" alt=\"Shortpixel logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/Streamable-logo-grey.svg\" alt=\"Streamable logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; margin-right: 3rem;\"><img src=\"/images/logos-companies-grey/TCL-Logo-Grey.svg\" alt=\"TCL logo\" style=\"height: 3rem;\"></div></div><div class=\"rfm-child\" style=\"--transform: none;\"><div class=\"carousel-logo__item\" style=\"margin-left: 3rem; ma\n<!-- truncated -->\ncale-y: 1; --image-width: 100%;\"><img class=\"btabs-media__image image--native\" src=\"/images/Animated-Bunnies/Bunny-Protection.svg\" alt=\"bunny net protect with waf\" style=\"translate: 13%; max-width: 74%;\"></div><div class=\"hidden\" style=\"--translate-x: 0rem; --translate-y: 0rem; --scale-x: 1; --scale-y: 1; --image-width: 100%;\"><img class=\"btabs-media__image image--native\" src=\"/images/Animated-Bunnies/Bunny-Hologram-Globe.svg\" alt=\"bunnynet ship smarter globally\" style=\"translate: 13%; max-width: 74%;\"></div></div></div></div></div></div></div><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 3rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 3rem;\"></div></div><div class=\"block__checkmarks \"><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>From $1/month</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>No hidden fees</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>Perma-caching</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>Real-time monitoring</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>DDoS protection</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>Free SSL certificate</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>Optimized for video</strong></span></div><div class=\"checkmark col-6 col-md-4 col-lg-3\"><img class=\"checkmark__icon\" src=\"/images/icons/orange-checkmark.svg\" alt=\"Orange checkmark icon\" title=\"Orange checkmark title\"><span class=\"checkmark__name\"><strong>Pay-as-you-go pricing</strong></span></div></div><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 5rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 15rem;\"></div></div><section class=\"block block__text text-center\"><div class=\"container\"><div class=\"title-wr\"><h2>A global network built for more than speed</h2></div><div class=\"text-formatted text-normal\"><p>Speed is just the beginning. Our network is built for resilience, security, and scale, so your users get a smooth, seamless experience every time they connect. With a presence across 6 continents and 82 countries (and counting), performance follows them everywhere.</p></div></div></section><section class=\"block block__numbers_v2 block__numbers block   \"><div class=\"container\"><ul style=\"justify-content: space-evenly;\"><li><div class=\"numbers-wr\" style=\"text-align: center;\"><div class=\"value-holder flex items-end flex-start gap-0\"><p class=\"value\" style=\"font-size: 7.8rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">24</p><p class=\"value\" style=\"font-size: 5.4rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">&nbsp;ms</p></div><p class=\"text\" style=\"font-size: 2.4rem;\">average global latency</p></div></li><li><div class=\"numbers-wr\" style=\"text-align: center;\"><div class=\"value-holder flex items-end justify-center gap-0\"><p class=\"value\" style=\"font-size: 7.8rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">119</p><p class=\"value\" style=\"font-size: 5.4rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">+</p></div><p class=\"text\" style=\"font-size: 2.4rem;\">global PoPs</p></div></li><li><div class=\"numbers-wr\" style=\"text-align: center;\"><div class=\"value-holder flex items-end flex-start gap-0\"><p class=\"value ml-[-9px]\" style=\"font-size: 7.8rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">1.5</p><p class=\"value\" style=\"font-size: 5.4rem; line-height: 0.65; color: rgb(253, 141, 50); margin-bottom: 0.1rem;\">+&nbsp;mil</p></div><p class=\"text\" style=\"font-size: 2.4rem;\">powered websites worldwide</p></div></li></ul></div></section><section class=\"block block__video_embed \"><div class=\"container\"><div class=\"row\"><div><div class=\"video-wr\"><video preload=\"auto\" loop=\"\" autoplay=\"\" muted=\"\" playsinline=\"\" style=\"visibility: visible;\"><source src=\"https://Bunny-Reddit.b-cdn.net/globe%20animation_2.webm\" type=\"video/webm\"></video></div></div></div></div></section><section class=\"block__cta_banner block  cdn-lp-cta-banner\"><div class=\"container\"><div class=\"banner-wr\"><div class=\"content\"><img src=\"/images/Animated-Bunnies/Bunny-Robot-Ball.svg\" alt=\"Bunny CDN\" title=\"Bunny CDN\" class=\"min-w-[50px]\" style=\"--translate-x: -3rem; --translate-y: -2rem; --scale-x: 2.5; --scale-y: 2.5;\"><div class=\"content-wr\"><h4>Unlock every corner of the globe</h4><p>Get started in seconds. No credit card required. Cancel anytime.</p></div></div><div class=\"cta-wr \" style=\"text-align: left;\"><a class=\"cta cta-primary\" href=\"https://dash.bunny.net/auth/register?pk_buttonlocation=cta2&amp;pk_buttonurl=homepage\">Start 14-Day FREE Trial</a></div></div></div></section><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 3rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 5rem;\"></div></div><section class=\"block block__large_card  numbers-three-columns  \"><div class=\"container\"><div class=\"card\" style=\"background-color: rgb(2, 46, 87); color: rgb(255, 255, 255); height: auto;\"><div class=\"row\"><div class=\"col-lg-6 \"><div class=\"content-wr\"><h3>The best support in the CDN business</h3><div class=\"text-formatted\"><span style=\"font-weight: 200;\">No more waiting around for the support you need right now. Our Super Bunnies are here for you <strong>24 hours a day, 7 days a week, 365 days a year</strong>. We've built a team of <strong>in-house</strong> experts that will help you throughout every process or problem.\n<br>\n<br>\nForget about annoying support tiers and get instant help with email tickets, live chat, or a private Slack channel.</span></div></div><section class=\"partial partial__features\"><div class=\"item icon-left\"><div class=\"title-wr\"><div class=\"icon\"><img src=\"/images/24-7-support.svg\" alt=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;5 min&lt;/p&gt;\" title=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;5 min&lt;/p&gt;\"></div><div class=\"title\"><p style=\"font-size:3.5rem\">5 min</p></div></div><div class=\"subtitle\"><p style=\"font-size:1.35rem\">FIRST RESPONSE TIME</p></div></div><div class=\"item icon-left\"><div class=\"title-wr\"><div class=\"icon\"><img src=\"/images/Adjustable_Pricing.svg\" alt=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;3 hrs&lt;/p&gt;\" title=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;3 hrs&lt;/p&gt;\"></div><div class=\"title\"><p style=\"font-size:3.5rem\">3 hrs</p></div></div><div class=\"subtitle\"><p style=\"font-size:1.35rem\">AVERAGE SOLVE TIME</p></div></div><div class=\"item icon-left\"><div class=\"title-wr\"><div class=\"icon\"><img src=\"/images/10-sec-skip.svg\" alt=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;24/7&lt;/p&gt;\" title=\"&lt;p style=&quot;font-size:3.5rem&quot;&gt;24/7&lt;/p&gt;\"></div><div class=\"title\"><p style=\"font-size:3.5rem\">24/7</p></div></div><div class=\"subtitle\"><p style=\"font-size:1.35rem\">AVAILABILITY</p></div></div></section></div></div><img class=\"card-image\" src=\"/images/Animated-Bunnies/Bunny-Controlling-Hovering.svg\" style=\"translate: 12rem -7.3rem; scale: 1.3;\"></div></div></section><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 0rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 0rem;\"></div></div><section class=\"block block__text mb-small text-center\"><div class=\"container\"><div class=\"title-wr\"><h2 class=\"is-desktop\"><span style=\"font-weight: 200;\">Join</span> 100k+<span style=\"font-weight: 200;\"> happy customers</span></h2><h2 class=\"is-mobile\"><span style=\"font-weight: 200;\">Join</span> 100k+ happy customers</h2></div></div></section><div class=\"block__rating block__rating--labeled block\"><div class=\"block-rating__ratings\" style=\"justify-content: center;\"><a href=\"https://www.g2.com/products/bunnycdn/reviews\" class=\"block-rating block-rating--blue\" target=\"_blank\" rel=\"noopener noreferrer\"><div class=\"block-rating__logo\"><img src=\"/images/Logos-companies/G2BlueLogo.svg\" alt=\"G2 ALT text\" title=\"G2 Title text\"></div><div class=\"block-rating__info\"><div class=\"block-rating__rating\"><span>4.8</span><i class=\"fa fa-star\"></i></div><div class=\"block-rating__platform\">on G2</div></div></a><div class=\"trustpilot-widget\" data-locale=\"en-US\" data-template-id=\"5419b732fbfb950b10de65e5\" data-businessunit-id=\"60ae96c09f902b0001b4569c\" data-style-height=\"24px\" data-style-width=\"100%\" data-token=\"5db9c78b-d326-49cd-833f-4ff46d856fb1\" data-theme=\"light\" style=\"position: relative;\"><iframe title=\"Customer reviews powered by Trustpilot\" loading=\"auto\" src=\"https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&amp;businessunitId=60ae96c09f902b0001b4569c#locale=en-US&amp;styleHeight=24px&amp;styleWidth=100%25&amp;token=5db9c78b-d326-49cd-833f-4ff46d856fb1&amp;theme=light\" style=\"position: relative; height: 24px; width: 100%; border-style: none; display: block; overflow: hidden;\"></iframe></div></div></div><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 10rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 10rem;\"></div></div><div class=\"block\"><div class=\"container\"><div class=\"row\"><div class=\"col-12\"><div class=\"block__case-study-panel block \"><div class=\"case-study  fading-in\" style=\"position: relative;\"><div class=\"case-study__content\"><h3 class=\"case-study__title\">Recipe for success</h3><p class=\"case-study__description\">By using Bunny CDN, we enhance content delivery, ensuring faster speeds at a lower cost.\n</p></div><div class=\"case-study__author\"><img class=\"author-image\" src=\"/images/portraits/case-study-panel/Dmitry-Muzyka128x128.png\" alt=\"Dmitry Muzyka\"><div class=\"case-study__credit\"><h4 class=\"author-name\">Dmitry Muzyka</h4><p class=\"author-details\">SRE Samsung Food</p></div></div></div><div class=\"tile tile--single scale-on-hover shadow-on-hover\" style=\"cursor: default;\"><div class=\"logo logo--tile\"><img src=\"/images/Logos-companies/case-study-tile-logo/SamsungFood-Logo-White-Case-study-tile.svg\" alt=\"Samsung Food\"></div><p class=\"tile__title tile__title--long\"><span class=\"text-orange-gradient\">5-STAR IMAGE OPTIMIZATION</span> FOR SAMSUNG FOOD</p><p class=\"tile__title tile__title--short\"><span class=\"text-orange-gradient\">5-STAR IMAGE OPTIMIZATION</span> FOR SAMSUNG FOOD</p><div class=\"btn btn--primary tile__cta\">Read the case study<span class=\"with-arrow\"></span></div></div></div></div></div></div></div><div class=\"case-controller\"><div class=\"case-controller__item\"><div class=\"text-with-logo scale-on-hover\"><div class=\"text-with-logo__text\">5-star image optimization</div><img src=\"/images/Logos-companies/case-study-control-panel/SamsungFood-Logo-Black-Case-study-control-column.svg\" alt=\"Company logo\" class=\"text-with-logo__logo\"></div></div><div class=\"case-controller__item\"><div class=\"text-with-logo scale-on-hover\"><div class=\"text-with-logo__text\">Streamlined global content</div><img src=\"/images/Logos-companies/case-study-control-panel/System76-Logo-Black-case-study-control-column.svg\" alt=\"Company logo\" class=\"text-with-logo__logo\"></div></div><div class=\"case-controller__item\"><div class=\"text-with-logo scale-on-hover\"><div class=\"text-with-logo__text\">Improved update deployment</div><img src=\"/images/Logos-companies/case-study-control-panel/NZXT-Logo-Black-case-study-control-column.svg\" alt=\"Company logo\" class=\"text-with-logo__logo\"></div></div><div class=\"case-controller__item\"><div class=\"text-with-logo scale-on-hover\"><div class=\"text-with-logo__text\">Boosted speed &amp; availability</div><img src=\"/images/Logos-companies/case-study-control-panel/OTTSolutuions-Logo-Black-case-study.svg\" alt=\"Company logo\" class=\"text-with-logo__logo\"></div></div></div><div class=\"block__divider\"><div class=\"dividing-space dividing-space--mobile\" style=\"height: 10rem;\"></div><div class=\"dividing-space dividing-space--desktop\" style=\"height: 15rem;\"></div></div><div class=\"block__engagement_panel flex h-fit w-full justify-center \"><div class=\"flex w-full max-w-xl justify-center xl:max-w-lg lg:max-w-md md:px-4\"><div class=\"flex flex-1 items-center bg-text-primary py-12 pl-24 text-[#fff] border-rounded-strong lg:pr-24 sm:px-10\"><div class=\"w-2/3 lg:w-full\"><h2 class=\"text-4xl mb-10 font-bold text-[#fff]\" style=\"color: rgb(255, 255, 255); font-size: 4.5rem;\"><span style=\"font-weight: normal;\">Hop on the fastest delivery</span></h2><p class=\"text-lg mt-4 text-[#fff]\" style=\"color: rgb(255, 255, 255); font-size: 2.4rem; line-height: 1.4;\"><span style=\"font-weight: 200;\">Experience a new era of content delivery. Beat the competition with top-tier speed, security, and reliability. </span></p><div class=\"sm:items-left mt-6 flex flex-wrap gap-4 sm:my-12 sm:flex-col\"><a href=\"https://dash.bunny.net/auth/register?pk_buttonlocation=footer&amp;pk_buttonurl=homepage\" class=\"bunny-button mx-0 bunny-button--arrow bunny-button--primary\">Start 14-Day FREE Trial</a><a href=\"https://bunny.net/contact-sales/\" class=\"bunny-button mx-0 bunny-button--arrow bunny-button--white\">Talk to a Bunny Expert</a></div><p class=\"my-4 text-xs text-[#fff]\" style=\"color: rgb(139, 179, 218); font-size: 1.3rem;\">No credit card required. <b>Complete setup</b> in 2 minutes.</p></div><div class=\"relative ml-8 h-full max-h-full w-1/4 max-w-full lg:hidden\"><img src=\"/images/Animated-Bunnies/bunny-net-hop-on-the-fastest-delivery.svg\" alt=\"Start your journey to unmatched performance\" class=\"engagement_panel__cover absolute left-0 top-0 h-full\" style=\"--translate-x: 8rem; --translate-y: -8rem; --scale-x: 2; --scale-y: 2;\"></div></div></div></div></section></main><footer class=\"footer\"><div class=\"footer-top\"><div class=\"container\"><img class=\"footer-il\" src=\"/images24/making-the-internet-hop-faster-bunnynet.svg\" alt=\"bunny.net\" title=\"bunny.net\" loading=\"lazy\"><div class=\"row row-top\"><div class=\"col-lg-10\"><div class=\"row\"><div class=\"menu-col col-lg-3 col-6\"><h4><a href=\"https://bunny.net\">bunny.net</a></h4><ul><li> <a href=\"/about/\">About Us</a></li><li> <a href=\"/blog/\">Bunny Blog</a></li><li> <a href=\"/careers/\">Bunny Careers</a></li><li> <a href=\"/life-at-bunny/\">Life at Bunny</a></li><li> <a href=\"/case-studies/\">Case Studies</a></li><li> <a href=\"/affiliate/\">Affiliate Program</a></li><li> <a href=\"/academy/\">Bunny Academy</a></li><li> <a href=\"/beta/\">Bunny BETA Program</a></li></ul></div><div class=\"menu-col col-lg-3 col-6\"><h4>Products</h4><ul><li> <a href=\"/cdn/\">Bunny CDN</a></li><li> <a href=\"/optimizer/\">Bunny Optimizer</a></li><li> <a href=\"/storage/\">Bunny Storage</a></li><li> <a href=\"/stream/\">Bunny Stream</a></li><li> <a href=\"/dns/\">Bunny DNS</a></li><li> <a href=\"/magic-containers/\">Bunny Magic Containers</a></li><li> <a href=\"https://bunny.net/database/\">Bunny Database</a></li><li> <a href=\"/edge-scripting/\">Bunny Edge Scripting</a></li><li> <a href=\"/shield/\">Bunny Shield</a></li><li> <a href=\"/fonts/\">Bunny Fonts</a></li><li> <a href=\"/bunny-for-platforms/\">Bunny for Platforms</a></li></ul></div><div class=\"menu-col col-lg-3 col-6\"><h4>Developers</h4><ul><li> <a href=\"/network/\">Network Map</a></li><li> <a href=\"/cdn/features/\">Bunny Features</a></li><li> <a href=\"https://tools.bunny.net/\">Network Tools</a></li><li> <a href=\"/docs\">Documentation</a></li><li> <a href=\"/docs/api-reference\">API Reference</a></li><li> <a href=\"/HopStart/\">HopStart</a></li></ul></div><div class=\"menu-col col-lg-3 col-6\"><h4>Support</h4><ul><li> <a href=\"/sla/\">SLA </a></li><li> <a href=\"https://support.bunny.net/hc/en-us\">Support HUB</a></li><li> <a href=\"/super-bunnies-cdn-support/\">Super Bunnies™</a></li><li> <a href=\"https://status.bunny.net/\">Service Status</a></li><li> <a href=\"https://trust.bunny.net/\">Trust Center</a></li><li><i class=\"fas fa-envelope\"></i> <a href=\"mailto:hello@bunny.net\" target=\"_blank\" rel=\"noopener noreferrer\">hello@bunny.net</a></li></ul></div></div></div></div><div class=\"row row-bottom\"><div class=\"col-lg-4 col-md-6 sales\"><h4>Big traffic? Talk to Sales</h4><div class=\"text-formatted\"><p>Working on a big project?<br> Let our experts help you out.</p></div><ul><li><a href=\"mailto:sales@bunny.net\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fas fa-envelope\"></i> sales@bunny.net</a></li><li><a href=\"tel:+1 (828) 660-1813\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fas fa-phone\"></i> +1 (828) 660-1813</a></li></ul><div class=\"cta-wr \"><a class=\"cta cta-primary\" href=\"/contact-sales\">Contact Sales</a></div></div><div class=\"col-lg-6 col-md-6 social\"><h4>Stay up to date with bunny.net</h4><div class=\"text-formatted\"><p>Follow us on social media for special promotions and important news.</p></div><ul><li><a href=\"https://www.facebook.com/bunnycdn\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fab fa-facebook-f\"></i> bunny.net on Facebook</a></li><li><a href=\"https://bsky.app/profile/bunny.net\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fa-brands fa-bluesky\"></i> bunny.net on BlueSky</a></li><li><a href=\"https://twitter.com/BunnyCDN\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fab fa-x-twitter\"></i> bunny.net on Twitter</a></li><li><a href=\"https://www.linkedin.com/company/bunnynet/\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fab fa-linkedin-in\"></i> bunny.net on Linkedin</a></li><li><a href=\"https://discord.gg/bunnynet?ref=bunny.net\" target=\"_blank\" rel=\"noopener noreferrer\"><i class=\"fab fa-discord\"></i> bunny.net on Discord</a></li></ul><div class=\"slogan\">~ Making the internet hop faster!</div></div></div></div></div><div class=\"footer-bottom\"><div class=\"container\"><div class=\"row\"><div class=\"col-md-5 cols\"><p class=\"copyright\">2026 All Rights Reserved © BunnyWay d.o.o.</p></div><div class=\"col-md-7 cols\"><ul><li><a href=\"/tos/\">Terms Of Service</a></li><li><a href=\"/acceptable-use/\">Acceptable Use</a></li><li><a href=\"/gdpr/\">GDPR</a></li><li><a href=\"/privacy/\">Privacy &amp; Data Policy</a></li><li><a href=\"/abuse/\">Report Abuse</a></li></ul></div></div></div></div></footer></div><div id=\"gatsby-announcer\" aria-live=\"assertive\" aria-atomic=\"true\" style=\"position: absolute; top: 0px; width: 1px; height: 1px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border: 0px;\"></div></div><iframe class=\"CybotCookiebotHiddenIframe\" name=\"__uspapiLocator\" tabindex=\"-1\" role=\"presentation\" aria-hidden=\"true\" title=\"Blank\"></iframe><script id=\"gatsby-script-loader\">/*<![CDATA[*/window.pagePath=\"/\";window.___webpackCompilationHash=\"e53e8dec4214b4725e41\";/*]]>*/</script><script id=\"gatsby-chunk-mapping\">/*<![CDATA[*/window.___chunkMapping={\"app\":[\"/app-4f763a7102b7c994ebcc.js\"],\"component---src-pages-404-tsx\":[\"/component---src-pages-404-tsx-fdff5894a83d9185df3b.js\"],\"component---src-pages-templates-tsx\":[\"/component---src-pages-templates-tsx-200adf859b9d027da0cc.js\"],\"component---src-templates-academy-article-js\":[\"/component---src-templates-academy-article-js-c2d1ecb10faa28e2a810.js\"],\"component---src-templates-academy-js\":[\"/component---src-templates-academy-js-96f5b4b1c4d9960d97a4.js\"],\"component---src-templates-blog-js\":[\"/component---src-templates-blog-js-ac7f6cbf46c720177721.js\"],\"component---src-templates-blog-post-js\":[\"/component---src-templates-blog-post-js-59c494bc2e428ffa7d00.js\"],\"component---src-templates-life-blog-js\":[\"/component---src-templates-life-blog-js-c2c09cdb8789c4f5131c.js\"],\"component---src-templates-life-blog-post-js\":[\"/component---src-templates-life-blog-post-js-06866e3ea612dd32447e.js\"],\"component---src-templates-regular-js\":[\"/component---src-templates-regular-js-5bc03f9f64ae6558b0ea.js\"]};/*]]>*/</script><script src=\"/app-4f763a7102b7c994ebcc.js\" async=\"\"></script><script src=\"/framework-6a4f0faac0f307058db2.js\" async=\"\"></script><script src=\"/webpack-runtime-64b08a02bb82bc8cf672.js\" async=\"\"></script><script>\n  console.log(\n    '%c🐇 bunny%c.net\\n%c~ Making the internet hop faster! ~',\n    'filter: invert(1); font-size: 28px; font-weight: bolder; font-family: \"Rubik\"; margin-top: 20px; margin-bottom: 8px;',\n    'color: #ff7755; font-size: 28px; font-weight: bolder; font-family: \"Rubik\"',\n    'color: #9bcdf1; font-size: 16px; font-family: \"Rubik\"; margin-bottom: 20px;'\n  );\n</script>\n<script async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=AW-1032787295\"></script>\n\n<script>gtag('js', new Date()); gtag('config', 'AW-1032787295');</script>\n<script type=\"text/plain\" data-cookieconsent=\"statistics\">\n\n  (function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(\".\");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;\"undefined\"!==typeof c?a=b[c]=[]:c=\"mixpanel\";a.people=a.people||[];a.toString=function(a){var d=\"mixpanel\";\"mixpanel\"!==c&&(d+=\".\"+c);a||(d+=\" (stub)\");return d};a.people.toString=function(){return a.toString(1)+\".people (stub)\"};i=\"disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove\".split(\" \");for(h=0;h<i.length;h++)g(a,i[h]);var j=\"set set_once union unset remove delete\".split(\" \");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=[\"get_group\"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement(\"script\");e.type=\"text/javascript\";e.async=!0;e.src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\";g=f.getElementsByTagName(\"script\")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);\n\n  mixpanel.init('9bf8d5e7357a019b2b50be68cf976235', {\n\n    api_host: 'https://api-eu.mixpanel.com',\n\n    cross_subdomain_cookie: true,\n\n    persistence: 'cookie',\n\n    // Page views are tracked by hand: Mixpanel's automatic first page view\n    // fires before `loaded`, so it would miss the attribution. The site\n    // tracks later in-site page changes itself.\n    track_pageview: false,\n\n    // Attribution comes from the site (first/last touch from the landing\n    // page), not from the URL of the page the visitor accepted cookies on.\n    loaded: function (mp) {\n      if (typeof window.bunnySyncMixpanel === 'function') window.bunnySyncMixpanel();\n      mp.track_pageview();\n    }\n\n  });\n\n</script>\n<script id=\"1-bunny-external-script\" src=\"https://bunny.net/piwik.js\" defer=\"\" type=\"text/plain\" data-cookieconsent=\"statistics\"></script><iframe class=\"CybotCookiebotOffscreenIframe\" tabindex=\"-1\" role=\"presentation\" aria-hidden=\"true\" title=\"Blank\" src=\"https://consentcdn.cookiebot.com/sdk/bc-v5.min.html\"></iframe></body></html>\n<body class=\"page--new-landing bg-menu--dark-blue \" data-react-helmet=\"class\" style=\"padding-top: 0px;\">\n<script>{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"bunny.net\",\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.9,\"reviewCount\":1200,\"bestRating\":5,\"worstRating\":1,\"sameAs\":\"https://www.trustpilot.com/review/bunny.net\"}}</script>\n<script id=\"gatsby-script-loader\">/*<![CDATA[*/window.pagePath=\"/\";window.___webpackCompilationHash=\"e53e8dec4214b4725e41\";/*]]>*/</script>\n<script id=\"gatsby-chunk-mapping\">/*<![CDATA[*/window.___chunkMapping={\"app\":[\"/app-4f763a7102b7c994ebcc.js\"],\"component---src-pages-404-tsx\":[\"/component---src-pages-404-tsx-fdff5894a83d9185df3b.js\"],\"component---src-pages-templates-tsx\":[\"/component---src-pages-templates-tsx-200adf859b9d027da0cc.js\"],\"component---src-templates-academy-article-js\":[\"/component---src-templates-academy-article-js-c2d1ecb10faa28e2a810.js\"],\"component---src-templates-academy-js\":[\"/component---src-templates-academy-js-96f5b4b1c4d9960d97a4.js\"],\"component---src-templates-blog-js\":[\"/component---src-templates-blog-js-ac7f6cbf46c720177721.js\"],\"component---src-templates-blog-post-js\":[\"/component---src-templates-blog-post-js-59c494bc2e428ffa7d00.js\"],\"component---src-templates-life-blog-js\":[\"/component---src-templates-life-blog-js-c2c09cdb8789c4f5131c.js\"],\"component---src-templates-life-blog-post-js\":[\"/component---src-templates-life-blog-post-js-06866e3ea612dd32447e.js\"],\"component---src-templates-regular-js\":[\"/component---src-templates-regular-js-5bc03f9f64ae6558b0ea.js\"]};/*]]>*/</script>\n<script>window.dataLayer = window.dataLayer || [];\n  function gtag() {\n    dataLayer.push(arguments);\n  }\n  gtag(\"consent\", \"default\", {\n    ad_personalization: \"denied\",\n    ad_storage: \"denied\",\n    ad_user_data: \"denied\",\n    analytics_storage: \"denied\",\n    functionality_storage: \"denied\",\n    personalization_storage: \"denied\",\n    security_storage: \"granted\",\n    wait_for_update: 500,\n  });\n  gtag(\"set\", \"ads_data_redaction\", true);\n  gtag(\"set\", \"url_passthrough\", false);</script>\n<script>console.log(\n    '%c🐇 bunny%c.net\\n%c~ Making the internet hop faster! ~',\n    'filter: invert(1); font-size: 28px; font-weight: bolder; font-family: \"Rubik\"; margin-top: 20px; margin-bottom: 8px;',\n    'color: #ff7755; font-size: 28px; font-weight: bolder; font-family: \"Rubik\"',\n    'color: #9bcdf1; font-size: 16px; font-family: \"Rubik\"; margin-bottom: 20px;'\n  );</script>\n<script>gtag('js', new Date()); gtag('config', 'AW-1032787295');</script>\n<script>(function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(\".\");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;\"undefined\"!==typeof c?a=b[c]=[]:c=\"mixpanel\";a.people=a.people||[];a.toString=function(a){var d=\"mixpanel\";\"mixpanel\"!==c&&(d+=\".\"+c);a||(d+=\" (stub)\");return d};a.people.toString=function(){return a.toString(1)+\".people (stub)\"};i=\"disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove\".split(\" \");for(h=0;h<i.length;h++)g(a,i[h]);var j=\"set set_once union unset remove delete\".split(\" \");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=[\"get_group\"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement(\"script\");e.type=\"text/javascript\";e.async=!0;e.src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\";g=f.getElementsByTagName(\"script\")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);\n\n  mixpanel.init('9bf8d5e7357a019b2b50be68cf976235', {\n\n    api_host: 'https://api-eu.mixpanel.com',\n\n    cross_subdomain_cookie: true,\n\n    persistence: 'cookie',\n\n    // Page views are tracked by hand: Mixpanel's automatic first page view\n    // fires before `loaded`, so it would miss the attribution. The site\n    // tracks later in-site page changes itself.\n    track_pageview: false,\n\n    // Attribution comes from the site (first/last touch from the landing\n    // page), not from the URL of the page the visitor accepted cookies on.\n    loaded: function (mp) {\n      if (typeof window.bunnySyncMixpanel === 'function') window.bunnySyncMixpanel();\n      mp.track_pageview();\n    }\n\n  });</script>",
+    "headers": {
+      "cache-control": [
+        "public, max-age=0"
+      ],
+      "cdn-cache": [
+        "HIT"
+      ],
+      "cdn-cachedat": [
+        "12/18/2026 06:43:21",
+        "12/18/2026 06:45:26",
+        "12/18/2026 06:55:58",
+        "12/18/2026 06:45:27"
+      ],
+      "cdn-edgestorageid": [
+        "1032"
+      ],
+      "cdn-fileserver": [
+        "1238"
+      ],
+      "cdn-proxyver": [
+        "1.75"
+      ],
+      "cdn-pullzone": [
+        "876725"
+      ],
+      "cdn-requestcountrycode": [
+        "TZ"
+      ],
+      "cdn-requestid": [
+        "9197dadf075021191af56b3c6e7c92e6",
+        "9510b42358c1365a2fbbc7dfed93f48d",
+        "c85b21a70a3555362ec0391f481bde8e",
+        "88226e506da0cdc0b6d81a687ed92f5b"
+      ],
+      "cdn-requestpullcode": [
+        "200"
+      ],
+      "cdn-requestpullsuccess": [
+        "True"
+      ],
+      "cdn-requesttime": [
+        "0"
+      ],
+      "cdn-status": [
+        "200"
+      ],
+      "cdn-storageserver": [
+        "DE-768",
+        "DE-756",
+        "DE-1139"
+      ],
+      "content-encoding": [
+        "br",
+        "zstd"
+      ],
+      "content-type": [
+        "text/html",
+        "application/json"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 09:32:09 GMT",
+        "Mon, 21 Dec 2026 09:32:11 GMT"
+      ],
+      "etag": [
+        "W/\"6b24d557-13a7a\"",
+        "\"6b24d557-32\"",
+        "W/\"6b24d558-53d67\"",
+        "W/\"6b24d557-9ca\""
+      ],
+      "last-modified": [
+        "Fri, 18 Dec 2026 06:40:23 GMT",
+        "Fri, 18 Dec 2026 06:40:24 GMT"
+      ],
+      "server": [
+        "BunnyCDN-JH1-1032"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "accept-ranges": [
+        "bytes"
+      ],
+      "content-length": [
+        "50",
+        "32498",
+        "983"
+      ]
+    },
+    "cookies": {},
+    "scripts": [
+      "https://consent.cookiebot.com/e9421fa8-4248-4ece-9653-478f108e7b73/cc.js?renew=false&referer=bunny.net&dnt=false&init=false",
+      "https://consent.cookiebot.com/uc.js",
+      "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "https://bunny.net/app-4f763a7102b7c994ebcc.js",
+      "https://bunny.net/framework-6a4f0faac0f307058db2.js",
+      "https://bunny.net/webpack-runtime-64b08a02bb82bc8cf672.js",
+      "https://www.googletagmanager.com/gtag/js?id=AW-1032787295",
+      "https://bunny.net/piwik.js",
+      "https://bunny.net/commons-becf4c8a8f5c2624fa7e.js",
+      "https://bunny.net/12bc24d97bc74d0323e56669d0f8604edfea0948-ca845b5b6ce1bfab9785.js",
+      "https://bunny.net/c3cc495e85ce1c255d2879a48d23f776cd39fa15-b3b88a1bb2c5e93c3608.js",
+      "https://bunny.net/f42ff2403483af4253546554897cc66ecdc598d7-7e7a02afe60ff97415af.js",
+      "https://bunny.net/f1360e94e2e30dbeea7e60c04ed0f3bbc99dc8c6-011107182d1061f797c8.js",
+      "https://bunny.net/component---src-templates-regular-js-5bc03f9f64ae6558b0ea.js",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/main.js",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"
+    ],
+    "stylesheets": [
+      "https://bunny.net/styles.a28ad3c924a0ab5beaad.css",
+      "https://fonts.bunny.net/css2?family=Rubik:wght@300;400;500;600;700&display=swap"
+    ],
+    "requests": [
+      "https://bunny.net/",
+      "https://bunny.net/styles.a28ad3c924a0ab5beaad.css",
+      "https://bunny.net/static/bunnynet-dark-d6a41260b1e4b665cb2dc413e3eb84ca.svg",
+      "https://bunny.net/images/bunny-cdn-icon-modern.svg",
+      "https://bunny.net/images/features.svg",
+      "https://bunny.net/images/global-network-cdn.svg",
+      "https://bunny.net/images/load-balancer.svg",
+      "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
+      "https://fonts.bunny.net/css2?family=Rubik:wght@300;400;500;600;700&display=swap",
+      "https://bunny.net/images/bunnynet-the-best-content-delivery-network-cdn.jpg",
+      "https://consent.cookiebot.com/uc.js",
+      "https://bunny.net/images/safe-hop-bunny.svg",
+      "https://bunny.net/images/adjustable-pricing.svg",
+      "https://bunny.net/images/bunny-stream-icon-orange.svg",
+      "https://bunny.net/images/video-player.svg",
+      "https://bunny.net/images/video-delivery.svg",
+      "https://bunny.net/images/pc.svg",
+      "https://bunny.net/images/enterprise-drm-mediacage.svg",
+      "https://bunny.net/most-reliable-cdn.svg",
+      "https://bunny.net/images/ai-automated-transcribed-subtitles.svg",
+      "https://bunny.net/images/edge-storage.svg",
+      "https://bunny.net/images/ssd-storage-bunny.svg",
+      "https://bunny.net/images/bunny-optimizer-icon-orange.svg",
+      "https://bunny.net/images/image-cdn.svg",
+      "https://bunny.net/images/bunny-storage-icon-orange.svg",
+      "https://bunny.net/images/image-optimization.svg",
+      "https://bunny.net/images/bunny-dns-icon-orange.svg",
+      "https://bunny.net/images/bunny-scriptable-dns-line.svg",
+      "https://bunny.net/images/Orange-Linear-Magic-Containers.svg",
+      "https://bunny.net/images/Magic-Containers-Icon.svg",
+      "https://bunny.net/images/media-cage.svg",
+      "https://bunny.net/images/2025-Icons/Bunny-Database.webp",
+      "https://bunny.net/images/Orange-linear-icons/magic-containers-documentation-icon-light-orange.svg",
+      "https://bunny.net/images/Bunny-Database-orange.svg",
+      "https://bunny.net/images/Orange-linear-icons/database-documentation-icon-orange.svg",
+      "https://bunny.net/edge-scripting-menu-icon.svg",
+      "https://bunny.net/edge-scripting-icon-light.svg",
+      "https://bunny.net/images/Payment_Option.svg",
+      "https://bunny.net/edge-scripting-documentation-icon-light.svg",
+      "https://bunny.net/images/Bunny-Shield-Icon.svg",
+      "https://bunny.net/images/WAF-Icon.svg",
+      "https://bunny.net/images/Bunny-Shield-Payment-Icon.svg",
+      "https://bunny.net/images/bunny-fonts-icon-orange.svg",
+      "https://bunny.net/images/Shield-Documentation-Icon.svg",
+      "https://bunny.net/images/www.svg",
+      "https://bunny.net/images/bunny-fonts.svg",
+      "https://bunny.net/images/security.svg",
+      "https://bunny.net/images/api.svg",
+      "https://bunny.net/images/by-industry.svg",
+      "https://bunny.net/images/ecommerce-bunny-net.svg",
+      "https://bunny.net/images/bunny-passion.svg",
+      "https://bunny.net/images/frame-1914.svg",
+      "https://bunny.net/images/check-list.svg",
+      "https://bunny.net/images/super-bunny.svg",
+      "https://bunny.net/images/learning-bunny.svg",
+      "https://bunny.net/images/get-in-touch-with-us.svg",
+      "https://bunny.net/images/g2-circle-icon.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Fast-Jetski.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Protection.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Hologram-Globe.svg",
+      "https://bunny.net/images/icons/orange-checkmark.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Robot-Ball.svg",
+      "https://bunny.net/images/24-7-support.svg",
+      "https://bunny.net/images/Adjustable_Pricing.svg",
+      "https://bunny.net/images/10-sec-skip.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Controlling-Hovering.svg",
+      "https://bunny.net/images/Logos-companies/G2BlueLogo.svg",
+      "https://bunny.net/images/portraits/case-study-panel/Dmitry-Muzyka128x128.png",
+      "https://bunny.net/images/Logos-companies/case-study-tile-logo/SamsungFood-Logo-White-Case-study-tile.svg",
+      "https://bunny.net/images/Logos-companies/case-study-control-panel/SamsungFood-Logo-Black-Case-study-control-column.svg",
+      "https://bunny.net/images/Logos-companies/case-study-control-panel/System76-Logo-Black-case-study-control-column.svg",
+      "https://bunny.net/images/Logos-companies/case-study-control-panel/NZXT-Logo-Black-case-study-control-column.svg",
+      "https://bunny.net/images/Logos-companies/case-study-control-panel/OTTSolutuions-Logo-Black-case-study.svg",
+      "https://bunny.net/images/Animated-Bunnies/bunny-net-hop-on-the-fastest-delivery.svg",
+      "https://bunny.net/images/Bunny_CDN_Logo.svg",
+      "https://bunny.net/images/Bunny_Stream_Logo.svg",
+      "https://bunny.net/images/Bunny_Storage_Icon1.svg",
+      "https://bunny.net/images/Bunny-Product-Icons/Bunny-Edge-Scripting-Logo.svg",
+      "https://bunny.net/images/Bunny_DNS_Logo.svg",
+      "https://bunny.net/images/Bunny-Product-Icons/Bunny-Shield-Icon.svg",
+      "https://bunny.net/images/Animated-Bunnies/Bunny-Products-Thumbs-Up.svg",
+      "https://bunny.net/static/fa-solid-900-db4ca34781183536f299747e2b3c0e11.woff2",
+      "https://bunny.net/static/fa-brands-400-c43573f69650eb78889e0564436392ac.woff2",
+      "https://bunny.net/webpack-runtime-64b08a02bb82bc8cf672.js",
+      "https://bunny.net/app-4f763a7102b7c994ebcc.js",
+      "https://bunny.net/framework-6a4f0faac0f307058db2.js",
+      "https://consentcdn.cookiebot.com/consentconfig/e9421fa8-4248-4ece-9653-478f108e7b73/settings.json",
+      "https://consent.cookiebot.com/e9421fa8-4248-4ece-9653-478f108e7b73/cc.js?renew=false&referer=bunny.net&dnt=false&init=false",
+      "https://bunny.net/page-data/app-data.json",
+      "https://bunny.net/page-data/index/page-data.json",
+      "https://bunny.net/commons-becf4c8a8f5c2624fa7e.js",
+      "https://bunny.net/12bc24d97bc74d0323e56669d0f8604edfea0948-ca845b5b6ce1bfab9785.js",
+      "https://bunny.net/c3cc495e85ce1c255d2879a48d23f776cd39fa15-b3b88a1bb2c5e93c3608.js",
+      "https://bunny.net/f42ff2403483af4253546554897cc66ecdc598d7-7e7a02afe60ff97415af.js",
+      "https://bunny.net/page-data/sq/d/2888856931.json",
+      "https://www.googletagmanager.com/gtag/js?id=AW-1032787295",
+      "https://bunny.net/component---src-templates-regular-js-5bc03f9f64ae6558b0ea.js",
+      "https://bunny.net/f1360e94e2e30dbeea7e60c04ed0f3bbc99dc8c6-011107182d1061f797c8.js",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/main.js",
+      "https://bunny.net/static/free-trial-bunny-rocket-3d65c65c5537852372833dca04418e49.svg",
+      "https://bunny.net/images24/making-the-internet-hop-faster-bunnynet.svg",
+      "https://bunny.net/images/portraits/case-study-panel/Mike-Cifelli128x128.png",
+      "https://bunny.net/images/portraits/case-study-panel/Sitong-Peng128x128.png",
+      "https://bunny.net/images/portraits/case-study-panel/Saso-Zurkic128x128.png",
+      "https://bunny.net/images/logos-companies-grey/AppSumo-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/Hyundai-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/NZXT-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/Nitropack-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/Samsungfood-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/Padlet-Logo-Gre.svg",
+      "https://bunny.net/images/logos-companies-grey/Shortpixel-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/Streamable-logo-grey.svg",
+      "https://bunny.net/images/logos-companies-grey/TCL-Logo-Grey.svg",
+      "https://bunny.net/images/logos-companies-grey/TradingView-Grey-logo.svg",
+      "https://bunny.net/images/logos-companies-grey/Unicorn-Grey-logo.svg",
+      "https://bunny.net/images/logos-companies-grey/optimonster-grey-logo.svg",
+      "https://bunny.net/images/logos-companies-grey/WPRocket-Grey-logo.svg",
+      "https://widget.trustpilot.com/trustbox-data/5419b732fbfb950b10de65e5?businessUnitId=60ae96c09f902b0001b4569c&locale=en-US&random=RXG5ye6LJQ0OOwBhbIJ5",
+      "https://widget.trustpilot.com/trustbox-data/5419b732fbfb950b10de65e5?businessUnitId=60ae96c09f902b0001b4569c&locale=en-US&random=ySXrmF9a6b1AhrDNSnuz",
+      "https://widget.trustpilot.com/stats/TrustboxImpression?locale=en-US&styleHeight=24px&styleWidth=100%25&token=REDACTED&theme=dark&url=https%3A%2F%2Fbunny.net%2F&referrer=&userAgent=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F159.0.0.0%20Safari%2F537.36&language=en-US&platform=Win32&nosettings=1&businessUnitId=60ae96c09f902b0001b4569c&widgetId=5419b732fbfb950b10de65e5",
+      "https://widget.trustpilot.com/stats/TrustboxView?locale=en-US&styleHeight=24px&styleWidth=100%25&token=REDACTED&theme=dark&url=https%3A%2F%2Fbunny.net%2F&referrer=&userAgent=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F159.0.0.0%20Safari%2F537.36&language=en-US&platform=Win32&nosettings=1&businessUnitId=60ae96c09f902b0001b4569c&widgetId=5419b732fbfb950b10de65e5",
+      "https://widget.trustpilot.com/stats/TrustboxImpression?locale=en-US&styleHeight=24px&styleWidth=100%25&token=REDACTED&theme=light&url=https%3A%2F%2Fbunny.net%2F&referrer=&userAgent=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F159.0.0.0%20Safari%2F537.36&language=en-US&platform=Win32&nosettings=1&businessUnitId=60ae96c09f902b0001b4569c&widgetId=5419b732fbfb950b10de65e5",
+      "https://pagead2.googlesyndication.com/ccm/collect?rcb=1&frm=0&apvc=1&tid=AW-1032787295&en=page_view&dl=https%3A%2F%2Fbunny.net&scrsrc=www.googletagmanager.com&rnd=813509250.1797845534&navt=n&npa=1&us_privacy=1---&sdl=W3sibiI6ImJ1bm55Lm5ldCJ9XQ&did=dMWZhNz&gdid=dMWZhNz&_tu=CA&gtm=45be6cg1v9164784752za208zd9164784752xecxf1&gcs=G100&gcd=13p3p3p3p5l1&dma_cps=-&dma=0&tag_exp=115938466~115938469~119404696~120213116~120385423~124896446~125040403~125040411&tft=1797845533737&tfd=2979&tids=AW-1032787295&f",
+      "https://bunny-reddit.b-cdn.net/globe%20animation_2.webm",
+      "https://fonts.bunny.net/rubik/files/rubik-latin-400-normal.woff2",
+      "https://fonts.bunny.net/rubik/files/rubik-latin-300-normal.woff2",
+      "https://fonts.bunny.net/rubik/files/rubik-latin-500-normal.woff2",
+      "https://fonts.bunny.net/rubik/files/rubik-latin-600-normal.woff2",
+      "https://fonts.bunny.net/rubik/files/rubik-latin-700-normal.woff2",
+      "https://bunny.net/manifest.webmanifest",
+      "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html",
+      "https://bunny.net/favicon-32x32.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c#locale=en-US&styleHeight=24px&styleWidth=100%25&token=REDACTED&theme=dark",
+      "https://widget.trustpilot.com/trustboxes/5419b732fbfb950b10de65e5/index.html?templateId=5419b732fbfb950b10de65e5&businessunitId=60ae96c09f902b0001b4569c#locale=en-US&styleHeight=24px&styleWidth=100%25&token=REDACTED&theme=light",
+      "https://bunny.net/icons/icon-48x48.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-72x72.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-96x96.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-144x144.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-192x192.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-256x256.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-384x384.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://bunny.net/icons/icon-512x512.png?v=1ca91ab4134c7fdacfd5e433633a1572",
+      "https://fonts.bunny.net/",
+      "https://bunny.net/static/fa-solid-900-569695cd3f74579e105f2442acca8edc.ttf",
+      "https://bunny.net/static/fa-brands-400-9a6c87759956b0d4fe98b627340c6616.ttf"
+    ],
+    "meta": {
+      "x-ua-compatible": [
+        "ie=edge"
+      ],
+      "viewport": [
+        "width=device-width, initial-scale=1, shrink-to-fit=no"
+      ],
+      "generator": [
+        "Gatsby 4.25.9"
+      ],
+      "seobility": [
+        "50711449fc8c5141e795e7c196baaada"
+      ],
+      "description": [
+        "Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale."
+      ],
+      "author": [
+        "bunny.net"
+      ],
+      "og:url": [
+        "https://bunny.net/"
+      ],
+      "og:title": [
+        "bunny.net - The Global Edge Platform that truly Hops"
+      ],
+      "og:description": [
+        "Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale."
+      ],
+      "og:site_name": [
+        "bunny.net"
+      ],
+      "og:image": [
+        "https://bunny.net/images24/Making-the-internet-hop-faster.jpg"
+      ],
+      "og:image:width": [
+        "1280"
+      ],
+      "og:image:height": [
+        "628"
+      ],
+      "og:type": [
+        "website"
+      ],
+      "article:tag": [
+        "bunny.net - The Global Edge Platform that truly Hops"
+      ],
+      "article:publisher": [
+        "https://www.facebook.com/bunnycdn"
+      ],
+      "twitter:url": [
+        "https://bunny.net/"
+      ],
+      "twitter:title": [
+        "bunny.net - The Global Edge Platform that truly Hops"
+      ],
+      "twitter:description": [
+        "Hop on bunny.net and speed up your web presence with the next-generation Content Delivery Service (CDN), Edge Storage, and Optimization Services at any scale."
+      ],
+      "twitter:site": [
+        "@bunnycdn"
+      ],
+      "twitter:card": [
+        "summary"
+      ],
+      "x-navigation-protocol": [
+        "h2"
+      ]
+    },
+    "dom": [
+      {
+        "selector": "[data-reactroot], [data-reactid], [data-react-helmet]",
+        "exists": true,
+        "text": "window.dataLayer = window.dataLayer || [];\n  function gtag() {\n    dataLayer.push(arguments);\n  }\n  gtag(\"consent\", \"def",
+        "attributes": {},
+        "properties": {}
+      },
+      {
+        "selector": "link[rel=\"manifest\"]",
+        "exists": true,
+        "text": "",
+        "attributes": {},
+        "properties": {}
+      }
+    ],
+    "js": {
+      "gtag": true,
+      "google_tag_manager": true,
+      "CookieControl": true,
+      "__REACT_FIBER__": true,
+      "___gatsby": true,
+      "webpackChunk*": true,
+      "Cookiebot": true
+    },
+    "css": [
+      ".cookieconsent-optin-preferences,.cookieconsent-optin-statistics,.cookieconsent-optin-marketing,.cookieconsent-optin{display:none;}.cookieconsent-optout-preferences,.cookieconsent-optout-statistics,.cookieconsent-optout-marketing,.cookieconsent-optout{display:block;display:initial;}",
+      "\n              html {\n                max-width: 100vw;\n                min-height: 100%;\n                overflow-x: hidden;\n              }\n              body {\n                width: 100%;\n                height: 100%;\n              }\n            ",
+      ".rfm-marquee-container {\n  overflow-x: hidden;\n  display: flex;\n  flex-direction: row;\n  position: relative;\n  width: var(--width);\n  transform: var(--transform);\n}\n.rfm-marquee-container:hover div {\n  animation-play-state: var(--pause-on-hover);\n}\n.rfm-marquee-container:active div {\n  animation-play-state: var(--pause-on-click);\n}\n\n.rfm-overlay {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n}\n.rfm-overlay::before, .rfm-overlay::after {\n  background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0));\n  content: \"\";\n  height: 100%;\n  position: absolute;\n  width: var(--gradient-width);\n  z-index: 2;\n  pointer-events: none;\n  touch-action: none;\n}\n.rfm-overlay::after {\n  right: 0;\n  top: 0;\n  transform: rotateZ(180deg);\n}\n.rfm-overlay::before {\n  left: 0;\n  top: 0;\n}\n\n.rfm-marquee {\n  flex: 0 0 auto;\n  min-width: var(--min-width);\n  z-index: 1;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  animation: scroll var(--duration) linear var(--delay) var(--iteration-count);\n  animation-play-state: var(--play);\n  animation-delay: var(--delay);\n  animation-direction: var(--direction);\n}\n@keyframes scroll {\n  0% {\n    transform: translateX(0%);\n  }\n  100% {\n    transform: translateX(-100%);\n  }\n}\n\n.rfm-initial-child-container {\n  flex: 0 0 auto;\n  display: flex;\n  min-width: auto;\n  flex-direction: row;\n  align-items: center;\n}\n\n.rfm-child {\n  transform: var(--transform);\n}",
+      " .section:first-child > .block.hero-block-landing {\n padding-top: 130px;\n}\n\n.hero-block-landing .intro {\n  font-size: 2.2rem;\n  line-height: 1.4;\n} .cdn-lp-cta-banner .content {\n  margin-right: 0px;\n  width: 100%;\n}\n\n.homepage-landing-products .card-image {\nmax-height: 600px;\n}",
+      ".cookieconsent-optin-preferences, .cookieconsent-optin-statistics, .cookieconsent-optin-marketing, .cookieconsent-optin { display: none; }",
+      ".cookieconsent-optout-preferences, .cookieconsent-optout-statistics, .cookieconsent-optout-marketing, .cookieconsent-optout { display: initial; }",
+      "*, ::after, ::before { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgba(59,130,246,.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }",
+      "::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgba(59,130,246,.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }",
+      "*, ::after, ::before { border: 0px solid; box-sizing: border-box; }",
+      "::after, ::before { --tw-content: \"\"; }",
+      ":host, html { text-size-adjust: 100%; font-feature-settings: normal; -webkit-tap-highlight-color: transparent; font-family: ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"; font-variation-settings: normal; line-height: 1.5; tab-size: 4; }",
+      "body { line-height: inherit; margin: 0px; }",
+      "hr { border-top-width: 1px; color: inherit; height: 0px; }",
+      "abbr:where([title]) { text-decoration: underline dotted; }",
+      "h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }",
+      "a { color: inherit; text-decoration: inherit; }",
+      "b, strong { font-weight: bolder; }",
+      "code, kbd, pre, samp { font-feature-settings: normal; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 1em; font-variation-settings: normal; }",
+      "small { font-size: 80%; }",
+      "sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }",
+      "sub { bottom: -0.25em; }",
+      "sup { top: -0.5em; }",
+      "table { border-color: inherit; text-indent: 0px; }",
+      "button, input, optgroup, select, textarea { font-feature-settings: inherit; color: inherit; font-family: inherit; font-size: 100%; font-variation-settings: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; margin: 0px; padding: 0px; }",
+      "button, select { text-transform: none; }",
+      "button, input:where([type=\"button\"]), input:where([type=\"reset\"]), input:where([type=\"submit\"]) { appearance: button; background-color: transparent; background-image: none; }",
+      "progress { vertical-align: baseline; }",
+      "::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }",
+      "[type=\"search\"] { appearance: textfield; outline-offset: -2px; }",
+      "::-webkit-search-decoration { appearance: none; }",
+      "::-webkit-file-upload-button { appearance: button; font: inherit; }",
+      "summary { display: list-item; }",
+      "blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre { margin: 0px; }",
+      "fieldset { margin: 0px; }",
+      "fieldset, legend { padding: 0px; }",
+      "menu, ol, ul { list-style: none; margin: 0px; padding: 0px; }",
+      "dialog { padding: 0px; }",
+      "textarea { resize: vertical; }",
+      "input::placeholder, textarea::placeholder { color: rgb(156, 163, 175); opacity: 1; }",
+      "[role=\"button\"], button { cursor: pointer; }",
+      ":disabled { cursor: default; }",
+      "audio, canvas, embed, iframe, img, object, svg, video { display: block; vertical-align: middle; }",
+      "img, video { height: auto; max-width: 100%; }",
+      "[hidden]:where(:not([hidden=\"until-found\"])) { display: none; }",
+      ".container { width: 100%; }",
+      ".bunny-button { align-items: center; border-radius: 0.8rem; color: rgb(255, 255, 255); display: flex; font-weight: 500; gap: 1rem; overflow: hidden; padding: 1.8rem 4rem; position: relative; transition: width 0.3s ease-in; width: fit-content; }",
+      ".bunny-button::before { background: rgb(255, 255, 255); content: \"\"; height: 155px; left: -75px; opacity: 0.2; position: absolute; top: -50px; transform: rotate(35deg); transition: 0.55s cubic-bezier(0.19, 1, 0.22, 1); width: 50px; }",
+      ".bunny-button:hover { text-decoration: none !important; }",
+      ".bunny-button:hover::before { left: 120%; transition: 0.55s cubic-bezier(0.19, 1, 0.22, 1); }",
+      ".pointer-events-none { pointer-events: none; }",
+      ".visible { visibility: visible; }",
+      ".invisible { visibility: hidden; }",
+      ".collapse { visibility: collapse; }",
+      ".static { position: static; }",
+      ".fixed { position: fixed; }",
+      ".absolute { position: absolute; }",
+      ".relative { position: relative; }",
+      ".sticky { position: sticky; }",
+      ".-top-28 { top: -7rem; }",
+      ".bottom-0 { bottom: 0px; }",
+      ".left-0 { left: 0px; }",
+      ".left-1\\/2 { left: 50%; }",
+      ".left-9 { left: 2.25rem; }",
+      ".left-full { left: 100%; }",
+      ".right-0 { right: 0px; }",
+      ".right-4 { right: 1rem; }",
+      ".top-0 { top: 0px; }",
+      ".top-1\\/2 { top: 50%; }",
+      ".top-16 { top: 4rem; }",
+      ".top-4 { top: 1rem; }",
+      ".z-0 { z-index: 0; }",
+      ".z-10 { z-index: 10; }",
+      ".z-\\[1\\] { z-index: 1; }",
+      ".col-span-1 { grid-column: span 1 / span 1; }",
+      ".col-span-2 { grid-column: span 2 / span 2; }",
+      ".col-span-3 { grid-column: span 3 / span 3; }",
+      ".col-span-4 { grid-column: span 4 / span 4; }",
+      ".col-span-5 { grid-column: span 5 / span 5; }",
+      ".col-span-6 { grid-column: span 6 / span 6; }",
+      ".col-span-full { grid-column: 1 / -1; }",
+      ".m-0 { margin: 0px; }",
+      ".mx-0 { margin-left: 0px; margin-right: 0px; }",
+      ".mx-12 { margin-left: 3rem; margin-right: 3rem; }",
+      ".mx-2 { margin-left: 0.5rem; margin-right: 0.5rem; }",
+      ".mx-auto { margin-left: auto; margin-right: auto; }",
+      ".my-0 { margin-bottom: 0px; margin-top: 0px; }",
+      ".my-4 { margin-bottom: 1rem; margin-top: 1rem; }",
+      ".my-\\[23px\\] { margin-bottom: 23px; margin-top: 23px; }",
+      ".my-auto { margin-bottom: auto; margin-top: auto; }",
+      ".\\!mb-0 { margin-bottom: 0px !important; }",
+      ".-mt-12 { margin-top: -3rem; }",
+      ".-mt-24 { margin-top: -6rem; }",
+      ".mb-0 { margin-bottom: 0px; }",
+      ".mb-1 { margin-bottom: 0.25rem; }",
+      ".mb-10 { margin-bottom: 2.5rem; }",
+      ".mb-2 { margin-bottom: 0.5rem; }",
+      ".mb-20 { margin-bottom: 5rem; }",
+      ".mb-3 { margin-bottom: 0.75rem; }",
+      ".mb-4 { margin-bottom: 1rem; }",
+      ".mb-6 { margin-bottom: 1.5rem; }",
+      ".mb-8 { margin-bottom: 2rem; }",
+      ".mb-\\[0\\.6rem\\] { margin-bottom: 0.6rem; }",
+      ".mb-\\[1\\.8rem\\] { margin-bottom: 1.8rem; }",
+      ".mb-\\[10px\\] { margin-bottom: 10px; }",
+      ".ml-8 { margin-left: 2rem; }",
+      ".ml-\\[-9px\\] { margin-left: -9px; }",
+      ".mr-2 { margin-right: 0.5rem; }",
+      ".mt-16 { margin-top: 4rem; }",
+      ".mt-2 { margin-top: 0.5rem; }",
+      ".mt-20 { margin-top: 5rem; }",
+      ".mt-3 { margin-top: 0.75rem; }",
+      ".mt-4 { margin-top: 1rem; }",
+      ".mt-6 { margin-top: 1.5rem; }",
+      ".mt-7 { margin-top: 1.75rem; }",
+      ".mt-8 { margin-top: 2rem; }",
+      ".box-border { box-sizing: border-box; }",
+      ".\\!block { display: block !important; }",
+      ".block { display: block; }",
+      ".inline-block { display: inline-block; }",
+      ".\\!flex { display: flex !important; }",
+      ".flex { display: flex; }",
+      ".inline-flex { display: inline-flex; }",
+      ".table { display: table; }",
+      ".grid { display: grid; }",
+      ".hidden { display: none; }",
+      ".aspect-square { aspect-ratio: 1 / 1; }",
+      ".aspect-video { aspect-ratio: 16 / 9; }",
+      ".h-0 { height: 0px; }",
+      ".h-6 { height: 1.5rem; }",
+      ".h-8 { height: 2rem; }",
+      ".h-\\[10\\.7rem\\] { height: 10.7rem; }",
+      ".h-\\[20rem\\] { height: 20rem; }",
+      ".h-\\[500px\\] { height: 500px; }",
+      ".h-\\[50px\\] { height: 50px; }",
+      ".h-auto { height: auto; }",
+      ".h-fit { height: fit-content; }",
+      ".h-full { height: 100%; }",
+      ".max-h-\\[2rem\\] { max-height: 2rem; }",
+      ".max-h-\\[52rem\\] { max-height: 52rem; }",
+      ".max-h-full { max-height: 100%; }",
+      ".min-h-24 { min-height: 6rem; }",
+      ".min-h-\\[14\\.4rem\\] { min-height: 14.4rem; }",
+      ".min-h-\\[6\\.6rem\\] { min-height: 6.6rem; }",
+      ".min-h-\\[70vh\\] { min-height: 70vh; }",
+      ".w-1\\/4 { width: 25%; }",
+      ".w-2\\/3 { width: 66.6667%; }",
+      ".w-3\\/4 { width: 75%; }",
+      ".w-8 { width: 2rem; }",
+      ".w-\\[13\\.5rem\\] { width: 13.5rem; }",
+      ".w-\\[220px\\] { width: 220px; }",
+      ".w-\\[2rem\\] { width: 2rem; }",
+      ".w-\\[32rem\\] { width: 32rem; }",
+      ".w-\\[3rem\\] { width: 3rem; }",
+      ".w-\\[500px\\] { width: 500px; }",
+      ".w-\\[50px\\] { width: 50px; }",
+      ".w-\\[80rem\\] { width: 80rem; }",
+      ".w-\\[90vw\\] { width: 90vw; }",
+      ".w-auto { width: auto; }",
+      ".w-fit { width: fit-content; }",
+      ".w-full { width: 100%; }",
+      ".min-w-0 { min-width: 0px; }",
+      ".min-w-\\[50px\\] { min-width: 50px; }",
+      ".min-w-full { min-width: 100%; }",
+      ".\\!max-w-\\[200px\\] { max-width: 200px !important; }",
+      ".max-w-2\\/3 { max-width: 66.6667%; }",
+      ".max-w-3\\/4 { max-width: 75%; }",
+      ".max-w-\\[16rem\\] { max-width: 16rem; }",
+      ".max-w-\\[20ch\\] { max-width: 20ch; }",
+      ".max-w-\\[42rem\\] { max-width: 42rem; }",
+      ".max-w-\\[52rem\\] { max-width: 52rem; }",
+      ".max-w-full { max-width: 100%; }",
+      ".max-w-xl { max-width: 1140px; }",
+      ".flex-1 { flex: 1 1 0%; }",
+      ".shrink { flex-shrink: 1; }",
+      ".shrink-0 { flex-shrink: 0; }",
+      ".grow { flex-grow: 1; }",
+      ".basis-full { flex-basis: 100%; }",
+      ".-translate-x-1\\/2 { --tw-translate-x: -50%; }",
+      ".-translate-x-1\\/2, .-translate-y-1\\/2 { transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }",
+      ".-translate-y-1\\/2 { --tw-translate-y: -50%; }",
+      ".rotate-180 { --tw-rotate: 180deg; }",
+      ".rotate-180, .scale-\\[1\\.2\\] { transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }",
+      ".scale-\\[1\\.2\\] { --tw-scale-x: 1.2; --tw-scale-y: 1.2; }",
+      ".scale-x-\\[-1\\] { --tw-scale-x: -1; }",
+      ".scale-x-\\[-1\\], .transform { transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }",
+      "@keyframes revealDown { \n  0% { opacity: 0; transform: translateY(-1rem); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+      ".animate-reveal-down { animation: 0.5s ease-in-out 0s 1 normal none running revealDown; }",
+      ".touch-none { touch-action: none; }",
+      ".select-none { user-select: none; }",
+      ".resize { resize: both; }",
+      ".appearance-none { appearance: none; }",
+      ".grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }",
+      ".grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }",
+      ".grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }",
+      ".grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }",
+      ".grid-cols-5 { grid-template-columns: repeat(5, minmax(0px, 1fr)); }",
+      ".grid-cols-6 { grid-template-columns: repeat(6, minmax(0px, 1fr)); }",
+      ".flex-row { flex-direction: row; }",
+      ".flex-row-reverse { flex-direction: row-reverse; }",
+      ".flex-col { flex-direction: column; }",
+      ".flex-wrap { flex-wrap: wrap; }",
+      ".flex-wrap-reverse { flex-wrap: wrap-reverse; }",
+      ".content-stretch { align-content: stretch; }",
+      ".\\!items-start { align-items: flex-start !important; }",
+      ".items-start { align-items: flex-start; }",
+      ".items-end { align-items: flex-end; }",
+      ".items-center { align-items: center; }",
+      ".items-baseline { align-items: baseline; }",
+      ".items-stretch { align-items: stretch; }",
+      ".justify-start { justify-content: flex-start; }",
+      ".justify-end { justify-content: flex-end; }",
+      ".justify-center { justify-content: center; }",
+      ".justify-between { justify-content: space-between; }",
+      ".justify-stretch { justify-content: stretch; }",
+      ".\\!gap-16 { gap: 4rem !important; }",
+      ".\\!gap-\\[20px\\] { gap: 20px !important; }",
+      ".gap-0 { gap: 0px; }",
+      ".gap-1 { gap: 0.25rem; }",
+      ".gap-12 { gap: 3rem; }",
+      ".gap-2 { gap: 0.5rem; }",
+      ".gap-24 { gap: 6rem; }",
+      ".gap-4 { gap: 1rem; }",
+      ".gap-6 { gap: 1.5rem; }",
+      ".gap-8 { gap: 2rem; }",
+      ".gap-x-4 { column-gap: 1rem; }",
+      ".space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-bottom: calc(.5rem*var(--tw-space-y-reverse)); margin-top: calc(.5rem*(1 - var(--tw-space-y-reverse))); }",
+      ".space-y-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-bottom: calc(1rem*var(--tw-space-y-reverse)); margin-top: calc(1rem*(1 - var(--tw-space-y-reverse))); }",
+      ".self-center { align-self: center; }",
+      ".self-stretch { align-self: stretch; }",
+      ".overflow-hidden { overflow: hidden; }",
+      ".overflow-scroll { overflow: scroll; }",
+      ".text-ellipsis { text-overflow: ellipsis; }",
+      ".\\!rounded-\\[20px\\] { border-radius: 20px !important; }",
+      ".rounded { border-radius: 0.25rem; }",
+      ".rounded-\\[0\\.4rem\\] { border-radius: 0.4rem; }",
+      ".rounded-\\[0\\.8rem\\] { border-radius: 0.8rem; }",
+      ".rounded-\\[0px\\] { border-radius: 0px; }",
+      ".rounded-\\[1\\.2rem\\] { border-radius: 1.2rem; }",
+      ".rounded-\\[1rem\\] { border-radius: 1rem; }",
+      ".rounded-\\[3px\\] { border-radius: 3px; }",
+      ".rounded-\\[40px\\] { border-radius: 40px; }",
+      ".rounded-\\[4px\\] { border-radius: 4px; }",
+      ".rounded-\\[6px\\] { border-radius: 6px; }",
+      ".rounded-md { border-radius: 0.375rem; }",
+      ".rounded-xl { border-radius: 0.75rem; }",
+      ".rounded-l-\\[10px\\] { border-bottom-left-radius: 10px; border-top-left-radius: 10px; }",
+      ".rounded-l-\\[20px\\] { border-bottom-left-radius: 20px; border-top-left-radius: 20px; }",
+      ".rounded-r-\\[10px\\] { border-bottom-right-radius: 10px; border-top-right-radius: 10px; }",
+      ".rounded-r-\\[20px\\] { border-bottom-right-radius: 20px; border-top-right-radius: 20px; }",
+      ".border { border-width: 1px; }",
+      ".border-2 { border-width: 2px; }",
+      ".border-b { border-bottom-width: 1px; }",
+      ".border-l { border-left-width: 1px; }",
+      ".border-l-0 { border-left-width: 0px; }",
+      ".border-r-0 { border-right-width: 0px; }",
+      ".border-t { border-top-width: 1px; }",
+      "@media (max-width: 767.98px) {\n  .block__steps_square .content-wr h4 { font-size: 2rem; }\n}",
+      ".block__steps_square .content-wr .text-formatted { color: rgb(24, 61, 109); font-size: 1.8rem; font-weight: 400; line-height: 1.4; margin-bottom: 0px; }",
+      "@media (max-width: 767.98px) {\n  .block__steps_square .content-wr .text-formatted { font-size: 1.6rem; }\n}",
+      ".block__three_cards { margin-left: auto; margin-right: auto; max-width: 1080px; }",
+      ".block__three_cards .cards { align-items: flex-start; display: flex; gap: 0px; justify-content: center; padding: 0px 0px 56px; }",
+      "@media (max-width: 767.98px) {\n  .block__three_cards .cards { align-items: center; flex-direction: column; padding: 0px 0px 24px; }\n}",
+      ".block__three_cards .card { align-items: flex-start; background: rgb(34, 60, 106); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 8px; box-shadow: rgba(206, 208, 207, 0.5) 0px 2.22px 11.1px 0px; color: rgb(255, 255, 255); display: flex; flex: 0 0 300px; flex-direction: column; min-height: 350px; padding: 30px; transform: var(--card-tilt); transition: transform 0.3s; width: 300px; }",
+      ".block__three_cards .card:nth-child(3n+1) { --card-tilt: rotate(-4deg) translateY(16px); }",
+      ".block__three_cards .card:nth-child(3n+2) { --card-tilt: rotate(2deg); }",
+      ".block__three_cards .card:nth-child(3n+3) { --card-tilt: rotate(4deg) translateY(24px); }",
+      ".block__three_cards .card:hover { transform: var(--card-tilt) scale(1.03); z-index: 1; }",
+      "@media (max-width: 767.98px) {\n  .block__three_cards .card { flex-basis: auto; min-height: 272px; padding: 20px; width: 250px; }\n  .block__three_cards .card + .card { margin-top: 1px; }\n  .block__three_cards .card:nth-child(3n+1) { --card-tilt: rotate(2deg); }\n  .block__three_cards .card:nth-child(3n+2) { --card-tilt: rotate(-1deg); }\n  .block__three_cards .card:nth-child(3n+3) { --card-tilt: rotate(2deg); }\n}",
+      ".block__three_cards .card-logo { margin-bottom: 30px; max-height: 40px; max-width: 160px; width: auto; }",
+      "@media (max-width: 767.98px) {\n  .block__three_cards .card-logo { margin-bottom: 20px; max-height: 32px; }\n}",
+      ".block__three_cards h4 { color: rgb(255, 255, 255); font-size: 2.4rem; font-weight: 600; letter-spacing: -0.768px; line-height: 110%; margin-bottom: 30px; }",
+      "@media (max-width: 767.98px) {\n  .block__three_cards h4 { font-size: 2rem; letter-spacing: normal; margin-bottom: 20px; }\n}",
+      ".block__three_cards .card-cta { align-items: center; background: rgb(255, 255, 255); border-radius: 100px; color: rgb(24, 61, 109); display: inline-flex; font-size: 1.6rem; font-weight: 600; gap: 8px; line-height: 1; margin-top: auto; padding: 10px 20px; text-decoration: none; }",
+      ".block__three_cards .card-cta svg { transition: transform 0.2s ease-in-out; }",
+      ".block__three_cards .card-cta:hover { color: rgb(24, 61, 109); }",
+      ".block__three_cards .card-cta:hover svg { transform: translateX(4px); }",
+      ".block__tabbed_cards .container, .block__tabbed_cards .menu-mobile { max-width: 1170px; }",
+      ".block__tabbed_cards .tabs-header { background: rgb(255, 255, 255); border-radius: 10px; box-shadow: rgba(34, 60, 106, 0.08) 0px 4px 20px 0px; display: flex; margin: 0px auto 20px; max-width: 100%; overflow-x: auto; padding: 4px; scrollbar-width: none; width: fit-content; }",
+      ".block__tabbed_cards .tabs-header::-webkit-scrollbar { display: none; }",
+      ".block__tabbed_cards .tab { background: none; border: 0px; border-radius: 6px; color: rgb(24, 61, 109); cursor: pointer; flex-shrink: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.2; padding: 10px 20px; transition: background-color 0.2s, color 0.2s; white-space: nowrap; }",
+      ".block__tabbed_cards .tab.active { background: rgb(34, 60, 106); color: rgb(255, 255, 255); }",
+      ".block__tabbed_cards .cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }",
+      ".block__tabbed_cards .cards[hidden] { display: none; }",
+      "@media (max-width: 767.98px) {\n  .block__tabbed_cards .cards { align-items: center; flex-direction: column; gap: 12px; }\n}",
+      ".block__tabbed_cards .card { align-items: flex-start; background: linear-gradient(rgb(255, 255, 255), rgba(255, 255, 255, 0.6)); border: 2px solid rgb(255, 255, 255); border-radius: 20px; box-shadow: rgba(34, 60, 106, 0.05) 0px 4px 20px 0px; display: flex; flex: 0 1 calc(33.3333% - 13.3333px); flex-direction: column; padding: 30px; }",
+      "@media (max-width: 991.98px) {\n  .block__tabbed_cards .card { padding: 24px; }\n}",
+      "@media (max-width: 767.98px) {\n  .block__tabbed_cards .card { border-radius: 12px; flex-basis: auto; max-width: 500px; padding: 20px; width: 100%; }\n}",
+      ".block__tabbed_cards h4 { color: rgb(24, 61, 109); font-size: 2.4rem; font-weight: 600; letter-spacing: -0.768px; line-height: 110%; margin-bottom: 10px; }",
+      "@media (max-width: 767.98px) {\n  .block__tabbed_cards h4 { font-size: 2rem; letter-spacing: normal; margin-bottom: 6px; }\n}",
+      ".block__tabbed_cards .text-formatted { color: rgb(24, 61, 109); font-size: 1.8rem; font-weight: 400; line-height: 140%; margin-bottom: 0px; }",
+      ".block__tabbed_cards .text-formatted:not(:last-child) { margin-bottom: 20px; }",
+      ".block__tabbed_cards .text-formatted p:last-child { margin-bottom: 0px; }",
+      "@media (max-width: 767.98px) {\n  .block__tabbed_cards .text-formatted { font-size: 1.4rem; }\n  .block__tabbed_cards .text-formatted:not(:last-child) { margin-bottom: 0px; }\n}",
+      ".block__tabbed_cards .card-cta { box-shadow: rgb(24, 61, 109) 0px 0px 0px 2px inset; font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin-top: auto; padding: 8px 16px; }",
+      "@media (max-width: 767.98px) {\n  .block__tabbed_cards .card-cta { margin-top: 20px; padding: 12px 16px; text-align: center; width: 100%; }\n}",
+      ".block__story_cards .container, .block__story_cards .menu-mobile { max-width: 1170px; }",
+      ".block__story_cards .cards { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }",
+      "@media (max-width: 767.98px) {\n  .block__story_cards .cards { align-items: center; flex-direction: column; }\n}",
+      ".block__story_cards .card { align-items: flex-start; background: rgb(34, 60, 106); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 10px; color: rgb(255, 255, 255); display: flex; flex: 0 1 calc(50% - 5px); flex-direction: column; gap: 30px; padding: 30px; }",
+      "@media (max-width: 991.98px) {\n  .block__story_cards .card { gap: 24px; padding: 24px; }\n}",
+      "@media (max-width: 767.98px) {\n  .block__story_cards .card { flex-basis: auto; gap: 20px; max-width: 500px; padding: 20px; width: 100%; }\n}",
+      ".block__story_cards .card-icon { height: 90px; object-fit: contain; width: 90px; }",
+      ".block__story_cards h4 { color: rgb(255, 255, 255); font-size: 3rem; font-weight: 600; line-height: 110%; margin-bottom: 10px; }",
+      "@media (max-width: 767.98px) {\n  .block__story_cards h4 { font-size: 2.4rem; font-weight: 700; line-height: 115%; margin-bottom: 20px; }\n}",
+      ".block__story_cards .text-formatted { color: rgb(255, 255, 255); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.088px; line-height: 1.4; }",
+      ".block__story_cards .text-formatted p:last-child { margin-bottom: 0px; }",
+      ".block__story_cards .text-formatted b, .block__story_cards .text-formatted strong { font-weight: 600; }",
+      "@media (max-width: 991.98px) {\n  .block__story_cards .text-formatted { font-size: 1.8rem; }\n}",
+      "@media (max-width: 767.98px) {\n  .block__story_cards .text-formatted { font-size: 1.6rem; }\n}",
+      ".block__story_cards .card-cta { box-shadow: rgb(255, 255, 255) 0px 0px 0px 2px inset; font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin-top: auto; padding: 8px 16px; }",
+      "@media (max-width: 767.98px) {\n  .block__story_cards .card-cta { padding: 12px 16px; text-align: center; width: 100%; }\n}",
+      ".zoom-content { cursor: pointer; display: inline-block; }",
+      ".zoom-overlay { animation: 0.4s ease-in-out 0s 1 normal forwards running fadeIn; background: rgba(156, 156, 156, 0.75); display: grid; height: 100vh; inset: 0px; opacity: 0; place-content: center; position: fixed; width: 100vw; z-index: 999; }",
+      ".zoom-overlay__inner { animation: 0.4s ease-in-out 0s 1 normal forwards running zoomIn; height: 100%; margin: 0px auto; max-height: 90vh; max-width: 80vw; min-height: 10vh; min-width: 10vw; position: relative; scale: 0.1; transform-origin: center center; transition: 0.4s ease-in-out; user-select: none; width: min(80vw, 150vh); }",
+      "@media (max-width: 575.98px) {\n  .zoom-overlay__inner { min-height: unset; }\n}",
+      ".zoom-overlay__inner img { background-color: rgb(255, 255, 255); border: 0.5rem solid rgb(255, 255, 255); border-radius: 8px; width: 100%; margin: 0px !important; padding: 0px !important; }",
+      ".zoom-overlay__iframe { background: rgb(151, 151, 151); width: inherit; }",
+      ".zoom-overlay__close { align-items: center; background-image: linear-gradient(85.19deg, rgb(255, 42, 100) -133.27%, rgb(255, 175, 72) 105.93%); border: 0px; border-radius: 100%; color: rgb(255, 255, 255); cursor: pointer; display: flex; font-family: Rubik; font-size: 2rem; font-weight: 600; height: 3rem; justify-content: center; line-height: 24px; opacity: 1; overflow: hidden; position: absolute; right: -1.5rem; top: -1.5rem; transition: 0.2s; white-space: nowrap; width: 3rem; padding: 0px !important; }",
+      "@media (max-width: 991.98px) {\n  .zoom-overlay__close { font-size: 1.8rem; padding: 20px 76px 19px 28px; }\n}",
+      ".zoom-overlay__close::before { background: rgb(255, 255, 255); content: \"\"; height: 155px; left: -75px; opacity: 0.2; position: absolute; top: -50px; transform: rotate(35deg); transition: 0.55s cubic-bezier(0.19, 1, 0.22, 1); width: 50px; }",
+      ".zoom-overlay__close:hover { text-decoration: none !important; }",
+      ".zoom-overlay__close:hover::before { left: 120%; transition: 0.55s cubic-bezier(0.19, 1, 0.22, 1); }",
+      ".zoom-overlay__close:hover::after { right: 28px; }",
+      ".zoom-overlay__close:active, .zoom-overlay__close:focus { opacity: 0.8; }",
+      "@keyframes zoomIn { \n  0% { scale: 0.1; }\n  100% { scale: 1; }\n}",
+      "@keyframes fadeIn { \n  0% { opacity: 0; }\n  30% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+      ".section-wrapper { height: fit-content; position: relative; z-index: 1; }",
+      ".section-wrapper section.layout--content .block__hero { padding-left: 10vw; padding-right: 10vw; }",
+      "@media (max-width: 575.98px) {\n  .section-wrapper section.layout--content:has(.block__hero) { border-radius: 0px; }\n  .section-wrapper section.layout--content .block__hero { padding-left: 8vw; padding-right: 8vw; }\n  .section-wrapper section.layout--content .block-rating__title { background-color: rgba(0, 0, 0, 0.3); line-height: 1.6; margin-top: 2rem; padding: 2rem 5rem; text-align: center; }\n}",
+      ".section-wrapper section.layout--content .block__stars { margin: 0px; padding: 0px; }",
+      ".section-wrapper section.layout--content .container, .section-wrapper section.layout--content .menu-mobile { padding: 0px; }",
+      ".section-wrapper .section-shadow { background: rgb(18, 19, 67); bottom: -1rem; filter: blur(50px); flex-shrink: 0; height: 20rem; left: 50%; position: absolute; translate: -50%; width: 100%; z-index: -1; }",
+      ".kg-gallery-container { display: flex; flex-direction: column; gap: 1.25rem; }",
+      ".kg-gallery-row { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: space-evenly; }",
+      ".kg-gallery-image { flex: 1 1 0%; height: 100%; }",
+      ".kg-gallery-image img { aspect-ratio: 1 / 1; height: 100%; object-fit: cover; }",
+      "html { max-width: 100vw; min-height: 100%; overflow-x: hidden; }",
+      "body { width: 100%; height: 100%; }",
+      ".rfm-marquee-container { overflow-x: hidden; display: flex; flex-direction: row; position: relative; width: var(--width); transform: var(--transform); }",
+      ".rfm-marquee-container:hover div { animation-play-state: var(--pause-on-hover); }",
+      ".rfm-marquee-container:active div { animation-play-state: var(--pause-on-click); }",
+      ".rfm-overlay { position: absolute; width: 100%; height: 100%; }",
+      ".rfm-overlay::before, .rfm-overlay::after { background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0)); content: \"\"; height: 100%; position: absolute; width: var(--gradient-width); z-index: 2; pointer-events: none; touch-action: none; }",
+      ".rfm-overlay::after { right: 0px; top: 0px; transform: rotateZ(180deg); }",
+      ".rfm-overlay::before { left: 0px; top: 0px; }",
+      ".rfm-marquee { flex: 0 0 auto; min-width: var(--min-width); z-index: 1; display: flex; flex-direction: row; align-items: center; animation-duration: ; animation-timing-function: ; animation-iteration-count: ; animation-fill-mode: ; animation-name: ; animation-timeline: ; animation-range-start: ; animation-range-end: ; animation-play-state: var(--play); animation-delay: var(--delay); animation-direction: var(--direction); }",
+      "@keyframes scroll { \n  0% { transform: translateX(0%); }\n  100% { transform: translateX(-100%); }\n}",
+      ".rfm-initial-child-container { flex: 0 0 auto; display: flex; min-width: auto; flex-direction: row; align-items: center; }",
+      ".rfm-child { transform: var(--transform); }",
+      ".section:first-child > .block.hero-block-landing { padding-top: 130px; }",
+      ".hero-block-landing .intro { font-size: 2.2rem; line-height: 1.4; }",
+      ".cdn-lp-cta-banner .content { margin-right: 0px; width: 100%; }",
+      ".homepage-landing-products .card-image { max-height: 600px; }",
+      ":root{--bs-orange:#fd7e14;--tw-backdrop-sepia:;--bs-link-hover-color-rgb:10,88,202;--tw-ring-shadow:0 0 #0000;--bs-warning-bg-subtle:#fff3cd;--bs-success:#198754;--tw-sepia:;--bs-danger-text-emphasis:#58151c;--tw-ordinal:;--tw-contain-style:;--bs-warning-rgb:255,193,7;--bs-info-text-emphasis:#055160;--bs-body-font-weight:400;--bs-primary:#0d6efd;--bs-border-radius-2xl:2rem;--bs-code-color:#d63384;--bs-border-style:solid;--tw-backdrop-invert:;--bs-body-line-height:1.5;--tw-border-spacing-x:0;--bs-light-bg-subtle:#fcfcfd;--bs-box-shadow:0 0.5rem 1rem rgba(0,0,0,.15);--bs-purple:#6f42c1;--bs-green:#198754;--bs-cyan:#0dcaf0;--bs-box-shadow-inset:inset 0 1px 2px rgba(0,0,0,.075);--bs-primary-border-subtle:#9ec5fe;--tw-backdrop-grayscale:;--bs-link-hover-color:#0a58ca;--tw-hue-rotate:;--bs-info-rgb:13,202,240;--bs-dark-text-emphasis:#495057;--tw-pan-y:;--bs-breakpoint-xs:0;--bs-gray-400:#ced4da;--bs-primary-text-emphasis:#052c65;--bs-border-radius-sm:0.25rem;--tw-ring-color:rgba(59,130,246,.5);--scale-x:1;--bs-primary-bg-subtle:#cfe2ff;--bs-pink:#d63384;--bs-gray-100:#f8f9fa;--tw-rotate:0;--bs-link-decoration:underline;--bs-border-radius:0.375rem;--bs-white:#fff;--tw-ring-offset-color:#fff;--bs-danger:#dc3545;--bs-gray-600:#6c757d;--bs-body-bg-rgb:255,255,255;--bs-highlight-color:#212529;--bs-dark-rgb:33,37,41;--bs-success-text-emphasis:#0a3622;--bs-gradient:linear-gradient(180deg,hsla(0,0%,100%,.15),hsla(0,0%,100%,0));--bs-border-radius-xxl:2rem;--bs-gray-500:#adb5bd;--bs-teal:#20c997;--bs-indigo:#6610f2;--tw-ring-offset-width:0px;--tw-gradient-via-position:;--tw-saturate:;--bs-dark:#212529;--tw-scroll-snap-strictness:proximity;--bs-success-bg-subtle:#d1e7dd;--bs-link-color-rgb:13,110,253;--tw-grayscale:;--bs-secondary-bg-subtle:#e2e3e5;--bs-breakpoint-lg:992px;--tw-backdrop-hue-rotate:;--bs-gray-800:#343a40;--bs-light-text-emphasis:#495057;--tw-shadow-colored:0 0 #0000;--tw-gradient-to-position:;--tw-numeric-fraction:;--bs-border-radius-lg:0.5rem;--bs-breakpoint-xl:1200px;--bs-primary-rgb:13,110,253;--bs-info-border-subtle:#9eeaf9;--bs-success-border-subtle:#a3cfbb;--tw-skew-y:0;--bs-black-rgb:0,0,0;--bs-secondary-text-emphasis:#2b2f32;--tw-slashed-zero:;--bs-warning:#ffc107;--bs-focus-ring-color:rgba(13,110,253,.25);--tw-backdrop-opacity:;--bs-success-rgb:25,135,84;--tw-gradient-from-position:;--bs-blue:#0d6efd;--tw-pinch-zoom:;--tw-contain-paint:;--bs-yellow:#ffc107;--bs-info:#0dcaf0;--tw-ring-offset-shadow:0 0 #0000;--bs-border-color:#dee2e6;--bs-warning-border-subtle:#ffe69c;--bs-gray:#6c757d;--bs-secondary-color-rgb:33,37,41;--bs-emphasis-color:#000;--bs-info-bg-subtle:#cff4fc;--tw-backdrop-saturate:;--bs-form-invalid-color:#dc3545;--tile-background:linear-gradient(0deg,#03192e -137.4%,#223c6a 211.71%,#4a74a2 560.82%);--bs-light-border-subtle:#e9ecef;--tw-ring-inset:;--bs-secondary-color:rgba(33,37,41,.75);--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,\"Liberation Mono\",\"Courier New\",monospace;--bs-body-color-rgb:33,37,41;--tw-numeric-spacing:;--translate-x:0;--bs-border-radius-xl:1rem;--bs-danger-rgb:220,53,69;--tw-brightness:;--bs-gray-200:#e9ecef;--tw-scale-y:1;--bs-tertiary-color:rgba(33,37,41,.5);--bs-warning-text-emphasis:#664d03;--tw-backdrop-contrast:;--tw-drop-shadow:;--bs-dark-bg-subtle:#ced4da;--bs-border-width:1px;--bs-box-shadow-lg:0 1rem 3rem rgba(0,0,0,.175);--tw-backdrop-brightness:;--bs-danger-bg-subtle:#f8d7da;--bs-secondary-bg:#e9ecef;--bs-body-font-size:1rem;--bs-secondary:#6c757d;--bs-danger-border-subtle:#f1aeb5;--tw-pan-x:;--tw-translate-y:0;--bs-gray-dark:#343a40;--bs-red:#dc3545;--bs-gray-700:#495057;--tw-contain-size:;--bs-form-valid-color:#198754;--scale-y:1;--tw-contrast:;--bs-breakpoint-sm:576px;--bs-secondary-rgb:108,117,125;--bs-heading-color:;--bs-tertiary-color-rgb:33,37,41;--tw-skew-x:0;--bs-highlight-bg:#fff3cd;--translate-y:0;--bs-white-rgb:255,255,255;--tw-backdrop-blur:;--bs-focus-ring-opacity:0.25;--tw-shadow:0 0 #0000;--tw-translate-x:0;--bs-secondary-border-subtle:#c4c8cb;--bs-tertiary-bg:#f8f9fa;--bs-emphasis-color-rgb:0,0,0;--bs-form-invalid-border-color:#dc3545;--bs-body-font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--bs-black:#000;--bs-secondary-bg-rgb:233,236,239;--tw-scale-x:1;--bs-box-shadow-sm:0 0.125rem 0.25rem rgba(0,0,0,.075);--bs-font-sans-serif:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--bs-tertiary-bg-rgb:248,249,250;--tw-border-spacing-y:0;--bs-light-rgb:248,249,250;--bs-breakpoint-md:768px;--bs-border-radius-pill:50rem;--bs-body-bg:#fff;--bs-dark-border-subtle:#adb5bd;--tw-blur:;--bs-focus-ring-width:0.25rem;--bs-gray-900:#212529;--tw-invert:;--bs-gray-300:#dee2e6;--bs-light:#f8f9fa;--bs-border-color-translucent:rgba(0,0,0,.175);--bs-link-color:#0d6efd;--tw-numeric-figure:;--bs-form-valid-border-color:#198754;--bs-body-color:#212529;--tw-contain-layout:}",
+      "body{--bs-orange:#fd7e14;--tw-backdrop-sepia:;--bs-link-hover-color-rgb:10,88,202;--tw-ring-shadow:0 0 #0000;--bs-warning-bg-subtle:#fff3cd;--bs-success:#198754;--tw-sepia:;--bs-danger-text-emphasis:#58151c;--tw-ordinal:;--tw-contain-style:;--bs-warning-rgb:255,193,7;--bs-info-text-emphasis:#055160;--bs-body-font-weight:400;--bs-primary:#0d6efd;--bs-border-radius-2xl:2rem;--bs-code-color:#d63384;--bs-border-style:solid;--tw-backdrop-invert:;--bs-body-line-height:1.5;--tw-border-spacing-x:0;--bs-light-bg-subtle:#fcfcfd;--bs-box-shadow:0 0.5rem 1rem rgba(0,0,0,.15);--bs-purple:#6f42c1;--bs-green:#198754;--bs-cyan:#0dcaf0;--bs-box-shadow-inset:inset 0 1px 2px rgba(0,0,0,.075);--bs-primary-border-subtle:#9ec5fe;--tw-backdrop-grayscale:;--bs-link-hover-color:#0a58ca;--tw-hue-rotate:;--bs-info-rgb:13,202,240;--bs-dark-text-emphasis:#495057;--tw-pan-y:;--bs-breakpoint-xs:0;--bs-gray-400:#ced4da;--bs-primary-text-emphasis:#052c65;--bs-border-radius-sm:0.25rem;--tw-ring-color:rgba(59,130,246,.5);--scale-x:1;--bs-primary-bg-subtle:#cfe2ff;--bs-pink:#d63384;--bs-gray-100:#f8f9fa;--tw-rotate:0;--bs-link-decoration:underline;--bs-border-radius:0.375rem;--bs-white:#fff;--tw-ring-offset-color:#fff;--bs-danger:#dc3545;--bs-gray-600:#6c757d;--bs-body-bg-rgb:255,255,255;--bs-highlight-color:#212529;--bs-dark-rgb:33,37,41;--bs-success-text-emphasis:#0a3622;--bs-gradient:linear-gradient(180deg,hsla(0,0%,100%,.15),hsla(0,0%,100%,0));--bs-border-radius-xxl:2rem;--bs-gray-500:#adb5bd;--bs-teal:#20c997;--bs-indigo:#6610f2;--tw-ring-offset-width:0px;--tw-gradient-via-position:;--tw-saturate:;--bs-dark:#212529;--tw-scroll-snap-strictness:proximity;--bs-success-bg-subtle:#d1e7dd;--bs-link-color-rgb:13,110,253;--tw-grayscale:;--bs-secondary-bg-subtle:#e2e3e5;--bs-breakpoint-lg:992px;--tw-backdrop-hue-rotate:;--bs-gray-800:#343a40;--bs-light-text-emphasis:#495057;--tw-shadow-colored:0 0 #0000;--tw-gradient-to-position:;--tw-numeric-fraction:;--bs-border-radius-lg:0.5rem;--bs-breakpoint-xl:1200px;--bs-primary-rgb:13,110,253;--bs-info-border-subtle:#9eeaf9;--bs-success-border-subtle:#a3cfbb;--tw-skew-y:0;--bs-black-rgb:0,0,0;--bs-secondary-text-emphasis:#2b2f32;--tw-slashed-zero:;--bs-warning:#ffc107;--bs-focus-ring-color:rgba(13,110,253,.25);--tw-backdrop-opacity:;--bs-success-rgb:25,135,84;--tw-gradient-from-position:;--bs-blue:#0d6efd;--tw-pinch-zoom:;--tw-contain-paint:;--bs-yellow:#ffc107;--bs-info:#0dcaf0;--tw-ring-offset-shadow:0 0 #0000;--bs-border-color:#dee2e6;--bs-warning-border-subtle:#ffe69c;--bs-gray:#6c757d;--bs-secondary-color-rgb:33,37,41;--bs-emphasis-color:#000;--bs-info-bg-subtle:#cff4fc;--tw-backdrop-saturate:;--bs-form-invalid-color:#dc3545;--tile-background:linear-gradient(0deg,#03192e -137.4%,#223c6a 211.71%,#4a74a2 560.82%);--bs-light-border-subtle:#e9ecef;--tw-ring-inset:;--bs-secondary-color:rgba(33,37,41,.75);--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,\"Liberation Mono\",\"Courier New\",monospace;--bs-body-color-rgb:33,37,41;--tw-numeric-spacing:;--translate-x:0;--bs-border-radius-xl:1rem;--bs-danger-rgb:220,53,69;--tw-brightness:;--bs-gray-200:#e9ecef;--tw-scale-y:1;--bs-tertiary-color:rgba(33,37,41,.5);--bs-warning-text-emphasis:#664d03;--tw-backdrop-contrast:;--tw-drop-shadow:;--bs-dark-bg-subtle:#ced4da;--bs-border-width:1px;--bs-box-shadow-lg:0 1rem 3rem rgba(0,0,0,.175);--tw-backdrop-brightness:;--bs-danger-bg-subtle:#f8d7da;--bs-secondary-bg:#e9ecef;--bs-body-font-size:1rem;--bs-secondary:#6c757d;--bs-danger-border-subtle:#f1aeb5;--tw-pan-x:;--tw-translate-y:0;--bs-gray-dark:#343a40;--bs-red:#dc3545;--bs-gray-700:#495057;--tw-contain-size:;--bs-form-valid-color:#198754;--scale-y:1;--tw-contrast:;--bs-breakpoint-sm:576px;--bs-secondary-rgb:108,117,125;--bs-heading-color:;--bs-tertiary-color-rgb:33,37,41;--tw-skew-x:0;--bs-highlight-bg:#fff3cd;--translate-y:0;--bs-white-rgb:255,255,255;--tw-backdrop-blur:;--bs-focus-ring-opacity:0.25;--tw-shadow:0 0 #0000;--tw-translate-x:0;--bs-secondary-border-subtle:#c4c8cb;--bs-tertiary-bg:#f8f9fa;--bs-emphasis-color-rgb:0,0,0;--bs-form-invalid-border-color:#dc3545;--bs-body-font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--bs-black:#000;--bs-secondary-bg-rgb:233,236,239;--tw-scale-x:1;--bs-box-shadow-sm:0 0.125rem 0.25rem rgba(0,0,0,.075);--bs-font-sans-serif:system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";--bs-tertiary-bg-rgb:248,249,250;--tw-border-spacing-y:0;--bs-light-rgb:248,249,250;--bs-breakpoint-md:768px;--bs-border-radius-pill:50rem;--bs-body-bg:#fff;--bs-dark-border-subtle:#adb5bd;--tw-blur:;--bs-focus-ring-width:0.25rem;--bs-gray-900:#212529;--tw-invert:;--bs-gray-300:#dee2e6;--bs-light:#f8f9fa;--bs-border-color-translucent:rgba(0,0,0,.175);--bs-link-color:#0d6efd;--tw-numeric-figure:;--bs-form-valid-border-color:#198754;--bs-body-color:#212529;--tw-contain-layout:}"
+    ]
+  }
+}

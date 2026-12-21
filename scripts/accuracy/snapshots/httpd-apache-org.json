@@ -1,0 +1,291 @@
+{
+  "id": "httpd-apache-org",
+  "requestedUrl": "https://httpd.apache.org/",
+  "capturedAt": "2026-12-21T09:31:28.721Z",
+  "httpStatus": 200,
+  "totalRequestsObserved": 6,
+  "subFrameCount": 0,
+  "subFrameHeaders": [],
+  "signals": {
+    "url": "https://httpd.apache.org/",
+    "title": "Welcome! - The Apache HTTP Server Project",
+    "html": "<html lang=\"en\"><head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <link href=\"/css/apsite.css\" rel=\"stylesheet\" media=\"all\" type=\"text/css\" title=\"Main stylesheet\">\n        <meta name=\"author\" content=\"Documentation Group\"><meta name=\"email\" content=\"docs@httpd.apache.org\">\n        <title>Welcome! - The Apache HTTP Server Project</title>\n\t<style>\n.headerlink {\n  visibility: hidden;\n}\nh1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover > .headerlink, h5:hover > .headerlink, h6:hover > .headerlink, li:hover > .headerlink {\n  visibility: visible\n}\n\t</style>\n    </head>\n    <body>\n        <div id=\"page-header\">\n            <p class=\"menu\">&nbsp;</p>\n            <p class=\"apache\">&nbsp;</p>\n            <a href=\"/\">\n            <img alt=\"Apache HTTP Server\" src=\"/images/httpd_logo_wide.png\" id=\"site-logo\">\n            </a>\n            <a class=\"badge\" href=\"https://www.apache.org/foundation/contributing.html\">\n                <img src=\"https://www.apache.org/images/SupportApache-small.png\" alt=\"Support Apache\">\n            </a>\n            <button id=\"menu-toggle\" aria-label=\"Toggle navigation menu\">☰</button>\n        </div>\n        <div id=\"site-wrapper\">\n        <div id=\"apmenu\">\n\t  <script src=\"https://www.apachecon.com/event-images/snippet.js\"></script>\n\t  <p style=\"margin-top: -10px;\">\n\t    <!-- Apachecon! -->\n\t    <a class=\"acevent\" data-format=\"wide\" data-mode=\"light\" data-width=\"160\" href=\"https://events.apache.org/\"><img title=\"Apache Events Calendar\" alt=\"Apache Events Calendar\" src=\"https://www.apachecon.com/event-images/current-event-wide-light.png\" style=\"max-width: 160px;\"></a>\n\t  </p>\n\t  <h1 id=\"essentials\">Essentials<a class=\"headerlink\" href=\"#essentials\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/download.cgi\">Download!</a></li>\n\t    <li><a href=\"/ABOUT_APACHE.html\">About</a></li>\n\t    <li><a href=\"https://www.apache.org/licenses/\">License</a></li>\n\t    <li><a href=\"https://wiki.apache.org/httpd/FAQ\">FAQ</a></li>\n\t    <li><a href=\"/security_report.html\">Security Reports</a></li>\n\t  </ul>\n\t  <h1 id=\"source-repositories\">Source Repositories<a class=\"headerlink\" href=\"#source-repositories\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/dev/devnotes.html\">General Information</a></li>\n\t    <li><a href=\"https://github.com/apache/httpd/tree/trunk\">Trunk</a></li>\n\t    <li><a href=\"https://github.com/apache/httpd/tree/2.4.x\">2.4</a></li>\n\t  </ul>\n\t  <h1 id=\"documentation\"><a href=\"/docs/\">Documentation</a><a class=\"headerlink\" href=\"#documentation\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/docs/2.4/\">Version 2.4</a></li>\n\t    <li><a href=\"/docs/trunk/\">Trunk (dev)</a></li>\n\t    <li><a href=\"https://wiki.apache.org/httpd/\">Wiki</a></li>\n\t  </ul>\n\t  <h1 id=\"get-involved\"><a href=\"/contribute/\">Get Involved</a><a class=\"headerlink\" href=\"#get-involved\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/lists.html\">Mailing Lists</a></li>\n\t    <li><a href=\"/bug_report.html\">Bug Reports</a></li>\n\t    <li><a href=\"/dev/\">Developer Info</a></li>\n\t    <li><a href=\"/support.html\">User Support</a></li>\n\t  </ul>\n\t  <h1 id=\"subprojects\">Subprojects<a class=\"headerlink\" href=\"#subprojects\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/docs-project/\">Docs</a></li>\n\t    <li><a href=\"/test/\">Test</a></li>\n\t    <li><a href=\"/test/flood/\">Flood</a></li>\n\t    <li><a href=\"/modules\">Modules</a></li>\n\t    <li><a href=\"/mod_fcgid/\">mod_fcgid</a></li>\n\t  </ul>\n\t  <h1 id=\"related-projects\">Related Projects<a class=\"headerlink\" href=\"#related-projects\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"https://trafficserver.apache.org/\">Apache Traffic Server</a></li>\n\t    <li><a href=\"https://trafficcontrol.apache.org/\">Apache Traffic Control</a></li>\n\t    <li><a href=\"https://tomcat.apache.org/\">Tomcat</a></li>\n\t    <li><a href=\"https://apr.apache.org/\">APR</a></li>\n\t    <li><a href=\"https://perl.apache.org/\">mod_perl</a></li>\n\t  </ul>\n\t  <h1 id=\"miscellaneous\">Miscellaneous<a class=\"headerlink\" href=\"#miscellaneous\" title=\"Permanent link\">¶</a></h1>\n\t  <ul>\n\t    <li><a href=\"/contributors/\">Contributors</a></li>\n\t    <li><a href=\"https://www.apache.org/foundation/thanks.html\">Thanks!</a></li>\n\t    <li><a href=\"https://www.apache.org/foundation/sponsorship.html\">Sponsorship</a></li>\n\t    <li><a href=\"https://www.apache.org/foundation/policies/privacy.html\">Privacy</a></li>\n\t  </ul>\n        </div>\n        <!-- RIGHT SIDE INFORMATION -->\n        <div id=\"apcontents\">\n    <h1 id=\"apache-http-server\">Apache HTTP Server<a class=\"headerlink\" href=\"#apache-http-server\" title=\"Permalink\">¶</a></h1>\n<p>A fast, reliable, and extensible open-source web server for modern\noperating systems. Apache httpd powers everything from personal sites to\nmission-critical production infrastructure with:</p>\n<ul>\n<li><strong>Flexible configuration</strong> — <a href=\"/docs/current/howto/htaccess.html\">.htaccess</a> per-directory config, <a href=\"/docs/current/vhosts/\">virtual hosts</a>, <a href=\"/docs/current/dso.html\">dynamic module loading</a></li>\n<li><strong>Security</strong> — <a href=\"/docs/current/ssl/\">TLS/SSL</a>, <a href=\"/docs/current/howto/auth.html\">authentication modules</a>, <a href=\"/docs/current/howto/access.html\">fine-grained access control</a></li>\n<li><strong>Performance</strong> — <a href=\"/docs/current/mpm.html\">Multi-processing (MPMs)</a>, <a href=\"/docs/current/howto/http2.html\">HTTP/2</a>, <a href=\"/docs/current/caching.html\">content caching</a>, <a href=\"/docs/current/howto/reverse_proxy.html\">reverse proxy</a></li>\n<li><strong>Extensibility</strong> — 100+ modules for <a href=\"/docs/current/rewrite/\">rewriting</a>, <a href=\"/docs/current/mod/mod_proxy.html\">proxying</a>, <a href=\"/docs/current/mod/mod_proxy_balancer.html\">load balancing</a>, scripting, and more</li>\n<li><strong>Portability</strong> — runs on Linux, Windows, macOS, and most Unix-like systems</li>\n</ul>\n<p>The Apache HTTP Server is a project of <a href=\"https://www.apache.org/\">The Apache Software\nFoundation</a>.</p>\n<h1 id=\"apache-httpd-2472-released-2026-12-09\">Apache httpd 2.4.72 Released <span>2026-12-09</span><a class=\"headerlink\" href=\"#apache-httpd-2472-released-2026-12-09\" title=\"Permalink\">¶</a></h1>\n<p>The Apache Software Foundation and the Apache HTTP Server Project are\npleased to\n<a href=\"https://downloads.apache.org/httpd/Announcement2.4.html\">announce</a> the\nrelease of version 2.4.72 of the Apache HTTP Server (\"httpd\").</p>\n<p>This latest release from the 2.4.x stable branch represents the best available\nversion of Apache HTTP Server.</p>\n<p>Apache HTTP Server version 2.<span>4</span>.43 or newer is required in order to operate a TLS 1.3 web server with OpenSSL 1.1.1.</p>\n<p class=\"centered\"><a href=\"download.cgi#apache24\">Download</a> | <a href=\"https://downloads.apache.org/httpd/CHANGES_2.4.72\">ChangeLog for\n2.4.72</a> | <a href=\"https://downloads.apache.org/httpd/CHANGES_2.4\">Complete ChangeLog for\n2.4</a> | <a href=\"docs/trunk/new_features_2_4.html\">New Features in httpd\n2.4</a></p>\n<h1 id=\"apache-httpd-22-end-of-life\">Apache httpd 2.2 End-of-Life<a class=\"headerlink\" href=\"#apache-httpd-22-end-of-life\" title=\"Permalink\">¶</a></h1>\n<p>Apache httpd 2.2 is end-of-life. The final release was 2.2.34 (July 2017).\nNo further patches, bug fixes, or security updates will be provided.\nUsers should upgrade to 2.4.x.</p>\n<h1 id=\"download-and-install\">Download and Install<a class=\"headerlink\" href=\"#download-and-install\" title=\"Permalink\">¶</a></h1>\n<p>Get Apache HTTP source code from the <a href=\"/download.cgi\">download page</a> and\nconsult the <a href=\"https://httpd.apache.org/docs/current/install.html\">installation\nguide</a> for\nplatform-specific instructions on building and configuring your server.\nDon't forget to <a href=\"/download.cgi#verify\">verify</a> your downloads.</p>\n\n            <!-- FOOTER -->\n            <div id=\"footer\">\n\t      <p>Copyright © 1997-2026 The Apache Software Foundation.<br>\n\t\tApache HTTP Server, Apache, the Apache logo and the Apache HTTP Server logo are\n either registered trademarks or trademarks of The Apache Software Foundation in the United States\n and other countries.</p>\n            </div>\n        </div>\n        </div><!-- /#site-wrapper -->\n        <script>\n        (function() {\n            var toggle = document.getElementById('menu-toggle');\n            var menu = document.getElementById('apmenu');\n            if (toggle && menu) {\n                toggle.addEventListener('click', function() {\n                    menu.classList.toggle('open');\n                });\n            }\n        })();\n        </script>\n    \n</body></html>",
+    "headers": {
+      "accept-ranges": [
+        "bytes"
+      ],
+      "access-control-allow-origin": [
+        "*"
+      ],
+      "age": [
+        "5296"
+      ],
+      "content-encoding": [
+        "gzip"
+      ],
+      "content-length": [
+        "2756"
+      ],
+      "content-security-policy": [
+        "default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://www.communityovercode.org/ https://*.apache.org/ https://apache.org/ https://*.scarf.sh/  ; script-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://www.communityovercode.org/ https://*.apache.org/ https://apache.org/ https://*.scarf.sh/  ; style-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://www.communityovercode.org/ https://*.apache.org/ https://apache.org/ https://*.scarf.sh/  ; frame-ancestors 'self'; frame-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval' https://www.apachecon.com/ https://www.communityovercode.org/ https://*.apache.org/ https://apache.org/ https://*.scarf.sh/  ; worker-src 'self' data: blob:;"
+      ],
+      "content-type": [
+        "text/html"
+      ],
+      "date": [
+        "Mon, 21 Dec 2026 09:31:07 GMT"
+      ],
+      "etag": [
+        "\"21eb-66235f459b9c2-gzip\""
+      ],
+      "last-modified": [
+        "Wed, 09 Dec 2026 16:28:52 GMT"
+      ],
+      "server": [
+        "Apache"
+      ],
+      "strict-transport-security": [
+        "max-age=31536000; includeSubDomains; preload"
+      ],
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "via": [
+        "1.1 varnish, 1.1 varnish"
+      ],
+      "x-cache": [
+        "HIT, HIT"
+      ],
+      "x-cache-hits": [
+        "60, 82"
+      ],
+      "x-served-by": [
+        "cache-hel1410030-HEL, cache-jnb-faor730025-JNB"
+      ],
+      "x-timer": [
+        "S1797845468.650447,VS0,VE1"
+      ]
+    },
+    "cookies": {},
+    "scripts": [
+      "https://www.apachecon.com/event-images/snippet.js"
+    ],
+    "stylesheets": [
+      "https://httpd.apache.org/css/apsite.css"
+    ],
+    "requests": [
+      "https://httpd.apache.org/",
+      "https://httpd.apache.org/css/apsite.css",
+      "https://www.apache.org/images/SupportApache-small.png",
+      "https://httpd.apache.org/images/httpd_logo_wide.png",
+      "https://www.apachecon.com/event-images/snippet.js",
+      "https://www.apachecon.com/event-images/current-event-wide-light.png",
+      "https://httpd.apache.org/favicon.ico"
+    ],
+    "meta": {
+      "viewport": [
+        "width=device-width, initial-scale=1"
+      ],
+      "author": [
+        "Documentation Group"
+      ],
+      "email": [
+        "docs@httpd.apache.org"
+      ],
+      "x-navigation-protocol": [
+        "h2"
+      ]
+    },
+    "dom": [],
+    "js": {},
+    "css": [
+      "\n.headerlink {\n  visibility: hidden;\n}\nh1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover > .headerlink, h5:hover > .headerlink, h6:hover > .headerlink, li:hover > .headerlink {\n  visibility: visible\n}\n\t",
+      "html { font-size: 14px; }",
+      "body { background-color: rgb(255, 255, 255); color: rgb(0, 51, 102); padding: 0px 1em 0px 0px; margin: 0px; font-family: Arial, Helvetica, sans-serif; font-weight: normal; }",
+      "pre, code { font-family: \"Courier New\", Courier, monospace; }",
+      "blockquote p { padding: 3px; }",
+      "strong { font-weight: bold; }",
+      "q, em, var { font-style: italic; }",
+      "span.transnote, span.phonetic { font-weight: normal; background-color: inherit; color: rgb(136, 136, 136); }",
+      "#site-wrapper { display: flex; margin-top: 40px; padding: 0px 1em; }",
+      "div#apmenu { width: 13.5em; flex-shrink: 0; padding: 4px; background-color: rgb(255, 255, 255); color: inherit; }",
+      "#apmenu h1 { font-weight: bold; font-size: 13px; }",
+      "div#apcontents { flex: 1 1 0%; min-width: 0px; padding: 4px; background-color: rgb(255, 255, 255); color: inherit; }",
+      "#contributors p { padding-bottom: 20px; padding-top: 20px; line-height: 14px; border-bottom: 1px solid rgb(102, 102, 102); }",
+      "#contributors img { float: right; }",
+      "#apcontents table { margin-top: 15px; margin-bottom: 15px; }",
+      "table, code { font-size: 1em; }",
+      "a:link { color: rgb(0, 115, 199); background-color: inherit; }",
+      "a:visited { color: rgb(90, 136, 181); background-color: inherit; }",
+      "a:link:hover, a:link:active, a:visited:hover, a:visited:active { color: rgb(0, 115, 199); background-color: rgb(240, 240, 240); }",
+      "tr.odd a:hover, tr.odd a:active, tr.header a:hover, tr.header a:active, div.note a:hover, div.note a:active, div.example a:hover, div.example a:active, div.warning a:hover, div.warning a:active, div#quickview a:hover, div#quickview a:active { background-color: rgb(255, 255, 255); color: rgb(0, 115, 199); }",
+      "code.module, code.module a:link { color: rgb(139, 69, 19); background-color: inherit; }",
+      "code.module a:visited { color: rgb(188, 143, 143); background-color: inherit; }",
+      "code.module a:hover, code.module a:active { color: rgb(139, 69, 19); background-color: rgb(240, 240, 240); }",
+      "tr.odd code.module a:hover, tr.odd code.module a:active, tr.header code.module a:hover, tr.header code.module a:active, div.note code.module a:hover, div.note code.module a:active, div.example code.module a:hover, div.example code.module a:active, div.warning code.module a:hover, div.warning code.module a:active, div#quickview code.module a:hover, div#quickview code.module a:active { background-color: rgb(255, 255, 255); color: rgb(139, 69, 19); }",
+      "code.directive, code.directive a:link { color: rgb(40, 127, 0); background-color: inherit; }",
+      "code.directive a:visited { color: rgb(53, 165, 0); background-color: inherit; }",
+      "code.directive a:hover, code.directive a:active { color: rgb(40, 127, 0); background-color: rgb(240, 240, 240); }",
+      "tr.odd code.directive a:hover, tr.odd code.directive a:active, tr.header code.directive a:hover, tr.header code.directive a:active, div.note code.directive a:hover, div.note code.directive a:active, div.example code.directive a:hover, div.example code.directive a:active, div.warning code.directive a:hover, div.warning code.directive a:active, div#quickview code.directive a:hover, div#quickview code.directive a:active { background-color: rgb(255, 255, 255); color: rgb(40, 127, 0); }",
+      ".glossarylink { cursor: help; border-bottom: 1px dashed rgb(0, 115, 199); text-decoration: none; }",
+      "#apcontents h1 { padding: 0.1em 0.1em 0.1em 0.3em; margin: 0px; border: 1px solid rgb(64, 88, 113); background-color: rgb(85, 118, 151); color: rgb(255, 255, 255); text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 5px; }",
+      "h1 span { display: block; float: right; text-align: right; }",
+      "h2 { padding: 0.2em 0px 0.2em 0.7em; margin: 0px 0px 0.5em; text-decoration: none; font-size: 15px; font-weight: bold; }",
+      ".section h2 { background-color: rgb(64, 88, 113); color: rgb(255, 255, 255); }",
+      ".directive-section h2 { background-color: rgb(85, 118, 151); color: rgb(255, 255, 255); }",
+      ".category h2 { background-color: rgb(229, 236, 243); color: rgb(64, 88, 113); font-size: 14px; }",
+      "h2 a, h2 a:hover, h2 a:active { color: inherit; background-color: inherit; text-decoration: none; }",
+      "h3 { background-color: inherit; color: rgb(0, 51, 102); text-decoration: none; font-weight: bold; font-size: 16px; margin: 1.3em 0px 0.4em; padding: 0px; }",
+      "h4 { background-color: inherit; color: rgb(0, 51, 102); text-decoration: none; font-weight: bold; font-size: 14px; margin: 1.3em 0px 0.2em; padding: 0px; }",
+      "h3 + *, h4 + * { margin-top: 0px; }",
+      "ul, .section table, .directive-section table { margin-bottom: 1em; }",
+      "div.example h3, div.note h3, div.warning h3 { margin: 0px 0px 0.5em; text-align: left; font-size: 14px; }",
+      "div#quickview h3 { margin: 1em 0px 0.3em 0.5em; font-size: 15px; }",
+      "div#quickview h3.directives { margin-top: 0.3em; }",
+      "h3 a, h3 a:hover, h3 a:active, h4 a, h4 a:hover, h4 a:active { color: inherit; background-color: inherit; text-decoration: none; }",
+      "div.up { width: 30px; height: 20px; padding: 0px; margin: -20px 0px 1px; text-align: center; vertical-align: top; }",
+      "div.up img { vertical-align: top; width: 11px; height: 11px; border-style: none; }",
+      "div.top { width: 30px; padding: 0px 0px 0px 30px; margin: 0px; }",
+      "div.top img { margin-top: 0.5em; vertical-align: bottom; width: 11px; height: 11px; border-style: none; }",
+      "table { border: 1px solid rgb(170, 170, 170); border-collapse: collapse; padding: 2px; margin-top: 0.5em; margin-bottom: 0px; }",
+      "td, th { empty-cells: show; padding: 0.1em 0.2em; vertical-align: top; text-align: left; line-height: 1.3em; }",
+      "th { font-weight: bold; }",
+      "td.centered { text-align: center; }",
+      "td.data { font-family: monospace; text-align: right; padding-left: 1em; }",
+      "th.data { text-align: right; }",
+      "tr.odd { background-color: rgb(242, 242, 242); }",
+      "tr.header, tr.header th { background-color: rgb(226, 226, 226); border-top: 1px solid rgb(170, 170, 170); border-bottom: 1px solid rgb(170, 170, 170); }",
+      "table.bordered table td, table.bordered table th { border-style: none; }",
+      "table.bordered td, table.bordered th, table table.bordered td, table table.bordered th { border: 1px solid rgb(170, 170, 170); }",
+      "body#index-page div#page-content { width: 100%; }",
+      "body[id]#index-page div#page-content { width: auto; }",
+      "table#indextable { width: 100%; border-collapse: collapse; border: 0px; }",
+      "table#indextable td { width: 33.3%; border-left: 1px solid rgb(170, 170, 170); padding-top: 0px; padding-bottom: 0px; }",
+      "table#indextable td.col1 { border-left: 0px; padding-left: 0px; }",
+      "table#indextable td.col3 { padding-right: 0px; }",
+      "table.module th, table.directive th { white-space: nowrap; }",
+      "table.qref { border-collapse: collapse; width: 100%; }",
+      "table.qref td { border-style: none solid; border-color: rgb(170, 170, 170); border-width: 1px; }",
+      "table.qref td.descr { padding-left: 1em; font-size: 13px; }",
+      "table#legend { width: 100%; border-style: none; border-width: 0px; vertical-align: bottom; padding: 0px; margin: 0px; }",
+      "table#legend td { vertical-align: bottom; margin: 0px; padding: 0px; }",
+      "table#legend td.letters { width: 100%; padding-bottom: 0.5em; }",
+      "table#legend table { vertical-align: bottom; margin: 0px 0px 0px 0.4em; padding: 0px; height: 7.5em; }",
+      "table#legend table td, table#legend table th { vertical-align: middle; padding: 0.1ex 0.2em; line-height: 1em; white-space: nowrap; }",
+      "table.related { border-collapse: separate; }",
+      "table.related th { padding: 0.2ex 0.3em; background-color: rgb(229, 236, 243); color: rgb(64, 88, 113); vertical-align: middle; }",
+      "table.related td { padding: 0.2ex 0.3em; }",
+      "ul { list-style-type: disc; }",
+      "ul ul { list-style-type: square; }",
+      "ul ul ul { list-style-type: circle; }",
+      "li { line-height: 1.3em; }",
+      "dd, dt, dl { margin: 0px 15px 0px 0px; line-height: 14px; font-weight: normal; padding: 1px; }",
+      "dd p { width: 75%; margin-left: 15px; }",
+      "dd table { width: 75%; margin-left: 15px; }",
+      "ol li { margin-top: 0.5em; }",
+      "ol.up-A { list-style-type: upper-alpha; }",
+      "ol.lo-A { list-style-type: lower-alpha; }",
+      "dd.separate { margin-bottom: 2em; }",
+      "li.separate { margin-bottom: 1em; }",
+      "#toc, #topics { margin: 0px 0px 1em; padding: 0px; }",
+      "#toc li, #topics li { list-style-type: none; margin: 0px; padding: 0px; }",
+      ".seealso { margin: 0px 0px 1em; padding: 0px; }",
+      ".seealso li { list-style-type: none; margin: 0px; padding: 0px 0px 0px 34px; }",
+      "table.related td ul, table.related td li { list-style-type: none; margin: 0px; padding: 0px; }",
+      "div#directive-list ul { margin: 0px; padding: 0px; }",
+      "table#indextable td ul { list-style-type: none; margin: 0px 0px 1em 0.5em; padding: 0px; }",
+      "table#indextable td ul li { margin-top: 0.3em; }",
+      "table.cve { width: 75%; }",
+      "td.cve-value { border: 1px solid rgb(221, 221, 221); padding: 2px 6px; }",
+      "td.cve-header { border: 1px solid rgb(221, 221, 221); width: 1px; white-space: nowrap; padding: 2px 6px; }",
+      "dl.cve-list { counter-reset: cve 0; }",
+      "dl.cve-list dt { counter-increment: cve 1; }",
+      "dl.cve-list dt > h3 { position: relative; padding-left: 38px; }",
+      "dl.cve-list dt > h3::before { content: counter(cve) \".\"; position: absolute; left: 0px; width: 2em; text-align: right; color: rgb(85, 118, 151); font-weight: normal; }",
+      "dl.cve-list dd { margin-left: 38px; }",
+      "dl.cve-list dd p, dl.cve-list dd table { margin-left: 0px; }",
+      "p.cve-summary { margin: 0.4em 0px 0.6em 0.3em; color: rgb(0, 51, 102); font-size: 15px; }",
+      "dl.cve-list .headerlink { margin-left: 0.4em; color: inherit; font-weight: normal; text-decoration: none; }",
+      "nav.cve-index { margin: 0px 0px 1.5em; }",
+      "nav.cve-index p.cve-recent { margin: 0px 0px 0.3em; }",
+      "nav.cve-index summary { cursor: pointer; color: rgb(0, 51, 102); }",
+      "nav.cve-index ul { list-style: none; margin: 0.4em 0px 0px; padding: 0px; column-count: 3; column-gap: 1.5em; font-size: 13px; }",
+      "nav.cve-index li { margin: 0px 0px 0.3em; break-inside: avoid; }",
+      "@media (max-width: 700px) {\n  nav.cve-index ul { column-count: 2; }\n}",
+      "p.cve-backtop { margin: 0.2em 0px 0.8em; text-align: right; font-size: 12px; }",
+      "p.cve-backtop a { text-decoration: none; }",
+      "div#quickview li { font-size: 13px; }",
+      "div#quickview ul { margin: 0px 0px 15px; padding: 0px; }",
+      "div#quickview ul#toc { margin: 0px 0px 0px 0.5em; padding: 0px; }",
+      "#module-index div#quickview ul#toc, #manual-page div#quickview ul#toc { margin-left: 0px; }",
+      "div#quickview ul#toc li { margin: 0px; padding: 0px; list-style-type: none; }",
+      "div#quickview li img { display: none; }",
+      "#module-index div#quickview ul#toc, #manual-page div#quickview ul#toc, div#quickview #topics, div#quickview .seealso { padding-left: 15px; }",
+      "#module-index div#quickview ul#toc li, #manual-page div#quickview ul#toc li, div#quickview #topics li, div#quickview .seealso li { margin: 0.4em 0px 2px; padding: 0px; list-style-type: square; list-style-position: outside; }",
+      "div#page-header { margin-left: 10px; }",
+      "div#page-header img { padding: 0px; display: block; margin: -78px 0px 1px 2em; width: 800px; height: 72px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; }",
+      "div#page-header a.badge { background-color: transparent; float: right; margin-right: 100px; margin-top: 2px; }",
+      "div#page-header a.badge img { margin: -78px 0px 1px; height: 95px; width: 95px; }",
+      "div#page-header p.apache { background-color: rgb(48, 69, 88); color: rgb(255, 255, 255); padding: 0px 0px 0px 248px; margin: 8px 0px 0px; text-align: center; vertical-align: middle; font-size: 16px; font-weight: bold; line-height: 29px; }",
+      "div#page-header p.menu { text-align: right; font-size: 13px; margin: 30px 0px 0.5em; padding: 0px; }",
+      "div#path { margin: 0.2em 0px 1.2em 30px; padding: 0px; font-size: 13px; }",
+      "div#preamble { padding-bottom: 1em; margin-left: 30px; }",
+      "div.section, div.directive-section { margin: -1.2em 0px 0px 60px; padding: 0px; }",
+      "td.directive-section { margin: -1.2em 0px 0px 60px; padding: 0px; }",
+      ".section p, .directive-section p { margin: 0px 0px 1em; padding: 0px; }",
+      "div#directive-list { margin-left: 30px; padding: 0px 0px 1em 1em; }",
+      "div#directive-ref { margin: -1em 0px 0px; padding: 0px 0px 1em 30px; width: 100%; }",
+      "div[id]#directive-ref { width: auto; }",
+      "div#quickview { position: absolute; top: 5.5em; right: 1em; margin-left: 0px; margin-top: 40px; padding: 4px; width: 13.5em; background-color: rgb(240, 240, 240); color: inherit; }",
+      "div#page-content { padding-top: 0px; margin-right: 13em; padding-right: 30px; }",
+      "body.no-sidebar div#page-content, body#index-page div#page-content { margin-right: 0px; padding-right: 0px; }",
+      "body#index-page div#page-content { margin-left: 30px; padding-bottom: 1em; }",
+      "p { line-height: 1.3em; }",
+      ".toplang { padding: 0px; margin: 0.2em 0.2em 1em 0px; }",
+      ".bottomlang { padding: 0px; margin: 0px 0.2em 0.2em 0px; }",
+      ".toplang p, .bottomlang p { font-size: 13px; text-align: right; background-color: inherit; color: rgb(204, 204, 204); margin: 0px; padding: 0px; }",
+      ".toplang p span, .bottomlang p span { background-color: inherit; color: rgb(0, 51, 102); }",
+      ".toplang p a:link, .toplang p a:visited, .bottomlang p a:link, .bottomlang p a:visited { text-decoration: none; font-weight: bold; }",
+      ".toplang p a:hover, .toplang p a:active, .bottomlang p a:hover, .bottomlang p a:active { font-weight: bold; }",
+      "div#footer { margin-left: 30px; font-size: 13px; margin-top: 1em; border-top: 1px solid rgb(64, 88, 113); padding-top: 0.2em; padding-left: 0em; }",
+      "#footer > p { margin-top: 1em; font-size: 8pt; padding-top: 0.2em; text-align: center; }",
+      "div#footer p.menu { float: right; text-align: right; margin-top: 0px; padding: 0px 0px 1em; }",
+      "div.example { background-color: rgb(229, 236, 243); color: rgb(0, 0, 0); padding: 0.5em; margin: 1em 2em 1em 1em; }",
+      "div.note div.example, div.warning div.example { border: 1px solid rgb(170, 170, 170); background-color: transparent; color: inherit; margin-right: 1em; }",
+      "table div.example { margin-right: 1em; }",
+      "div.example p, div.example pre, div.example table { padding: 0px; margin: 0px; }",
+      "div.example p { line-height: 1em; }",
+      "div.example pre, div.example p > code { font-size: 13px; }",
+      "div.note, div.warning { background-color: rgb(238, 238, 238); color: rgb(0, 51, 102); padding: 0.5em; margin: 1em 2em 1em 1em; }",
+      "div.warning { border: 1px solid rgb(255, 0, 0); }",
+      "div.note p, div.warning p { margin: 0.5em 0px 0px; padding: 0px; }",
+      "div.note pre, div.warning pre { font-size: 13px; }",
+      "table div.note, table div.warning { margin-right: 1em; }",
+      "div.outofdate { background-color: rgb(255, 255, 224); color: rgb(0, 51, 102); padding: 0.5em; margin: 1em 2em 1em 1em; }",
+      "p.letters { margin: 1em 0px 0px; }",
+      "p.centered { text-align: center; }",
+      ".letters { text-align: center; background-color: inherit; color: rgb(204, 204, 204); }",
+      ".letters a:link, .letters a:visited { text-decoration: none; font-weight: bold; }",
+      ".letters a:hover, .letters a:active { font-weight: bold; }",
+      "blockquote p { margin: 4px; }",
+      "blockquote p.cite { font-style: normal; margin-top: 0px; margin-left: 2em; }",
+      "blockquote p.cite cite { font-style: normal; }",
+      "p.indent { margin-left: 2em; margin-top: 1em; }",
+      "span.indent { padding-left: 1.5em; display: block; }",
+      "#index-page form { text-align: center; }",
+      "#index-page form p { line-height: 1.1em; }",
+      "#index-page form input { font-size: 1em; }",
+      "p.figure { margin-left: 2em; font-style: italic; }",
+      "p.figure img { border: 1px solid rgb(170, 170, 170); }",
+      "p.figure dfn { font-weight: bold; }",
+      "#site-logo { height: auto; max-width: 100% !important; width: auto !important; }",
+      "#page-header { position: relative; }",
+      "#menu-toggle { display: none; position: absolute; top: 10px; left: 10px; background: rgb(85, 118, 151); color: rgb(255, 255, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-size: 24px; padding: 6px 12px; border-radius: 4px; cursor: pointer; }",
+      "#menu-toggle:hover { background: rgb(64, 88, 113); }",
+      "@media (max-width: 900px) {\n  #site-wrapper { padding: 0px 0.5em; }\n  div#apmenu { width: 11em; }\n}",
+      "@media (max-width: 768px) {\n  body { padding: 0px; }\n  div#page-header { background-color: rgb(48, 69, 88); padding: 5px 0px 8px; }\n  div#page-header p.menu { display: none; }\n  div#page-header img#site-logo { max-width: 800px; display: block; width: 100% !important; height: auto !important; margin: 0px auto !important; }\n  div#page-header p.apache { display: none; }\n  div#page-header a.badge { position: absolute; top: 5px; right: 5px; margin: 0px; }\n  div#page-header a.badge img { width: 50px; height: 50px; margin: 0px !important; }\n  #menu-toggle { display: block; }\n  #site-wrapper { flex-direction: column; padding: 0px 0.5em; margin-top: 20px; }\n  div#apmenu { width: 100%; display: none; order: -1; }\n  div#apmenu.open { display: block; }\n  div#apcontents { padding: 4px 0px; }\n  #apcontents table { display: block; overflow-x: auto; }\n  #apcontents img { max-width: 100%; height: auto; }\n}",
+      ".headerlink { visibility: hidden; }",
+      "h1:hover > .headerlink, h2:hover > .headerlink, h3:hover > .headerlink, h4:hover > .headerlink, h5:hover > .headerlink, h6:hover > .headerlink, li:hover > .headerlink { visibility: visible; }"
+    ]
+  }
+}

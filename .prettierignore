@@ -6,3 +6,4 @@ coverage
 pnpm-lock.yaml
 *.woff2
 *.png
+scripts/accuracy/snapshots
