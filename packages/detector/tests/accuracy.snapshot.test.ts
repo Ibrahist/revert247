@@ -50,7 +50,11 @@ describe('Accuracy corpus snapshot regression suite', () => {
     for (const site of corpus.sites) {
       const snapPath = resolve(snapshotsDir, `${site.id}.json`)
       expect(existsSync(snapPath), `Missing snapshot for ${site.id}`).toBe(true)
-      const snap = JSON.parse(readFileSync(snapPath, 'utf-8')) as SnapshotFile
+      const rawSnap = readFileSync(snapPath, 'utf-8')
+      expect(rawSnap, `Token-shaped string found in ${site.id}`).not.toMatch(
+        /\b(?:[ps]k\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|[srp]k_(?:live|test)_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|phc_[A-Za-z0-9]{20,})/,
+      )
+      const snap = JSON.parse(rawSnap) as SnapshotFile
 
       // Snapshots must never persist cookie values or sensitive auth headers
       for (const [cookieName, cookieVal] of Object.entries(snap.signals.cookies ?? {})) {
