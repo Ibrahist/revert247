@@ -10,7 +10,11 @@
       class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3"
     >
       <!-- Brand Mark -->
-      <NuxtLink to="/" class="min-h-[40px] flex items-center gap-2 sm:gap-2.5 group shrink-0">
+      <NuxtLink
+        to="/"
+        class="min-h-[40px] flex items-center gap-2 sm:gap-2.5 group shrink-0"
+        @click="handleLogoClick"
+      >
         <img
           src="/icons/logo.svg"
           alt="Revert247 logo"
@@ -125,6 +129,18 @@
           <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
           <span>Install Free</span>
         </button>
+
+        <a
+          v-else-if="chromeListing.status === 'available' && chromeListing.url"
+          :href="chromeListing.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+          class="h-8 sm:h-9 px-2.5 sm:px-4 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5"
+        >
+          <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
+          <span>Install Free</span>
+        </a>
 
         <!-- Hamburger Menu Toggle (Mobile & Tablet) -->
         <button
@@ -280,12 +296,14 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
 import type { ReactIconName } from '~/src/utils/reactIconsData'
+import { getStoreListing } from '~/src/utils/storeListings'
 import { useExtensionStore } from '~/stores/extension'
 
 const route = useRoute()
 const router = useRouter()
 const store = useExtensionStore()
 const { t } = useI18n()
+const chromeListing = getStoreListing('chrome')
 
 const scrollProgress = ref(0)
 const activeSection = ref('')
@@ -348,6 +366,27 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateScrollState)
   window.removeEventListener('resize', updateScrollState)
 })
+
+function scrollToPageTop(instant = false): void {
+  if (typeof window === 'undefined') return
+  const prefersReduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({
+    top: 0,
+    behavior: instant || prefersReduced ? 'auto' : 'smooth',
+  })
+}
+
+function handleLogoClick(): void {
+  mobileMenuOpen.value = false
+  if (route.path === '/') {
+    activeSection.value = ''
+    scrollToPageTop(false)
+    return
+  }
+  window.setTimeout(() => scrollToPageTop(true), 40)
+}
 
 async function goToSection(id: string): Promise<void> {
   mobileMenuOpen.value = false

@@ -10,6 +10,7 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 🌐 **[https://revert247.netlify.app](https://revert247.netlify.app)**
 
 [![CI](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-16A34A.svg)](https://chromewebstore.google.com/search/revert247?hl=en)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Revert247?label=Release&color=2563EB)](https://github.com/Ibrahist/Revert247/releases)
 [![Categories](<https://img.shields.io/badge/Categories-58%20(975%20Signatures)-2563EB.svg>)](#detection-categories)
 [![React Icons](https://img.shields.io/badge/Icons-487%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
@@ -95,7 +96,7 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 | **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                                                                                                                                                                                         |
 | **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response & same-origin XHR headers, wildcard/dotted cookie & header prefixes, `<meta>` tags, Performance Resource Timing URLs, responsive `srcset`/`data-src`/`@font-face`/`iframe` assets, head+tail HTML, `:root` CSS variables, DOM, and wildcard main-world JS globals (`webpackChunk*`, `__sveltekit_*`, React/Vue/Next RSC).                                                                                    |
 | **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                                                                                                                                                                                              |
-| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with an in-extension **Privacy** page (`/privacy`), zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.                                                                                                                                                   |
+| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Available now on the [Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en) for **Chrome & Brave** (Edge & Firefox Add-ons under review; GitHub Releases available for all browsers), with an in-extension **Privacy** page (`/privacy`), zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.            |
 
 <a id="detection-categories"></a>
 
@@ -201,9 +202,16 @@ These are planned ideas, not promises — every item must stay local-only with z
 
 ## 🌐 Install in All Browsers
 
-You can install Revert247 either from a **GitHub Release `.zip` package** (fastest for testing) or by **building from source**.
+You can install Revert247 in one click from the **[Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** (for Chrome & Brave), from a **GitHub Release `.zip` package** (any browser), or by **building from source**.
 
-### Option A: Install from GitHub Releases (Recommended for Testing)
+### Option 0: Chrome Web Store (Chrome & Brave) — Available Now
+
+- **[Get Revert247 on the Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** — works natively on **Google Chrome** and **Brave** with one-click install and automatic updates.
+- **Microsoft Edge Add-ons and Firefox Add-ons:** submitted, under review (coming soon). Use Option A (GitHub Releases) or Option B (Build from Source) below for now.
+
+---
+
+### Option A: Install from GitHub Releases (Alternative for Every Browser)
 
 1. Go to the [Revert247 Releases](https://github.com/Ibrahist/Revert247/releases) page.
 2. Download the latest archive for your browser:
@@ -369,7 +377,7 @@ pnpm ci:local
 No. All detection runs locally in your browser with zero external telemetry or remote assets (if you opt in to deep probes in Settings, Revert247 only requests `/robots.txt` and `/wp-json` from the visited site itself with `credentials: 'omit'`). See [PRIVACY.md](PRIVACY.md).
 
 **Does the Chrome build work in Brave?**  
-Yes. Brave is Chromium-based and loads both the `dist/chrome` unpacked directory and Chrome Web Store packages natively.
+Yes. Brave is Chromium-based and installs directly from the **[Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** (click **Add to Brave**), as well as loading the `dist/chrome` unpacked directory natively.
 
 **Want to contribute or donate?**  
 Visit **[github.com/Ibrahist](https://github.com/Ibrahist)** or open a pull request / issue in this repository! See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -11,7 +11,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
         <!-- Brand Column -->
-        <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+        <div class="lg:col-span-4 min-w-0 flex flex-col gap-4">
           <NuxtLink to="/" class="min-h-[44px] inline-flex items-center gap-3 group w-fit">
             <img
               src="/icons/logo.svg"
@@ -77,7 +77,7 @@
         </div>
 
         <!-- Product & Resources -->
-        <div class="lg:col-span-3 min-w-0">
+        <div class="lg:col-span-2 min-w-0">
           <h2
             class="text-xs font-bold uppercase tracking-widest mb-2.5"
             :class="isLanding ? 'text-[#FACC15]' : 'text-[#0B2E83]'"
@@ -177,8 +177,67 @@
           </ul>
         </div>
 
+        <!-- Get the Extension (Driven from STORE_LISTINGS) -->
+        <div class="lg:col-span-3 min-w-0">
+          <h2
+            class="text-xs font-bold uppercase tracking-widest mb-2.5"
+            :class="isLanding ? 'text-[#FACC15]' : 'text-[#0B2E83]'"
+          >
+            Get the extension
+          </h2>
+          <ul class="text-sm font-semibold" :class="isLanding ? 'text-white/85' : 'text-wnx-muted'">
+            <li v-for="listing in STORE_LISTINGS" :key="listing.id">
+              <a
+                v-if="listing.status === 'available' && listing.url"
+                :href="listing.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="
+                  listing.id === 'brave'
+                    ? 'Add Revert247 to Brave from the Chrome Web Store'
+                    : 'Add Revert247 to Chrome from the Chrome Web Store'
+                "
+                class="min-h-[40px] py-1.5 inline-flex items-center gap-2 transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                <span>{{
+                  listing.id === 'brave' ? 'Brave, via Chrome Web Store' : listing.label
+                }}</span>
+              </a>
+              <span
+                v-else
+                class="min-h-[40px] py-1.5 inline-flex flex-wrap items-center gap-2"
+                :class="isLanding ? 'text-white/75' : 'text-wnx-muted'"
+              >
+                <span>{{ listing.id === 'edge' ? 'Edge' : 'Firefox' }}</span>
+                <span
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                  :class="
+                    isLanding
+                      ? 'bg-[#1447C9] text-[#FACC15] border border-white/20'
+                      : 'bg-[#FEF9C3] text-[#0B2E83] border border-[#CA8A04]/40'
+                  "
+                >
+                  Under review
+                </span>
+              </span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Ibrahist/Revert247/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[40px] py-1.5 inline-flex items-center transition-colors"
+                :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
+              >
+                GitHub Releases
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!-- Contact Card -->
-        <div class="md:col-span-2 lg:col-span-4 min-w-0">
+        <div class="md:col-span-2 lg:col-span-3 min-w-0">
           <div
             class="rounded-3xl p-5 sm:p-6 border-2"
             :class="isLanding ? 'bg-[#1447C9] border-white/20' : 'bg-wnx-bg border-wnx-border'"
@@ -272,6 +331,7 @@
 import { computed, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
+import { STORE_LISTINGS } from '~/src/utils/storeListings'
 
 const route = useRoute()
 const router = useRouter()

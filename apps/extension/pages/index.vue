@@ -40,11 +40,45 @@
             your device with zero telemetry.
           </p>
 
-          <!-- Sharp Flat CTA Row (compact side-by-side on mobile & desktop) -->
-          <div class="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <!-- Store Availability Status Pills -->
+          <div
+            class="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs font-bold"
+          >
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#059669]/45 text-[#065F46]"
+            >
+              <ReactIcon name="LuCheck" class="w-3.5 h-3.5 text-[#059669] shrink-0" />
+              <span>Available on {{ chromeListing.label }} &middot; Works in Brave</span>
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEFCE8] border border-[#CA8A04]/50 text-[#0B2E83]"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#CA8A04] shrink-0" aria-hidden="true" />
+              <span>Edge &amp; Firefox: under review</span>
+            </span>
+          </div>
+
+          <!-- Sharp Flat CTA Row (full-width stacked on mobile, primary first) -->
+          <div
+            class="mt-5 sm:mt-7 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3"
+          >
+            <a
+              v-if="chromeListing.status === 'available' && chromeStoreUrl"
+              :href="chromeStoreUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
+                <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-3.5 h-3.5" />
+              </span>
+              <span>{{ chromeStoreCtaLabel }}</span>
+            </a>
+
             <NuxtLink
               to="/popup"
-              class="px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white transition-colors inline-flex items-center justify-center gap-1.5 sm:gap-2"
             >
               <ReactIcon name="LuRadar" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Try Live Scanner</span>
@@ -54,555 +88,50 @@
               href="https://github.com/Ibrahist"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center justify-center gap-1.5 sm:gap-2"
             >
               <ReactIcon name="LuHeart" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Donate</span>
             </a>
           </div>
 
-          <!-- Supported Browsers Strip (all 4 browser icons stay on one row) -->
+          <!-- Supported Browsers Strip (Store / Soon status driven from STORE_LISTINGS) -->
           <div
             class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#0B2E83] max-w-full"
           >
             <span class="text-[#0B2E83]/65 shrink-0">Works natively on:</span>
-            <div class="flex flex-nowrap items-center justify-center gap-1 sm:gap-2">
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2">
               <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                v-for="chip in heroBrowserChips"
+                :key="chip.id"
+                class="px-2 py-1 sm:px-2.5 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon
-                  name="SiGooglechrome"
-                  color="#4285F4"
+                  :name="chip.icon"
+                  :color="chip.color"
                   class="w-3 h-3 sm:w-3.5 sm:h-3.5"
                 />
-                <span>Chrome</span>
-              </span>
-              <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
-              >
-                <ReactIcon name="SiBrave" color="#FB542B" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>Brave</span>
-              </span>
-              <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
-              >
-                <ReactIcon name="FaEdge" color="#0078D7" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                <span>Edge</span>
-              </span>
-              <span
-                class="px-2 py-1 sm:px-3 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
-              >
-                <ReactIcon
-                  name="SiFirefoxbrowser"
-                  color="#FF7139"
-                  class="w-3 h-3 sm:w-3.5 sm:h-3.5"
-                />
-                <span>Firefox</span>
+                <span>{{ chip.shortName }}</span>
+                <span
+                  class="px-1.5 py-0.5 rounded-full text-[9px] font-bold leading-none"
+                  :class="
+                    chip.status === 'available'
+                      ? 'bg-[#ECFDF5] text-[#065F46]'
+                      : 'bg-[#FEF9C3] text-[#0B2E83]'
+                  "
+                >
+                  {{ chip.badge }}
+                </span>
               </span>
             </div>
           </div>
         </div>
 
         <!-- =============================================================== -->
-        <!-- INTERACTIVE LIVE X-RAY WORKBENCH (FLAT SOLID BLUE FRAME)        -->
+        <!-- ANIMATED LAPTOP SCREEN EMULATOR (FLAT WHITE / BLUE / YELLOW)    -->
         <!-- =============================================================== -->
         <div class="mt-8 sm:mt-14 max-w-5xl mx-auto">
-          <div
-            class="rounded-2xl sm:rounded-3xl border-2 border-[#1447C9] bg-white overflow-hidden"
-          >
-            <!-- Solid Royal Blue Browser Chrome -->
-            <div
-              class="r247-surface-blue px-3 sm:px-5 py-2.5 sm:py-3 bg-[#1447C9] flex flex-wrap items-center justify-between gap-2 sm:gap-3"
-            >
-              <div class="flex items-center gap-2 sm:gap-3 min-w-0 max-w-full">
-                <div class="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                  <span class="w-2.5 h-2.5 rounded-full bg-white" />
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15]" />
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#0B2E83]" />
-                </div>
-
-                <!-- Selectable Website Tabs -->
-                <div
-                  role="tablist"
-                  aria-label="Sample websites"
-                  class="flex items-center gap-1 p-1 rounded-full bg-[#0B2E83] max-w-full overflow-x-auto r247-scroll-on-blue"
-                >
-                  <button
-                    v-for="(preset, idx) in heroPresets"
-                    :key="preset.domain"
-                    type="button"
-                    role="tab"
-                    :aria-selected="activePresetIndex === idx"
-                    class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors whitespace-nowrap shrink-0"
-                    :class="
-                      activePresetIndex === idx
-                        ? 'bg-[#FACC15] text-[#0B2E83]'
-                        : 'text-white/85 hover:text-white'
-                    "
-                    @click="selectHeroPreset(idx)"
-                  >
-                    {{ preset.domain }}
-                  </button>
-                </div>
-              </div>
-
-              <!-- Right Toolbar Controls: White / Blue Flip + Pinned Badge -->
-              <div class="flex items-center gap-2 shrink-0">
-                <div
-                  role="group"
-                  aria-label="Preview theme"
-                  class="flex items-center p-0.5 rounded-full bg-[#0B2E83]"
-                >
-                  <button
-                    type="button"
-                    :aria-pressed="previewTheme === 'light'"
-                    class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
-                    :class="
-                      previewTheme === 'light'
-                        ? 'bg-white text-[#0B2E83]'
-                        : 'text-white/85 hover:text-white'
-                    "
-                    @click="previewTheme = 'light'"
-                  >
-                    <ReactIcon name="LuSun" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    <span>Light</span>
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="previewTheme === 'dark'"
-                    class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
-                    :class="
-                      previewTheme === 'dark'
-                        ? 'bg-[#FACC15] text-[#0B2E83]'
-                        : 'text-white/85 hover:text-white'
-                    "
-                    @click="previewTheme = 'dark'"
-                  >
-                    <ReactIcon name="LuMoon" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    <span>Dark</span>
-                  </button>
-                </div>
-
-                <!-- Pinned Extension Icon + Live Yellow Count Badge -->
-                <div
-                  class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white flex items-center justify-center"
-                  title="Auto-scan pinned toolbar badge"
-                >
-                  <img
-                    src="/icons/logo.svg"
-                    alt="Revert247 toolbar icon"
-                    width="24"
-                    height="24"
-                    class="w-5 h-5 sm:w-6 sm:h-6 rounded-md"
-                  />
-                  <span
-                    class="absolute -right-1.5 -bottom-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold font-mono-version leading-none border border-[#0B2E83]"
-                    :class="
-                      previewSitePaused ? 'bg-[#0B2E83] text-white' : 'bg-[#FACC15] text-[#0B2E83]'
-                    "
-                  >
-                    {{ previewSitePaused ? 'OFF' : activePreset.detectedCount }}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Extension Popup Simulation Canvas -->
-            <div
-              class="p-4 sm:p-6 transition-colors duration-200"
-              :class="
-                previewTheme === 'dark'
-                  ? 'r247-surface-blue bg-[#0B2E83] text-white'
-                  : 'bg-white text-[#0B2E83]'
-              "
-            >
-              <!-- Popup Top Bar -->
-              <div
-                class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2"
-                :class="previewTheme === 'dark' ? 'border-white/15' : 'border-[#1447C9]/15'"
-              >
-                <div class="flex items-center gap-3 min-w-0">
-                  <img
-                    src="/icons/logo.svg"
-                    alt="Revert247"
-                    width="32"
-                    height="32"
-                    class="w-8 h-8 rounded-lg shrink-0"
-                  />
-                  <div class="min-w-0">
-                    <p class="text-sm font-bold leading-tight">Revert247</p>
-                    <p
-                      class="text-xs font-mono-version truncate"
-                      :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
-                    >
-                      https://{{ activePreset.domain }}
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span
-                    class="px-2.5 py-1 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold font-mono-version bg-[#FACC15] text-[#0B2E83]"
-                  >
-                    {{
-                      previewSitePaused ? 'Worker Online' : `${activePreset.detectedCount} Detected`
-                    }}
-                  </span>
-                  <button
-                    type="button"
-                    :aria-pressed="!previewSitePaused"
-                    class="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold border-2 transition-colors inline-flex items-center gap-1 sm:gap-1.5"
-                    :class="
-                      previewSitePaused
-                        ? previewTheme === 'dark'
-                          ? 'bg-transparent border-white text-white'
-                          : 'bg-white border-[#0B2E83] text-[#0B2E83]'
-                        : previewTheme === 'dark'
-                          ? 'bg-[#1447C9] border-white/30 text-white hover:bg-[#FACC15] hover:text-[#0B2E83] hover:border-[#FACC15]'
-                          : 'bg-[#1447C9] border-[#1447C9] text-white hover:bg-[#0B2E83]'
-                    "
-                    @click="previewSitePaused = !previewSitePaused"
-                  >
-                    <ReactIcon name="LuPower" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                    <span>{{ previewSitePaused ? 'Off for this site' : 'On for this site' }}</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Paused Per-Site State Preview -->
-              <div
-                v-if="previewSitePaused"
-                class="rounded-2xl border-2 py-12 px-6 text-center flex flex-col items-center gap-4"
-                :class="
-                  previewTheme === 'dark'
-                    ? 'bg-[#1447C9] border-white/20 text-white'
-                    : 'bg-white border-[#1447C9]/20 text-[#0B2E83]'
-                "
-              >
-                <span
-                  class="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#FACC15] text-[#0B2E83]"
-                >
-                  <ReactIcon name="LuPower" class="w-6 h-6" />
-                </span>
-                <p class="text-sm font-semibold max-w-md">
-                  Revert247 is turned off for
-                  <strong class="font-mono-version">{{ activePreset.domain }}</strong>. Toggle back
-                  on anytime to resume automatic scanning.
-                </p>
-                <button
-                  type="button"
-                  class="min-h-[44px] px-5 py-2.5 rounded-full text-xs font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] border-2 border-[#0B2E83] inline-flex items-center gap-1.5 transition-colors"
-                  @click="previewSitePaused = false"
-                >
-                  <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
-                  <span>On for this site</span>
-                </button>
-              </div>
-
-              <!-- Active 2-Column Extension Masonry Preview -->
-              <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Left Column: Tech Stack + Infra Cards -->
-                <div class="lg:col-span-7 flex flex-col gap-4 min-w-0">
-                  <!-- Tech Stack Card -->
-                  <div
-                    class="rounded-2xl border-2 p-4"
-                    :class="
-                      previewTheme === 'dark'
-                        ? 'bg-[#1447C9] border-white/20'
-                        : 'bg-white border-[#1447C9]/20'
-                    "
-                  >
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="w-7 h-7 rounded-lg flex items-center justify-center"
-                          :class="
-                            previewTheme === 'dark'
-                              ? 'bg-[#FACC15] text-[#0B2E83]'
-                              : 'bg-[#1447C9] text-white'
-                          "
-                        >
-                          <ReactIcon name="LuLayers" class="w-4 h-4" />
-                        </span>
-                        <span class="text-sm font-bold">Tech Stack</span>
-                      </div>
-                      <span
-                        class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-version"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#FACC15] text-[#0B2E83]'
-                            : 'bg-[#1447C9] text-white'
-                        "
-                      >
-                        {{ activePreset.stack.length }}
-                      </span>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-2">
-                      <div
-                        v-for="item in activePreset.stack"
-                        :key="item.name"
-                        class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 min-w-0"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#0B2E83] border-white/15'
-                            : 'bg-white border-[#1447C9]/20'
-                        "
-                      >
-                        <div class="flex items-center gap-2.5 min-w-0">
-                          <span
-                            class="w-8 h-8 rounded-lg bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
-                          >
-                            <ReactIcon :name="item.icon" :color="item.color" class="w-4 h-4" />
-                          </span>
-                          <div class="min-w-0">
-                            <p
-                              class="text-xs font-bold truncate"
-                              :class="previewTheme === 'dark' ? 'text-white' : 'text-[#1447C9]'"
-                            >
-                              {{ item.name }}
-                            </p>
-                            <p
-                              class="text-[10px] truncate"
-                              :class="
-                                previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'
-                              "
-                            >
-                              {{ item.category }}
-                            </p>
-                          </div>
-                        </div>
-                        <span
-                          v-if="item.version"
-                          class="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono-version shrink-0"
-                          :class="
-                            previewTheme === 'dark'
-                              ? 'bg-[#FACC15] text-[#0B2E83]'
-                              : 'bg-[#FACC15] text-[#0B2E83]'
-                          "
-                        >
-                          {{ item.version }}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Secondary Categories Row -->
-                  <div class="grid sm:grid-cols-2 gap-4">
-                    <div
-                      v-for="extra in activePreset.extras"
-                      :key="extra.category"
-                      class="rounded-2xl border-2 p-4"
-                      :class="
-                        previewTheme === 'dark'
-                          ? 'bg-[#1447C9] border-white/20'
-                          : 'bg-white border-[#1447C9]/20'
-                      "
-                    >
-                      <div class="flex items-center justify-between gap-2 mb-2.5">
-                        <div class="flex items-center gap-2 min-w-0">
-                          <ReactIcon
-                            :name="extra.catIcon"
-                            class="w-4 h-4 shrink-0"
-                            :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
-                          />
-                          <span class="text-xs font-bold truncate">{{ extra.category }}</span>
-                        </div>
-                        <span
-                          class="px-1.5 py-0.5 rounded-full text-[10px] font-bold font-mono-version"
-                          :class="
-                            previewTheme === 'dark'
-                              ? 'bg-[#FACC15] text-[#0B2E83]'
-                              : 'bg-[#1447C9] text-white'
-                          "
-                        >
-                          1
-                        </span>
-                      </div>
-                      <div
-                        class="rounded-xl border px-3 py-2 flex items-center gap-2.5"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#0B2E83] border-white/15'
-                            : 'bg-white border-[#1447C9]/20'
-                        "
-                      >
-                        <span
-                          class="w-7 h-7 rounded-lg bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
-                        >
-                          <ReactIcon :name="extra.icon" :color="extra.color" class="w-4 h-4" />
-                        </span>
-                        <span
-                          class="text-xs font-bold truncate"
-                          :class="previewTheme === 'dark' ? 'text-white' : 'text-[#1447C9]'"
-                        >
-                          {{ extra.name }}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right Column: Interactive CIELAB Colors + Primary Fonts -->
-                <div class="lg:col-span-5 flex flex-col gap-4 min-w-0">
-                  <!-- Primary Colors -->
-                  <div
-                    class="rounded-2xl border-2 p-4"
-                    :class="
-                      previewTheme === 'dark'
-                        ? 'bg-[#1447C9] border-white/20'
-                        : 'bg-white border-[#1447C9]/20'
-                    "
-                  >
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="w-7 h-7 rounded-lg bg-[#FACC15] text-[#0B2E83] flex items-center justify-center"
-                        >
-                          <ReactIcon name="LuPalette" class="w-4 h-4" />
-                        </span>
-                        <span class="text-sm font-bold">Primary Colors</span>
-                      </div>
-
-                      <button
-                        type="button"
-                        class="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold font-mono-version transition-colors"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#0B2E83] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#0B2E83]'
-                            : 'bg-[#1447C9] text-white hover:bg-[#0B2E83]'
-                        "
-                        @click="cycleColorFormat"
-                      >
-                        Format: {{ heroColorFormat }}
-                      </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                      <button
-                        v-for="swatch in activePreset.colors"
-                        :key="swatch.hex"
-                        type="button"
-                        class="rounded-xl border p-2.5 flex items-center gap-2.5 text-left transition-colors"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#0B2E83] border-white/15 hover:border-[#FACC15]'
-                            : 'bg-white border-[#1447C9]/20 hover:border-[#1447C9]'
-                        "
-                        @click="copyHeroColor(formatColorValue(swatch.hex))"
-                      >
-                        <span
-                          class="w-7 h-7 rounded-lg border border-[#0B2E83]/25 shrink-0"
-                          :style="{ backgroundColor: swatch.hex }"
-                        />
-                        <div class="min-w-0 flex-1">
-                          <p class="text-[11px] font-bold font-mono-version truncate">
-                            {{
-                              copiedHeroColor === formatColorValue(swatch.hex)
-                                ? 'Copied!'
-                                : formatColorValue(swatch.hex)
-                            }}
-                          </p>
-                          <p
-                            class="text-[10px] truncate"
-                            :class="previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'"
-                          >
-                            {{ swatch.role }}
-                          </p>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Primary Fonts Provenance Card -->
-                  <div
-                    class="rounded-2xl border-2 p-4"
-                    :class="
-                      previewTheme === 'dark'
-                        ? 'bg-[#1447C9] border-white/20'
-                        : 'bg-white border-[#1447C9]/20'
-                    "
-                  >
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <div class="flex items-center gap-2">
-                        <span
-                          class="w-7 h-7 rounded-lg flex items-center justify-center"
-                          :class="
-                            previewTheme === 'dark'
-                              ? 'bg-[#FACC15] text-[#0B2E83]'
-                              : 'bg-[#1447C9] text-white'
-                          "
-                        >
-                          <ReactIcon name="LuType" class="w-4 h-4" />
-                        </span>
-                        <span class="text-sm font-bold">Primary Fonts</span>
-                      </div>
-                      <span
-                        class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-version"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#FACC15] text-[#0B2E83]'
-                            : 'bg-[#1447C9] text-white'
-                        "
-                      >
-                        {{ activePreset.fonts.length }}
-                      </span>
-                    </div>
-
-                    <div class="space-y-2">
-                      <div
-                        v-for="font in activePreset.fonts"
-                        :key="font.family"
-                        class="rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2"
-                        :class="
-                          previewTheme === 'dark'
-                            ? 'bg-[#0B2E83] border-white/15'
-                            : 'bg-white border-[#1447C9]/20'
-                        "
-                      >
-                        <div class="min-w-0">
-                          <p class="text-xs font-bold truncate">{{ font.family }}</p>
-                          <p
-                            class="text-[10px] font-mono-version truncate"
-                            :class="previewTheme === 'dark' ? 'text-white/75' : 'text-[#0B2E83]/70'"
-                          >
-                            {{ font.weights }}
-                          </p>
-                        </div>
-                        <span
-                          class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FACC15] text-[#0B2E83] shrink-0"
-                        >
-                          {{ font.source }}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Workbench Bottom Telemetry Strip -->
-              <div
-                class="mt-4 pt-3.5 border-t-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold"
-                :class="
-                  previewTheme === 'dark'
-                    ? 'border-white/15 text-white/85'
-                    : 'border-[#1447C9]/15 text-[#0B2E83]/80'
-                "
-              >
-                <span class="inline-flex items-center gap-1.5">
-                  <ReactIcon
-                    name="LuZap"
-                    class="w-3.5 h-3.5"
-                    :class="previewTheme === 'dark' ? 'text-[#FACC15]' : 'text-[#1447C9]'"
-                  />
-                  Scanned locally in
-                  <strong class="font-mono-version">{{ activePreset.scanMs }}ms</strong> &middot;
-                  Zero external requests
-                </span>
-                <span class="font-mono-version">Export: JSON &middot; CSV &middot; Markdown</span>
-              </div>
-            </div>
-          </div>
+          <LaptopEmulatorDemo />
 
           <!-- Solid Flat Royal Blue 4-Metric Strip -->
           <div
@@ -1496,8 +1025,8 @@
               Install Revert247 in under 60 seconds
             </h2>
             <p class="mt-2 text-xs sm:text-sm text-[#0B2E83]/80 max-w-xl">
-              Choose your browser below to download the matching Manifest V3 release package or
-              build directly from source.
+              Install from the {{ chromeListing.label }} in one click, or use the GitHub release
+              package for any browser.
             </p>
           </div>
 
@@ -1505,19 +1034,127 @@
             href="https://github.com/Ibrahist/Revert247/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-4 py-2 sm:px-5 sm:py-3 rounded-full text-[11px] sm:text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2 self-start md:self-auto shrink-0"
+            class="min-h-[40px] px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9] transition-colors inline-flex items-center gap-1.5 sm:gap-2 self-start md:self-auto shrink-0"
           >
             <ReactIcon name="SiGithub" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>GitHub Latest Release</span>
-            <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
+            <ReactIcon name="LuDownload" class="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           </a>
+        </div>
+
+        <!-- Store Availability Highlight + Under-Review Browser Cards -->
+        <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-6 sm:mb-8">
+          <!-- Primary Available Store Card (Chrome & Brave) -->
+          <div
+            class="r247-surface-blue lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-[#1447C9] text-white border-2 border-[#0B2E83] p-5 sm:p-7 flex flex-col justify-between gap-5"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white flex items-center justify-center shrink-0"
+                  >
+                    <ReactIcon
+                      name="SiGooglechrome"
+                      color="#4285F4"
+                      class="w-5 h-5 sm:w-6 sm:h-6"
+                    />
+                  </span>
+                  <span
+                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white flex items-center justify-center shrink-0"
+                  >
+                    <ReactIcon name="SiBrave" color="#FB542B" class="w-5 h-5 sm:w-6 sm:h-6" />
+                  </span>
+                </div>
+
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#065F46]"
+                >
+                  <ReactIcon name="LuCheck" class="w-3.5 h-3.5 text-[#059669]" />
+                  <span>Available now</span>
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+                Available on {{ chromeListing.label }}
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed max-w-lg">
+                Chrome and Brave users: install in one click and get automatic updates.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                v-if="chromeListing.status === 'available' && chromeStoreUrl"
+                :href="chromeStoreUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+                class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <ReactIcon name="SiGooglechrome" color="#0B2E83" class="w-4 h-4 shrink-0" />
+                <span>{{ chromeStoreCtaLabel }}</span>
+                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <span class="text-[11px] font-semibold text-white/85">
+                Works natively in Chrome &amp; Brave
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Muted Under-Review Store Cards (Edge & Firefox) -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 min-w-0">
+            <article
+              v-for="reviewListing in reviewListings"
+              :key="reviewListing.id"
+              class="min-w-0 rounded-2xl bg-white border-2 border-[#1447C9]/20 p-4 sm:p-5 flex flex-col justify-between gap-3"
+            >
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span
+                    class="w-9 h-9 rounded-xl bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
+                  >
+                    <ReactIcon
+                      :name="browserMeta[reviewListing.id].icon"
+                      :color="browserMeta[reviewListing.id].color"
+                      class="w-5 h-5"
+                    />
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-bold text-[#0B2E83] truncate">
+                      {{ reviewListing.label }}
+                    </h3>
+                    <p class="text-[11px] font-semibold text-[#0B2E83]/70">
+                      Coming soon / under review
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF9C3] border border-[#CA8A04]/45 text-[#0B2E83] shrink-0"
+                >
+                  Under review
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="min-h-[40px] w-full sm:w-fit px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9]/35 hover:border-[#1447C9] transition-colors inline-flex items-center justify-center gap-1.5"
+                @click="selectInstallBrowser(reviewListing.id)"
+              >
+                <span>Install from GitHub for now</span>
+                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5" />
+              </button>
+            </article>
+          </div>
         </div>
 
         <!-- Interactive Browser Selector Pills -->
         <div
+          id="install-browser-guide"
           role="tablist"
           aria-label="Supported browsers"
-          class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6"
+          class="scroll-mt-20 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6"
         >
           <button
             v-for="browserItem in browserGuides"
@@ -1593,6 +1230,44 @@
                 <span>Download Archive</span>
               </a>
             </div>
+
+            <!-- Store Fast-Path or Under-Review Note (driven from STORE_LISTINGS) -->
+            <div
+              v-if="activeBrowserStore.status === 'available' && activeBrowserStore.url"
+              class="rounded-2xl bg-[#ECFDF5] border-2 border-[#059669]/40 p-3.5 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <p class="text-xs sm:text-sm font-semibold text-[#065F46] leading-relaxed">
+                <strong class="font-bold">Easiest:</strong> open the
+                {{ chromeListing.label }} listing and click <strong>Add to Chrome</strong> (Brave:
+                <strong>Add to Brave</strong>) — or follow the manual steps below.
+              </p>
+              <a
+                :href="activeBrowserStore.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="
+                  activeBrowser.id === 'brave'
+                    ? 'Add Revert247 to Brave from the Chrome Web Store'
+                    : 'Add Revert247 to Chrome from the Chrome Web Store'
+                "
+                class="min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <ReactIcon name="SiGooglechrome" color="#FACC15" class="w-3.5 h-3.5" />
+                <span>{{ chromeStoreCtaLabel }}</span>
+              </a>
+            </div>
+
+            <div
+              v-else-if="activeBrowserStore.status === 'review'"
+              class="rounded-2xl bg-[#FEFCE8] border-2 border-[#CA8A04]/45 px-4 py-3 mb-5 text-xs sm:text-sm font-semibold text-[#0B2E83]"
+            >
+              Store listing under review ({{ activeBrowserStore.label }}). Use the manual steps
+              below for now.
+            </div>
+
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#0B2E83]/70 mb-2.5">
+              Manual install from GitHub (developer mode)
+            </p>
 
             <!-- Copyable Extensions URL Bar -->
             <div
@@ -1728,13 +1403,27 @@
 
           <div class="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <a
+              v-if="chromeListing.status === 'available' && chromeStoreUrl"
+              :href="chromeStoreUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+              class="min-h-[44px] px-4 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-2"
+            >
+              <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
+                <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-3.5 h-3.5" />
+              </span>
+              <span>{{ chromeStoreCtaLabel }}</span>
+            </a>
+
+            <a
               href="https://github.com/Ibrahist/Revert247/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3.5 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center gap-1.5 sm:gap-2"
+              class="min-h-[44px] px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#0B2E83] text-[#0B2E83] hover:text-white border-2 border-[#0B2E83] transition-colors inline-flex items-center gap-1.5 sm:gap-2"
             >
-              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FACC15]" />
-              <span>Download Latest Release</span>
+              <ReactIcon name="LuDownload" class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>GitHub Releases</span>
             </a>
 
             <a
@@ -1776,6 +1465,12 @@ import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'
 import { getCategoryReactIcon, getTechnologyReactIcon } from '~/src/utils/icons'
 import { REACT_ICONS, type ReactIconName } from '~/src/utils/reactIconsData'
+import {
+  CHROME_STORE_CTA_LABEL,
+  STORE_LISTINGS,
+  getStoreListing,
+  type StoreListing,
+} from '~/src/utils/storeListings'
 
 const { t } = useI18n()
 useScrollReveal()
@@ -1784,268 +1479,31 @@ const totalCategories = FINGERPRINT_CATEGORIES.length
 const totalTechnologies = getFingerprints().length
 const totalReactIcons = Object.keys(REACT_ICONS).length
 
-// ---------------------------------------------------------------------------
-// Hero Interactive Workbench State
-// ---------------------------------------------------------------------------
-interface HeroPreset {
-  domain: string
-  detectedCount: number
-  scanMs: number
-  colors: Array<{ hex: string; role: string }>
-  fonts: Array<{ family: string; weights: string; source: string }>
-  stack: Array<{
-    name: string
-    category: string
-    version?: string
-    icon: ReactIconName
-    color: string
-  }>
-  extras: Array<{
-    category: string
-    catIcon: ReactIconName
-    name: string
-    icon: ReactIconName
-    color: string
-  }>
+const chromeListing = getStoreListing('chrome')
+const chromeStoreUrl = chromeListing.url ?? ''
+const chromeStoreCtaLabel = CHROME_STORE_CTA_LABEL
+const reviewListings = STORE_LISTINGS.filter((listing) => listing.status === 'review')
+
+const browserMeta: Record<
+  StoreListing['id'],
+  { shortName: string; icon: ReactIconName; color: string }
+> = {
+  chrome: { shortName: 'Chrome', icon: 'SiGooglechrome', color: '#4285F4' },
+  brave: { shortName: 'Brave', icon: 'SiBrave', color: '#FB542B' },
+  edge: { shortName: 'Edge', icon: 'FaEdge', color: '#0078D7' },
+  firefox: { shortName: 'Firefox', icon: 'SiFirefoxbrowser', color: '#FF7139' },
 }
 
-const heroPresets: HeroPreset[] = [
-  {
-    domain: 'acme-cloud.dev',
-    detectedCount: 14,
-    scanMs: 12,
-    colors: [
-      { hex: '#1447C9', role: 'Primary Blue' },
-      { hex: '#0B2E83', role: 'Deep Blue' },
-      { hex: '#FACC15', role: 'Yellow' },
-      { hex: '#FFFFFF', role: 'White' },
-    ],
-    fonts: [
-      { family: 'Inter', weights: '400, 500, 600, 700', source: 'Google Fonts' },
-      { family: 'JetBrains Mono', weights: '500, 600', source: 'Self-hosted' },
-    ],
-    stack: [
-      {
-        name: 'Next.js',
-        category: 'Web Framework',
-        version: 'v15.2.0',
-        icon: 'SiNextdotjs',
-        color: '#0B2E83',
-      },
-      {
-        name: 'React',
-        category: 'JS Framework',
-        version: 'v19.0.0',
-        icon: 'SiReact',
-        color: '#1447C9',
-      },
-      {
-        name: 'Tailwind CSS',
-        category: 'UI Framework',
-        version: 'v4.0',
-        icon: 'SiTailwindcss',
-        color: '#1447C9',
-      },
-      { name: 'Vercel', category: 'PaaS & Edge', icon: 'SiVercel', color: '#0B2E83' },
-    ],
-    extras: [
-      {
-        category: 'Payment Processors',
-        catIcon: 'LuCreditCard',
-        name: 'Stripe',
-        icon: 'SiStripe',
-        color: '#1447C9',
-      },
-      {
-        category: 'Authentication',
-        catIcon: 'LuKeyRound',
-        name: 'Auth0',
-        icon: 'SiAuth0',
-        color: '#0B2E83',
-      },
-    ],
-  },
-  {
-    domain: 'nuxt.com',
-    detectedCount: 11,
-    scanMs: 14,
-    colors: [
-      { hex: '#1447C9', role: 'Primary Blue' },
-      { hex: '#0B2E83', role: 'Deep Blue' },
-      { hex: '#FACC15', role: 'Yellow' },
-      { hex: '#FFFFFF', role: 'White' },
-    ],
-    fonts: [
-      { family: 'DM Sans', weights: '400, 500, 700', source: 'Self-hosted' },
-      { family: 'Fira Code', weights: '400, 500', source: 'Google Fonts' },
-    ],
-    stack: [
-      {
-        name: 'Nuxt',
-        category: 'JS Framework',
-        version: 'v3.16',
-        icon: 'SiNuxt',
-        color: '#1447C9',
-      },
-      {
-        name: 'Vue.js',
-        category: 'UI Library',
-        version: 'v3.5',
-        icon: 'SiVuedotjs',
-        color: '#1447C9',
-      },
-      {
-        name: 'Tailwind CSS',
-        category: 'UI Framework',
-        version: 'v4.0',
-        icon: 'SiTailwindcss',
-        color: '#1447C9',
-      },
-      { name: 'Cloudflare', category: 'CDN & Edge', icon: 'SiCloudflare', color: '#0B2E83' },
-    ],
-    extras: [
-      {
-        category: 'Analytics',
-        catIcon: 'LuChartNoAxesCombined',
-        name: 'Plausible',
-        icon: 'SiPlausibleanalytics',
-        color: '#1447C9',
-      },
-      {
-        category: 'Search Engines',
-        catIcon: 'LuSearchCode',
-        name: 'Algolia',
-        icon: 'SiAlgolia',
-        color: '#1447C9',
-      },
-    ],
-  },
-  {
-    domain: 'stripe.com',
-    detectedCount: 12,
-    scanMs: 16,
-    colors: [
-      { hex: '#1447C9', role: 'Primary Blue' },
-      { hex: '#0B2E83', role: 'Deep Blue' },
-      { hex: '#FACC15', role: 'Yellow' },
-      { hex: '#FFFFFF', role: 'White' },
-    ],
-    fonts: [
-      { family: 'Sohne', weights: '400, 500, 600', source: 'Self-hosted' },
-      { family: 'Source Code Pro', weights: '500, 600', source: 'Google Fonts' },
-    ],
-    stack: [
-      { name: 'Stripe', category: 'Payments', icon: 'SiStripe', color: '#1447C9' },
-      {
-        name: 'React',
-        category: 'JS Framework',
-        version: 'v18.3',
-        icon: 'SiReact',
-        color: '#1447C9',
-      },
-      { name: 'Fastly', category: 'CDN', icon: 'SiFastly', color: '#0B2E83' },
-      { name: 'Mapbox', category: 'Maps', version: 'v3.7.0', icon: 'SiMapbox', color: '#0B2E83' },
-    ],
-    extras: [
-      {
-        category: 'RUM & Errors',
-        catIcon: 'LuActivity',
-        name: 'Sentry',
-        icon: 'SiSentry',
-        color: '#0B2E83',
-      },
-      {
-        category: 'Security',
-        catIcon: 'LuShieldCheck',
-        name: 'HSTS & CSP',
-        icon: 'LuLock',
-        color: '#1447C9',
-      },
-    ],
-  },
-  {
-    domain: 'shopify.com',
-    detectedCount: 9,
-    scanMs: 18,
-    colors: [
-      { hex: '#1447C9', role: 'Primary Blue' },
-      { hex: '#0B2E83', role: 'Deep Blue' },
-      { hex: '#FACC15', role: 'Yellow' },
-      { hex: '#FFFFFF', role: 'White' },
-    ],
-    fonts: [
-      { family: 'Inter', weights: '400, 600, 700', source: 'Self-hosted' },
-      { family: 'IBM Plex Mono', weights: '400, 500', source: 'Google Fonts' },
-    ],
-    stack: [
-      { name: 'Shopify', category: 'Ecommerce', icon: 'SiShopify', color: '#1447C9' },
-      { name: 'React', category: 'JS Framework', icon: 'SiReact', color: '#1447C9' },
-      { name: 'Cloudflare', category: 'Reverse Proxy', icon: 'SiCloudflare', color: '#0B2E83' },
-      { name: 'GraphQL', category: 'API Layer', icon: 'SiGraphql', color: '#1447C9' },
-    ],
-    extras: [
-      {
-        category: 'Analytics',
-        catIcon: 'LuChartNoAxesCombined',
-        name: 'PostHog',
-        icon: 'SiPosthog',
-        color: '#1447C9',
-      },
-      {
-        category: 'Digital Assets',
-        catIcon: 'LuImages',
-        name: 'Cloudinary',
-        icon: 'SiCloudinary',
-        color: '#1447C9',
-      },
-    ],
-  },
-]
+const heroBrowserChips = STORE_LISTINGS.map((listing) => ({
+  ...listing,
+  ...browserMeta[listing.id],
+  badge: listing.status === 'available' ? 'Store' : 'Soon',
+}))
 
-const activePresetIndex = ref(0)
-const activePreset = computed(() => heroPresets[activePresetIndex.value] ?? heroPresets[0]!)
-const previewTheme = ref<'light' | 'dark'>('light')
-const previewSitePaused = ref(false)
-const heroColorFormat = ref<'HEX' | 'RGB' | 'HSL'>('HEX')
+// ---------------------------------------------------------------------------
+// Palette Swatch Copy Feedback (used in Bento Palette Card)
+// ---------------------------------------------------------------------------
 const copiedHeroColor = ref('')
-
-function selectHeroPreset(idx: number): void {
-  activePresetIndex.value = idx
-  previewSitePaused.value = false
-}
-
-function cycleColorFormat(): void {
-  const order: Array<'HEX' | 'RGB' | 'HSL'> = ['HEX', 'RGB', 'HSL']
-  const next = (order.indexOf(heroColorFormat.value) + 1) % order.length
-  heroColorFormat.value = order[next] ?? 'HEX'
-}
-
-function formatColorValue(hex: string): string {
-  if (heroColorFormat.value === 'HEX') return hex
-  const clean = hex.replace('#', '')
-  const r = parseInt(clean.slice(0, 2), 16)
-  const g = parseInt(clean.slice(2, 4), 16)
-  const b = parseInt(clean.slice(4, 6), 16)
-  if (heroColorFormat.value === 'RGB') return `rgb(${r},${g},${b})`
-
-  const rn = r / 255
-  const gn = g / 255
-  const bn = b / 255
-  const max = Math.max(rn, gn, bn)
-  const min = Math.min(rn, gn, bn)
-  const l = (max + min) / 2
-  let h = 0
-  let s = 0
-  if (max !== min) {
-    const d = max - min
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
-    if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0)
-    else if (max === gn) h = (bn - rn) / d + 2
-    else h = (rn - gn) / d + 4
-    h /= 6
-  }
-  return `hsl(${Math.round(h * 360)},${Math.round(s * 100)}%,${Math.round(l * 100)}%)`
-}
 
 async function copyHeroColor(val: string): Promise<void> {
   try {
@@ -2435,6 +1893,12 @@ const activeBrowserId = ref<BrowserGuide['id']>('chrome')
 const activeBrowser = computed(
   () => browserGuides.find((b) => b.id === activeBrowserId.value) ?? browserGuides[0]!,
 )
+const activeBrowserStore = computed(() => getStoreListing(activeBrowser.value.id))
+
+function selectInstallBrowser(id: BrowserGuide['id']): void {
+  activeBrowserId.value = id
+  scrollToSection('install-browser-guide')
+}
 
 const buildCommands = `git clone https://github.com/Ibrahist/Revert247.git
 cd Revert247
