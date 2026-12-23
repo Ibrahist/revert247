@@ -100,7 +100,8 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 
 <a id="detection-categories"></a>
 
-### Detection Categories (58 Categories · 975 Built-in Signatures)
+<details>
+<summary><strong>Detection Categories (58 Categories · 975 Built-in Signatures)</strong> — click to expand</summary>
 
 Displayed in the popup with **Tech Stack** first, followed alphabetically (**A–Z**):
 
@@ -164,6 +165,8 @@ Displayed in the popup with **Tech Stack** first, followed alphabetically (**A�
 | 56  | **Widgets**                  | Elfsight, Common Ninja, POWr, SociableKIT, Juicer, Taggbox, Trustpilot Widget, Yotpo Reviews, Calendly, Weglot, Disqus, etc.  |
 | 57  | **WordPress Plugins**        | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WPForms, Gravity Forms, Jetpack, WPML, LearnDash, etc.          |
 | 58  | **WordPress Themes**         | Astra, GeneratePress, OceanWP, Kadence, Divi Theme, Avada, Enfold, Hello Elementor, Neve, Storefront, Flatsome, Blocksy, etc. |
+
+</details>
 
 ---
 
