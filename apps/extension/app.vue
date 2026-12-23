@@ -14,12 +14,14 @@
     class="min-h-screen w-full overflow-x-clip bg-white text-[#0B2E83] font-sans flex flex-col"
   >
     <NuxtPage />
+    <BackToTopButton />
   </div>
   <div
     v-else
     class="min-h-screen w-full overflow-x-clip bg-wnx-bg text-wnx-text font-sans flex flex-col"
   >
     <NuxtPage />
+    <BackToTopButton />
   </div>
 </template>
 

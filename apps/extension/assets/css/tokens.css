@@ -242,9 +242,155 @@ html.dark .wnx-hero-backdrop {
     transition: none !important;
   }
 
-  .r247-marquee-track {
+  .r247-marquee-track,
+  .r247-scan-beam,
+  .r247-url-progress,
+  .r247-click-ring,
+  .r247-popup-enter,
+  .r247-stagger-in,
+  .r247-badge-pop,
+  .r247-spin-slow,
+  .r247-led-blink {
     animation: none !important;
+    transition: none !important;
   }
+
+  .r247-demo-cursor {
+    display: none !important;
+  }
+}
+
+/* Flat 3-color laptop emulator demo animations (zero gradients) */
+@keyframes r247-scan-beam {
+  0% {
+    top: -6px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 4px);
+    opacity: 0;
+  }
+}
+
+@keyframes r247-url-progress {
+  0% {
+    transform: scaleX(0.06);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes r247-click-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes r247-popup-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes r247-stagger-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes r247-badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes r247-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes r247-led-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.r247-scan-beam {
+  animation: r247-scan-beam 1.95s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.r247-url-progress {
+  transform-origin: left center;
+  animation: r247-url-progress 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.r247-click-ring {
+  animation: r247-click-ring 0.65s ease-out forwards;
+}
+
+.r247-popup-enter {
+  transform-origin: top right;
+  animation: r247-popup-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.r247-stagger-in {
+  animation: r247-stagger-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.r247-badge-pop {
+  animation: r247-badge-pop 0.26s ease-out;
+}
+
+.r247-spin-slow {
+  animation: r247-spin-slow 1.1s linear infinite;
+}
+
+.r247-led-blink {
+  animation: r247-led-blink 0.8s ease-in-out infinite;
+}
+
+.r247-demo-cursor {
+  transition:
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.16s ease-out,
+    opacity 0.25s ease;
 }
 
 /* Flat 3-color landing page utilities (White #FFFFFF, Blue #1447C9 / #0B2E83, Yellow #FACC15) */
