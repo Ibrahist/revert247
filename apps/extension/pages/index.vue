@@ -48,13 +48,7 @@
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#059669]/45 text-[#065F46]"
             >
               <ReactIcon name="LuCheck" class="w-3.5 h-3.5 text-[#059669] shrink-0" />
-              <span>Available on {{ chromeListing.label }} &middot; Works in Brave</span>
-            </span>
-            <span
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEFCE8] border border-[#CA8A04]/50 text-[#0B2E83]"
-            >
-              <span class="w-2 h-2 rounded-full bg-[#CA8A04] shrink-0" aria-hidden="true" />
-              <span>Edge &amp; Firefox: under review</span>
+              <span>Available now on Chrome, Brave, Edge &amp; Firefox Stores</span>
             </span>
           </div>
 
@@ -67,7 +61,7 @@
               :href="chromeStoreUrl"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+              :aria-label="chromeListing.ariaLabel"
               class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center justify-center gap-2"
             >
               <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
@@ -95,16 +89,20 @@
             </a>
           </div>
 
-          <!-- Supported Browsers Strip (Store / Soon status driven from STORE_LISTINGS) -->
+          <!-- Supported Browsers Strip (all 4 live browser store links driven from STORE_LISTINGS) -->
           <div
             class="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#0B2E83] max-w-full"
           >
             <span class="text-[#0B2E83]/65 shrink-0">Works natively on:</span>
             <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2">
-              <span
+              <a
                 v-for="chip in heroBrowserChips"
                 :key="chip.id"
-                class="px-2 py-1 sm:px-2.5 rounded-full bg-white border border-[#1447C9]/20 inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
+                :href="chip.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="chip.ariaLabel"
+                class="min-h-[34px] px-2.5 py-1 rounded-full bg-white border border-[#1447C9]/25 hover:border-[#1447C9] hover:bg-[#1447C9]/5 transition-colors inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0"
               >
                 <ReactIcon
                   :name="chip.icon"
@@ -113,16 +111,11 @@
                 />
                 <span>{{ chip.shortName }}</span>
                 <span
-                  class="px-1.5 py-0.5 rounded-full text-[9px] font-bold leading-none"
-                  :class="
-                    chip.status === 'available'
-                      ? 'bg-[#ECFDF5] text-[#065F46]'
-                      : 'bg-[#FEF9C3] text-[#0B2E83]'
-                  "
+                  class="px-1.5 py-0.5 rounded-full text-[9px] font-bold leading-none bg-[#ECFDF5] text-[#065F46]"
                 >
-                  {{ chip.badge }}
+                  Store
                 </span>
-              </span>
+              </a>
             </div>
           </div>
         </div>
@@ -1025,8 +1018,8 @@
               Install Revert247 in under 60 seconds
             </h2>
             <p class="mt-2 text-xs sm:text-sm text-[#0B2E83]/80 max-w-xl">
-              Install from the {{ chromeListing.label }} in one click, or use the GitHub release
-              package for any browser.
+              Install in one click from your browser&rsquo;s official store with automatic updates,
+              or use a GitHub release package for offline installs and development.
             </p>
           </div>
 
@@ -1042,11 +1035,11 @@
           </a>
         </div>
 
-        <!-- Store Availability Highlight + Under-Review Browser Cards -->
+        <!-- Official Browser Store Cards (All Three Stores Live) -->
         <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-6 sm:mb-8">
           <!-- Primary Available Store Card (Chrome & Brave) -->
           <div
-            class="r247-surface-blue lg:col-span-7 min-w-0 rounded-2xl sm:rounded-3xl bg-[#1447C9] text-white border-2 border-[#0B2E83] p-5 sm:p-7 flex flex-col justify-between gap-5"
+            class="r247-surface-blue lg:col-span-6 min-w-0 rounded-2xl sm:rounded-3xl bg-[#1447C9] text-white border-2 border-[#0B2E83] p-5 sm:p-7 flex flex-col justify-between gap-5"
           >
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
@@ -1076,7 +1069,7 @@
               </div>
 
               <h3 class="text-xl sm:text-2xl font-bold text-white leading-tight">
-                Available on {{ chromeListing.label }}
+                {{ chromeListing.label }}
               </h3>
               <p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed max-w-lg">
                 Chrome and Brave users: install in one click and get automatic updates.
@@ -1089,7 +1082,7 @@
                 :href="chromeStoreUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Add Revert247 to Chrome from the Chrome Web Store"
+                :aria-label="chromeListing.ariaLabel"
                 class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#FACC15] hover:bg-white text-[#0B2E83] transition-colors inline-flex items-center justify-center gap-2"
               >
                 <ReactIcon name="SiGooglechrome" color="#0B2E83" class="w-4 h-4 shrink-0" />
@@ -1097,54 +1090,57 @@
                 <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 shrink-0" />
               </a>
               <span class="text-[11px] font-semibold text-white/85">
-                Works natively in Chrome &amp; Brave
+                Brave: click Add to Brave
               </span>
             </div>
           </div>
 
-          <!-- Compact Muted Under-Review Store Cards (Edge & Firefox) -->
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 min-w-0">
+          <!-- Edge & Firefox Official Store Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
             <article
-              v-for="reviewListing in reviewListings"
-              :key="reviewListing.id"
-              class="min-w-0 rounded-2xl bg-white border-2 border-[#1447C9]/20 p-4 sm:p-5 flex flex-col justify-between gap-3"
+              v-for="storeCard in secondaryStoreListings"
+              :key="storeCard.id"
+              class="min-w-0 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#1447C9] p-5 flex flex-col justify-between gap-4"
             >
-              <div class="flex items-start justify-between gap-2.5">
-                <div class="flex items-center gap-2.5 min-w-0">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3.5">
                   <span
-                    class="w-9 h-9 rounded-xl bg-white border border-[#1447C9]/20 flex items-center justify-center shrink-0"
+                    class="w-10 h-10 rounded-xl bg-white border-2 border-[#1447C9]/20 flex items-center justify-center shrink-0"
                   >
                     <ReactIcon
-                      :name="browserMeta[reviewListing.id].icon"
-                      :color="browserMeta[reviewListing.id].color"
+                      :name="browserMeta[storeCard.id].icon"
+                      :color="browserMeta[storeCard.id].color"
                       class="w-5 h-5"
                     />
                   </span>
-                  <div class="min-w-0">
-                    <h3 class="text-sm font-bold text-[#0B2E83] truncate">
-                      {{ reviewListing.label }}
-                    </h3>
-                    <p class="text-[11px] font-semibold text-[#0B2E83]/70">
-                      Coming soon / under review
-                    </p>
-                  </div>
+
+                  <span
+                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] border border-[#059669]/35 text-[#065F46] shrink-0"
+                  >
+                    <ReactIcon name="LuCheck" class="w-3 h-3 text-[#059669]" />
+                    <span>Available</span>
+                  </span>
                 </div>
 
-                <span
-                  class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF9C3] border border-[#CA8A04]/45 text-[#0B2E83] shrink-0"
-                >
-                  Under review
-                </span>
+                <h3 class="text-base sm:text-lg font-bold text-[#0B2E83] leading-snug">
+                  {{ storeCard.label }}
+                </h3>
+                <p class="mt-1.5 text-xs text-[#0B2E83]/80 leading-relaxed">
+                  {{ storeCard.note }}
+                </p>
               </div>
 
-              <button
-                type="button"
-                class="min-h-[40px] w-full sm:w-fit px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#1447C9] text-[#1447C9] hover:text-white border-2 border-[#1447C9]/35 hover:border-[#1447C9] transition-colors inline-flex items-center justify-center gap-1.5"
-                @click="selectInstallBrowser(reviewListing.id)"
+              <a
+                v-if="storeCard.status === 'available' && storeCard.url"
+                :href="storeCard.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="storeCard.ariaLabel"
+                class="min-h-[42px] w-full px-4 py-2 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center justify-center gap-1.5"
               >
-                <span>Install from GitHub for now</span>
-                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5" />
-              </button>
+                <span>{{ storeCard.cta }}</span>
+                <ReactIcon name="LuArrowRight" class="w-3.5 h-3.5 text-[#FACC15]" />
+              </a>
             </article>
           </div>
         </div>
@@ -1231,38 +1227,30 @@
               </a>
             </div>
 
-            <!-- Store Fast-Path or Under-Review Note (driven from STORE_LISTINGS) -->
+            <!-- Official Store Fast-Path (driven from STORE_LISTINGS for all 4 browsers) -->
             <div
               v-if="activeBrowserStore.status === 'available' && activeBrowserStore.url"
               class="rounded-2xl bg-[#ECFDF5] border-2 border-[#059669]/40 p-3.5 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <p class="text-xs sm:text-sm font-semibold text-[#065F46] leading-relaxed">
                 <strong class="font-bold">Easiest:</strong> open the
-                {{ chromeListing.label }} listing and click <strong>Add to Chrome</strong> (Brave:
-                <strong>Add to Brave</strong>) — or follow the manual steps below.
+                {{ activeBrowserStore.label }} listing and click
+                <strong>{{ activeBrowserStore.cta }}</strong> — or follow the manual steps below.
               </p>
               <a
                 :href="activeBrowserStore.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                :aria-label="
-                  activeBrowser.id === 'brave'
-                    ? 'Add Revert247 to Brave from the Chrome Web Store'
-                    : 'Add Revert247 to Chrome from the Chrome Web Store'
-                "
+                :aria-label="activeBrowserStore.ariaLabel"
                 class="min-h-[40px] px-4 py-2 rounded-full text-xs font-bold bg-[#1447C9] hover:bg-[#0B2E83] text-white transition-colors inline-flex items-center justify-center gap-1.5 shrink-0"
               >
-                <ReactIcon name="SiGooglechrome" color="#FACC15" class="w-3.5 h-3.5" />
-                <span>{{ chromeStoreCtaLabel }}</span>
+                <ReactIcon
+                  :name="browserMeta[activeBrowserStore.id].icon"
+                  color="#FACC15"
+                  class="w-3.5 h-3.5"
+                />
+                <span>{{ activeBrowserStore.cta }}</span>
               </a>
-            </div>
-
-            <div
-              v-else-if="activeBrowserStore.status === 'review'"
-              class="rounded-2xl bg-[#FEFCE8] border-2 border-[#CA8A04]/45 px-4 py-3 mb-5 text-xs sm:text-sm font-semibold text-[#0B2E83]"
-            >
-              Store listing under review ({{ activeBrowserStore.label }}). Use the manual steps
-              below for now.
             </div>
 
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#0B2E83]/70 mb-2.5">
@@ -1482,7 +1470,9 @@ const totalReactIcons = Object.keys(REACT_ICONS).length
 const chromeListing = getStoreListing('chrome')
 const chromeStoreUrl = chromeListing.url ?? ''
 const chromeStoreCtaLabel = CHROME_STORE_CTA_LABEL
-const reviewListings = STORE_LISTINGS.filter((listing) => listing.status === 'review')
+const secondaryStoreListings = STORE_LISTINGS.filter(
+  (listing) => listing.id === 'edge' || listing.id === 'firefox',
+)
 
 const browserMeta: Record<
   StoreListing['id'],
@@ -1497,7 +1487,6 @@ const browserMeta: Record<
 const heroBrowserChips = STORE_LISTINGS.map((listing) => ({
   ...listing,
   ...browserMeta[listing.id],
-  badge: listing.status === 'available' ? 'Store' : 'Soon',
 }))
 
 // ---------------------------------------------------------------------------
@@ -1894,11 +1883,6 @@ const activeBrowser = computed(
   () => browserGuides.find((b) => b.id === activeBrowserId.value) ?? browserGuides[0]!,
 )
 const activeBrowserStore = computed(() => getStoreListing(activeBrowser.value.id))
-
-function selectInstallBrowser(id: BrowserGuide['id']): void {
-  activeBrowserId.value = id
-  scrollToSection('install-browser-guide')
-}
 
 const buildCommands = `git clone https://github.com/Ibrahist/Revert247.git
 cd Revert247

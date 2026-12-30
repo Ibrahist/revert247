@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Website and README now link to the Chrome Web Store listing (Chrome & Brave); Edge and Firefox shown as under review.
 
+### Changed
+
+- README: Revert247 is now available on the Chrome Web Store (Chrome & Brave), Firefox Add-ons and Microsoft Edge Add-ons; added browser icons.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added

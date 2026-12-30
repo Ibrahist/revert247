@@ -192,11 +192,7 @@
                 :href="listing.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                :aria-label="
-                  listing.id === 'brave'
-                    ? 'Add Revert247 to Brave from the Chrome Web Store'
-                    : 'Add Revert247 to Chrome from the Chrome Web Store'
-                "
+                :aria-label="listing.ariaLabel"
                 class="min-h-[40px] py-1.5 inline-flex items-center gap-2 transition-colors"
                 :class="isLanding ? 'hover:text-[#FACC15]' : 'hover:text-[#1447C9]'"
               >
@@ -204,23 +200,6 @@
                   listing.id === 'brave' ? 'Brave, via Chrome Web Store' : listing.label
                 }}</span>
               </a>
-              <span
-                v-else
-                class="min-h-[40px] py-1.5 inline-flex flex-wrap items-center gap-2"
-                :class="isLanding ? 'text-white/75' : 'text-wnx-muted'"
-              >
-                <span>{{ listing.id === 'edge' ? 'Edge' : 'Firefox' }}</span>
-                <span
-                  class="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                  :class="
-                    isLanding
-                      ? 'bg-[#1447C9] text-[#FACC15] border border-white/20'
-                      : 'bg-[#FEF9C3] text-[#0B2E83] border border-[#CA8A04]/40'
-                  "
-                >
-                  Under review
-                </span>
-              </span>
             </li>
             <li>
               <a

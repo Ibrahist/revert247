@@ -10,7 +10,9 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 🌐 **[https://revert247.netlify.app](https://revert247.netlify.app)**
 
 [![CI](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Revert247/actions/workflows/ci.yml)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-16A34A.svg)](https://chromewebstore.google.com/search/revert247?hl=en)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-16A34A?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Available-FF7139?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/revert247/)
+[![Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Available-0078D4?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Revert247?label=Release&color=2563EB)](https://github.com/Ibrahist/Revert247/releases)
 [![Categories](<https://img.shields.io/badge/Categories-58%20(975%20Signatures)-2563EB.svg>)](#detection-categories)
 [![React Icons](https://img.shields.io/badge/Icons-487%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
@@ -28,6 +30,19 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 [FAQ](#-faq)
 
 </div>
+
+### Get Revert247
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl"><img src="docs/assets/browsers/chrome.svg" width="48" alt="Chrome" /><br /><b>Chrome</b></a><br /><sub>Chrome Web Store</sub></td>
+    <td align="center"><a href="https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl"><img src="docs/assets/browsers/brave.svg" width="48" alt="Brave" /><br /><b>Brave</b></a><br /><sub>via Chrome Web Store</sub></td>
+    <td align="center"><a href="https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno"><img src="docs/assets/browsers/edge.svg" width="48" alt="Microsoft Edge" /><br /><b>Edge</b></a><br /><sub>Edge Add-ons</sub></td>
+    <td align="center"><a href="https://addons.mozilla.org/en-US/firefox/addon/revert247/"><img src="docs/assets/browsers/firefox.svg" width="48" alt="Firefox" /><br /><b>Firefox</b></a><br /><sub>Firefox Add-ons</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Free, open source, 100% local. Also available as zip packages on <a href="https://github.com/Ibrahist/Revert247/releases">GitHub Releases</a>.</sub></p>
 
 ---
 
@@ -87,16 +102,16 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 
 ## ✨ Features
 
-| Capability                                            | Details                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **58 Detection Categories (975 Built-in Signatures)** | Full-stack profiling across Web Frameworks, Web Servers, Livestreaming, Segmentation, Widgets, Photo Galleries, SEO, WordPress Themes, Message Boards, Search Engines, Caching, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Personalization, A/B Testing, Mobile Frameworks, Digital Asset Management, Surveys, Load Balancers, Form Builders, Geolocation, Maps, IaaS, Development, and more. |
-| **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup), refreshes automatically when async/GTM scripts finish loading, and displays the live technology count on the pinned toolbar icon without clicking.                                                                                                                                                               |
-| **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                                                                                                                                                                                                                 |
-| **487 Self-Hosted React Icons & 100% Logo Coverage**  | Bundled inline SVG icons from `react-icons` (`487` icons), `73` custom geometric brand emblems (Adobe, Oracle, IBM, Azure, etc.), and `348` contrast-checked monogram badges across all `975` signatures and `58` category headers — zero external icon requests.                                                                                                                                                                   |
-| **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                                                                                                                                                                                         |
-| **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response & same-origin XHR headers, wildcard/dotted cookie & header prefixes, `<meta>` tags, Performance Resource Timing URLs, responsive `srcset`/`data-src`/`@font-face`/`iframe` assets, head+tail HTML, `:root` CSS variables, DOM, and wildcard main-world JS globals (`webpackChunk*`, `__sveltekit_*`, React/Vue/Next RSC).                                                                                    |
-| **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                                                                                                                                                                                              |
-| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Available now on the [Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en) for **Chrome & Brave** (Edge & Firefox Add-ons under review; GitHub Releases available for all browsers), with an in-extension **Privacy** page (`/privacy`), zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.            |
+| Capability                                            | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **58 Detection Categories (975 Built-in Signatures)** | Full-stack profiling across Web Frameworks, Web Servers, Livestreaming, Segmentation, Widgets, Photo Galleries, SEO, WordPress Themes, Message Boards, Search Engines, Caching, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Personalization, A/B Testing, Mobile Frameworks, Digital Asset Management, Surveys, Load Balancers, Form Builders, Geolocation, Maps, IaaS, Development, and more.                                                                                                                                                                                         |
+| **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup), refreshes automatically when async/GTM scripts finish loading, and displays the live technology count on the pinned toolbar icon without clicking.                                                                                                                                                                                                                                                                                                                                                       |
+| **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **487 Self-Hosted React Icons & 100% Logo Coverage**  | Bundled inline SVG icons from `react-icons` (`487` icons), `73` custom geometric brand emblems (Adobe, Oracle, IBM, Azure, etc.), and `348` contrast-checked monogram badges across all `975` signatures and `58` category headers — zero external icon requests.                                                                                                                                                                                                                                                                                                                                                           |
+| **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response & same-origin XHR headers, wildcard/dotted cookie & header prefixes, `<meta>` tags, Performance Resource Timing URLs, responsive `srcset`/`data-src`/`@font-face`/`iframe` assets, head+tail HTML, `:root` CSS variables, DOM, and wildcard main-world JS globals (`webpackChunk*`, `__sveltekit_*`, React/Vue/Next RSC).                                                                                                                                                                                                                                                                            |
+| **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Available now on the [Chrome Web Store](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl) (Chrome & Brave), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno), and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/revert247/) (plus GitHub Releases for offline/developer installs), with an in-extension **Privacy** page (`/privacy`), zero telemetry, zero remote fonts/scripts, and strict MV3 CSP. |
 
 <a id="detection-categories"></a>
 
@@ -197,7 +212,7 @@ These are planned ideas, not promises — every item must stay local-only with z
 
 ### Project health
 
-- [ ] **Automated store releases**: publish to the Chrome, Firefox, and Edge stores from tags, with checksums and an SBOM attached to each release.
+- [ ] **Automated store releases**: automate publishing to the Chrome, Firefox, and Edge stores from tags, with checksums and an SBOM attached to each release.
 - [ ] **Signed fingerprint updates (opt-in)**: update the database independently of the extension as a signed JSON bundle, off by default.
 - [ ] **Public coverage dashboard**: categories, signature counts, and icon coverage generated at build time in the docs.
 
@@ -205,16 +220,22 @@ These are planned ideas, not promises — every item must stay local-only with z
 
 ## 🌐 Install in All Browsers
 
-You can install Revert247 in one click from the **[Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** (for Chrome & Brave), from a **GitHub Release `.zip` package** (any browser), or by **building from source**.
+Install Revert247 in one click from the **[Chrome Web Store](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)** (Chrome and Brave), **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno)**, or **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/revert247/)**, or use a **GitHub Release `.zip` package**, or **build from source**.
 
-### Option 0: Chrome Web Store (Chrome & Brave) — Available Now
+### Option 0: Install from your browser's store (recommended)
 
-- **[Get Revert247 on the Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** — works natively on **Google Chrome** and **Brave** with one-click install and automatic updates.
-- **Microsoft Edge Add-ons and Firefox Add-ons:** submitted, under review (coming soon). Use Option A (GitHub Releases) or Option B (Build from Source) below for now.
+| Browser                                                                             | Store                      | Link                                                                                                         | Notes                   |
+| :---------------------------------------------------------------------------------- | :------------------------- | :----------------------------------------------------------------------------------------------------------- | :---------------------- |
+| <img src="docs/assets/browsers/chrome.svg" width="20" alt="Chrome" /> **Chrome**    | **Chrome Web Store**       | [Add to Chrome](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)         | Click **Add to Chrome** |
+| <img src="docs/assets/browsers/brave.svg" width="20" alt="Brave" /> **Brave**       | **Chrome Web Store**       | [Add to Brave](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)          | Click **Add to Brave**  |
+| <img src="docs/assets/browsers/edge.svg" width="20" alt="Edge" /> **Edge**          | **Microsoft Edge Add-ons** | [Get for Edge](https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno) | Click **Get**           |
+| <img src="docs/assets/browsers/firefox.svg" width="20" alt="Firefox" /> **Firefox** | **Firefox Add-ons (AMO)**  | [Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/revert247/)                                  | Requires Firefox 140+   |
+
+**Updates:** Store installs update automatically; GitHub Release zips do not.
 
 ---
 
-### Option A: Install from GitHub Releases (Alternative for Every Browser)
+### Option A: Install from GitHub Releases (for testing, offline installs and development)
 
 1. Go to the [Revert247 Releases](https://github.com/Ibrahist/Revert247/releases) page.
 2. Download the latest archive for your browser:
@@ -230,7 +251,7 @@ You can install Revert247 in one click from the **[Chrome Web Store](https://chr
 
 ---
 
-### Option B: Build from Source
+### Option B: Build from Source (for testing, offline installs and development)
 
 Prerequisites: **Node.js >= 22** and **pnpm >= 10**.
 
@@ -285,7 +306,7 @@ Brave uses the Chromium extension engine and runs the Chrome build natively.
 4. Pin **Revert247** from Firefox's Extensions toolbar icon and open any HTTP/HTTPS website.
 
 > [!NOTE]
-> Temporary add-ons remain active until Firefox restarts. For persistent installation across restarts, use a signed `.xpi` from Firefox Add-ons (AMO) or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
+> A signed, persistent build is now installed directly from [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/revert247/). Temporary add-ons loaded through `about:debugging` are intended for developers and remain active until Firefox restarts (or use Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled).
 
 ---
 
@@ -300,7 +321,7 @@ Brave uses the Chromium extension engine and runs the Chrome build natively.
    - Clicking **On for this site** toggles Revert247 off/on for the current hostname.
 
 > [!IMPORTANT]
-> **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
+> **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `microsoftedge.microsoft.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
 
 ---
 
@@ -376,11 +397,14 @@ pnpm ci:local
 
 ## ❓ FAQ
 
+**Where can I install Revert247?**  
+Revert247 is available in all three official browser stores: **[Chrome Web Store](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)** (for Chrome and Brave), **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/revert247/ggklkmppgkoaphdlmihncgbfddndkpno)**, and **[Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/revert247/)**. Zip packages for testing and offline installs are also published on [GitHub Releases](https://github.com/Ibrahist/Revert247/releases).
+
 **Does Revert247 send visited URLs anywhere?**  
 No. All detection runs locally in your browser with zero external telemetry or remote assets (if you opt in to deep probes in Settings, Revert247 only requests `/robots.txt` and `/wp-json` from the visited site itself with `credentials: 'omit'`). See [PRIVACY.md](PRIVACY.md).
 
 **Does the Chrome build work in Brave?**  
-Yes. Brave is Chromium-based and installs directly from the **[Chrome Web Store](https://chromewebstore.google.com/search/revert247?hl=en)** (click **Add to Brave**), as well as loading the `dist/chrome` unpacked directory natively.
+Yes. Brave is Chromium-based and installs directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/revert247/nmnkkblipkhjedfakemhifhomlhlmjcl)** (click **Add to Brave**), as well as loading the `dist/chrome` unpacked directory natively.
 
 **Want to contribute or donate?**  
 Visit **[github.com/Ibrahist](https://github.com/Ibrahist)** or open a pull request / issue in this repository! See [CONTRIBUTING.md](CONTRIBUTING.md).
